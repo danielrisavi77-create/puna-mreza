@@ -72,7 +72,25 @@ for n,y,b,_,ima in D2['novi']:
     else: T[i]=[n,0,y,0,m|1<<22];out.append(T[i])
 for i,v in D2['alias'].items():
     if i in T: T[i][1]=' / '.join(dict.fromkeys(([T[i][1]] if T[i][1] else [])+v))
-out=[p for p in out if p[4]&31]  # svatko mora imati barem jedan od četiri kluba ili reprezentaciju
+# --- dopuna 3: popisi momčadi iz jugoslavenskih godišnjaka i provjereni nalazi pretrage (alati/izvori/spoji3.py)
+if os.path.exists('dopuna3.json'):
+    D3=json.load(open('dopuna3.json'))
+    for i,b,_ in D3['dodaj']:
+        if i in T:
+            for x in b: T[i][4]|=1<<x
+    for i,g in D3['godina']:
+        if i in T: T[i][2]=g
+    for n,y,b,_,al in D3['novi']:
+        q=[n,' / '.join(al) or 0,y,0,sum(1<<x for x in b)|1<<22];out.append(q)
+# --- dopuna 4: igrači svih ostalih hrvatskih klubova (alati/izvori/svi_klubovi.py)
+if os.path.exists('dopuna4.json') and not os.environ.get('BEZ4'):
+    T={f'{p[0]}|{p[2]}':p for p in out}
+    for r in json.load(open('dopuna4.json')):
+        m=sum(1<<x for x in r['b']);p=T.get(r['st'])
+        if p: p[4]|=m&~0b1111 if set(r['iz'])<={'wd'} else m;p[1]=' / '.join(dict.fromkeys((p[1].split(' / ') if p[1] else [])+r['al'])) or 0
+        elif not r['st']: out.append([r['ime'],' / '.join(r['al']) or 0,r['g'],r['s'],m|(0 if {'en','wd'}&set(r['iz']) else 1<<22)])
+SVI=0b11111|sum(1<<b for b in [*range(16,22),*range(23,31)])
+out=[p for p in out if p[4]&SVI]  # svatko mora imati barem jedan od četiri kluba ili reprezentaciju
 Z={}
 for p in out:
     q=Z.setdefault(f'{p[0]}|{p[2]}',p)

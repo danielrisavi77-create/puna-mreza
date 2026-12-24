@@ -45,13 +45,16 @@ Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa
 
 ## Podaci
 
-2416 igrača. Izvori: Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije te nastupi po sezonama iz članaka engleske Wikipedije o klubovima, svi iz službenih kopija (`alati/izvori/`). Uzete su samo činjenice, ne i tekst.
+5247 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
 
-- `dopuna.json`, `dopuna2.json`: sve dodano povrh Wikidate, uključujući spojena imena i uklonjene greške s obrazloženjem.
-- `jedan_izvor.json`: podaci koje potvrđuje samo jedan izvor, za daljnju provjeru.
-- Oznaka 22: igrač čija karijera nije potpuna. Kod njega promašaj ne troši pokušaj.
+Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije, članci o sezonama te popisi momčadi iz jugoslavenskih godišnjaka 1946. do 1991. (historical-lineups.com). Skripte su u `alati/izvori/`.
 
-Najslabije pokriveno: Osijek prije 1990., Rijeka 1946. do 1957., Dinamo 1945. do 1990.
+- `dopuna.json`, `dopuna2.json`: Wikipedije i sezone, uz uklonjene greške s obrazloženjem.
+- `dopuna3.json`: godišnjaci i provjereni nalazi pretrage, svaki s izvorom.
+- `dopuna4.json`: igrači svih ostalih hrvatskih klubova, s popisom klubova.
+- Oznaka 22: karijera nije potpuna. Kod takvog igrača promašaj ne troši pokušaj.
+
+Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu (calcio.com, worldfootball.net, Sportnet, Transfermarkt, FBref).
 
 ## Sljedeće
 
