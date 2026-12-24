@@ -32,6 +32,8 @@ g=rpc(c1,'guess',day,0,miss);ok(g['result']=='promasaj' and g['n']==1,'promašaj
 unsure=next((ID(p) for p in PL if p[4]>>11&1 and p[4]>>R[0]&1),None)
 if 4 in C and unsure:
     g=rpc(c1,'guess',day,C.index(4),unsure);ok(g['result']=='nesigurno' and g['n']==1,'nesigurna reprezentacija ne troši pokušaj')
+half=next(ID(p) for p in PL if p[4]>>22&1 and p[4]>>R[0]&1 and not p[4]>>C[0]&1)
+g=rpc(c1,'guess',day,0,half);ok(g['result']=='nesigurno' and g['n']==1,'nepotpuna karijera ne troši pokušaj')
 for i,p in enumerate(S): g=rpc(c1,'guess',day,i,p)
 ok(g['done'] and g['score']==100 and g['streak']==1,f"puna mreža u 10 pokušaja = 100 bodova ({g['score']})");ok(err(c1,'guess',day,0,S[0])=='igra_gotova','nakon kraja nema pogađanja')
 rpc(c2,'guess',day,0,S[0]);ok(err(c2,'guess',day,1,S[0])=='vec_u_mrezi','isti igrač samo jednom');ok(err(c2,'guess',day,0,S[1])=='polje_puno','puno polje')

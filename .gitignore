@@ -3,3 +3,5 @@ __pycache__/
 *.png
 .env
 .netlify/
+alati/players_prije*.json
+__pycache__/
