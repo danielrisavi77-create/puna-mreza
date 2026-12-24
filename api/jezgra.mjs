@@ -4,8 +4,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const FN = { my_state: [], guess: ['p_day', 'p_cell', 'p_player'], give_up: ['p_day'], save_profile: ['p_nick', 'p_klub'],
   create_league: ['p_name'], join_league: ['p_code'], leave_league: ['p_code'], my_leagues: [], club_board: [],
-  report: ['p_day', 'p_cell', 'p_player'], delete_me: [] };
-const NEW = new Set(['guess', 'give_up', 'save_profile']); // samo one smiju otvoriti novog igrača
+  report: ['p_day', 'p_cell', 'p_player'], report_missing: ['p_day', 'p_cell', 'p_name'], delete_me: [] };
+const NEW = new Set(['guess', 'give_up', 'save_profile', 'report_missing']); // samo one smiju otvoriti novog igrača
 const OPEN = { my_state: null, my_leagues: [], club_board: { players_today: 0, clubs: [] } };
 const PO_IP = 300; // novih igrača po adresi na sat (mobilne mreže dijele adresu)
 

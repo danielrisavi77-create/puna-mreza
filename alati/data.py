@@ -89,6 +89,17 @@ if os.path.exists('dopuna4.json') and not os.environ.get('BEZ4'):
         m=sum(1<<x for x in r['b']);p=T.get(r['st'])
         if p: p[4]|=m&~0b1111 if set(r['iz'])<={'wd'} else m;p[1]=' / '.join(dict.fromkeys((p[1].split(' / ') if p[1] else [])+r['al'])) or 0
         elif not r['st']: out.append([r['ime'],' / '.join(r['al']) or 0,r['g'],r['s'],m|(0 if {'en','wd'}&set(r['iz']) else 1<<22)])
+# --- dopuna 5: RSSSF (alati/izvori/rsssf3.py)
+if os.path.exists('dopuna5.json'):
+    D5=json.load(open('dopuna5.json'));IM={}
+    for p in out: IM.setdefault(p[0],[]).append(p)
+    for n,b in D5['dodaj'].items():
+        if len(IM.get(n,[]))==1:
+            for x in b: IM[n][0][4]|=1<<x
+        else: print('dopuna5: nejasno',n,[(p[2],p[4]) for p in IM.get(n,[])])
+    for n,y,b,_ in D5['novi']:
+        if n in IM: print('dopuna5: već postoji',n,[(p[2],bin(p[4])) for p in IM[n]])
+        out.append([n,0,y,0,sum(1<<x for x in b)|1<<22])
 SVI=0b11111|sum(1<<b for b in [*range(16,22),*range(23,31)])
 out=[p for p in out if p[4]&SVI]  # svatko mora imati barem jedan od četiri kluba ili reprezentaciju
 Z={}
