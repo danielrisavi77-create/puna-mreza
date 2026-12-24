@@ -43,8 +43,10 @@ for x in json.load(open('/home/claude/izvori/hr_raw.json')).values():
     if ks:
         g=re.search(r'\b(1[89]\d\d|20[01]\d)\b',(re.search(r'(?i)(?:rođen|datum)[^\n]*',x['x']) or [''])[0] or '');O.append((re.sub(r' \(.*\)','',x['t']),int(g[1]) if g else 0,ks,'hr',1))
 Kg={'split':26,'sibenik':19,'varazdin':23,'cibalia':24,'zadar':25,'istra':18,'zagreb':20,'lokomotiva':16,'hajduk':0,'dinamo':1,'rijeka':2,'osijek':3}
-for r in json.load(open('/home/claude/hl/izlaz/momcadi.json')):
-    if r['klub'].isalpha() and r['klub']!='bspk': O.append((r['ime'].replace('Ð','Đ'),r['g'],{'god:'+r['klub']:Kg.get(r['klub'],30)},'god',0))
+for r in json.load(open('/home/claude/hl/izlaz/momcadi.json'))+json.load(open('/home/claude/hl/izlaz/momcadi2.json')):
+    if r['klub'].isalpha() and r['klub']!='bspk': O.append((r['ime'].replace('Ð','Đ'),r['g'],{'god:'+r['klub']+'@'+r['sez'][:4]:Kg.get(r['klub'],30)},'god',0))
+for r in json.load(open('/home/claude/hl/izlaz/sez2.json')):
+    if r['b']>3: O.append((r['ime'],r['g'],{r['k']:r['b']},'sez',0))
 # spajanje s bazom i međusobno
 P=json.load(open('../players_prije4.json'));ix=collections.defaultdict(list);py=collections.defaultdict(list)
 def dod(o):
@@ -58,13 +60,16 @@ for ime,g,ks,iz,s in O:
     a=n(ime)
     if len(a)<3: continue
     bb=set(ks.values());c=[o for o in ix.get(a,[]) if (g and o['g'] and abs(g-o['g'])<=1) or (not(g and o['g']) and (bb&o['b'] or iz!='god')) or (iz=='god' and g and o['g'] and abs(g-o['g'])<=22 and bb&o['b']-{30})]
+    if not c and iz=='god' and not g:   # isto ime, dob odgovara sezoni i nema drugog kandidata
+        y=int(next(iter(ks)).split('@')[1]);z=[o for o in ix.get(a,[]) if o['g'] and 16<=y-o['g']<=37]
+        if len(z)==1: c=z
     if not c and g: c=[o for o in py[g] if (difflib.SequenceMatcher(None,pz(ime),pz(o['ime'])).ratio()>.84 and difflib.SequenceMatcher(None,a,n(o['ime'])).ratio()>.8)]
     if c: o=max(c,key=lambda o:len(o['b']&bb))
     else: o=dict(ime=ime,g=g,al=[],b=set(),s=0,st=None,k=set(),iz=set());B.append(o)
     novo=not c or n(o['ime'])!=a
     if c and n(o['ime'])!=a and a not in {n(x) for x in o['al']}: o['al'].append(ime)
     if o['st']: bb={b for b in bb if b>3}   # četiri glavna kluba već su ručno provjerena
-    o['b']|=bb;o['k']|=set(ks);o['iz'].add(iz);o['s']=max(o['s'],s if iz=='wd' else 0)
+    o['b']|=bb;o['k']|={x.split('@')[0] for x in ks};o['iz'].add(iz);o['s']=max(o['s'],s if iz=='wd' else 0)
     if iz=='wd' and not c and s: o['ime']=ime
     if novo: dod(o)
 B=[o for o in B if o['st'] or not o['b']&{0,1,2,3}]  # preostali su duplikati ili drugi Dinamo (Moskva)

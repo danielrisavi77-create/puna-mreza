@@ -3,7 +3,7 @@ import json,re,collections,difflib,unicodedata,glob
 n=lambda t:' '.join(sorted(re.sub(r'[^a-z ]',' ',''.join(c for c in unicodedata.normalize('NFD',t.lower().replace('đ','d').replace('ð','d')) if not unicodedata.combining(c))).replace('dj','d').split()))
 pr=lambda t:n(t.split()[-1]) or n(t);sl=lambda a,b:difflib.SequenceMatcher(None,a,b).ratio()
 B=dict(hajduk=0,dinamo=1,rijeka=2,osijek=3,zagreb=20,lokomotiva=16)
-P=json.load(open('../players_prije3.json'));R=[r for r in json.load(open('/home/claude/hl/izlaz/momcadi.json')) if r['klub'] in B]
+P=json.load(open('../players_prije3.json'));R=[r for r in json.load(open('/home/claude/hl/izlaz/momcadi.json'))+json.load(open('/home/claude/hl/izlaz/momcadi2.json')) if r['klub'] in B]
 NISU={('Vjekoslav Vranković',1937),('Stjepan Bošnjak',1955),('Dražen Živković',1970),('Željko Brkić',1969)}
 ISTI={'Mato Kasač':'Matej Kasač','Krešo Gucmirtl':'Krešimir Gucmirtl','Milenko Miličević':'Miljenko Milićević','Milenko Milićević':'Miljenko Milićević','Alojz Lukić':'Alojzije Lukić','Franjo Lfl':'Franjo Wölfl','Anton Balent':'Antun Balent','Jure Raspar':'Jure Raspor'}
 O=[]   # osobe iz popisa: ime, godine, klubovi
@@ -22,7 +22,8 @@ for p in P:
 novi=[];dodaj=[];godina=[];pregled=[]
 for o in O:
     ime=o['im'].most_common(1)[0][0];cl=sorted(B[k] for k in o['k']);izv='godišnjaci: '+', '.join(sorted({s for v in o['k'].values() for s in v})[:4])
-    c=[p for a in o['n'] for p in ix.get(a,[]) if not o['g'] or not p[2] or abs(p[2]-o['g'])<=(22 if any(p[4]>>b&1 for b in cl) else 2)]
+    y0=min(int(s[:4]) for v in o['k'].values() for s in v)
+    c=[p for a in o['n'] for p in ix.get(a,[]) if (not o['g'] and (any(p[4]>>b&1 for b in cl) or (p[2] and 15<=y0-p[2]<=36))) or o['g'] and not p[2] or abs(p[2]-o['g'])<=(22 if any(p[4]>>b&1 for b in cl) else 2)]
     if not c and o['g'] and (ime,o['g']) not in NISU:
         c=[p for p in py[o['g']] if sl(pr(ime),pr(p[0]))>.84 and (sl(n(ime),n(p[0]))>.72 or n(ime).split()[0][:2]==n(p[0]).split()[0][:2])and any(p[4]>>b&1 for b in cl)]
     if c:
@@ -54,6 +55,7 @@ for f in sorted(glob.glob('/home/claude/provjera/n50/*.json')):
         z=re.findall(r'19\d\d/\d\d|19\d\d',r.get('sezone') or '')
         (odb if z and any(q in S[r['klub']] for q in z) else ag).append([r['ime'],r.get('godina') or 0,[b],r['izvor'],[],r.get('sezone')])
         imaju[b].append(r['ime'])
+ag.append(['Zdenko Iskra',1953,[0],'godišnjak 1983/84 (Z. Iskra) i sl.wikipedia',[],None])
 ag.append(['Ivica Beljan',0,[3],'https://nk-osijek.hr/klub/povijest/bijelo-plavi-kroz-povijest/',[],None])
 print('novi',len(novi),collections.Counter(b for x in novi for b in x[2]));print('dodaj',len(dodaj),dodaj);print('godina',len(godina))
 print('ISTO IME DRUGA GODINA',pregled);print('agenti',len(ag),[(x[0],x[1],x[2][0],x[5]) for x in ag]);print('odbijeno (nema ga u popisu te sezone)',[(x[0],x[2][0],x[5]) for x in odb])

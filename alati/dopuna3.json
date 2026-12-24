@@ -33,7 +33,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -69,7 +69,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55, 1955/56",
+"godišnjaci: 1948/49, 1950, 1951, 1953/54",
 []
 ],
 [
@@ -97,7 +97,7 @@
 [
 2
 ],
-"godišnjaci: 1968/69",
+"godišnjaci: 1968/69, 1969/70, 1970/71, 1971/72",
 []
 ],
 [
@@ -154,9 +154,10 @@
 1942,
 [
 1,
-16
+16,
+20
 ],
-"godišnjaci: 1966/67, 1967/68, 1968/69, 1971/72",
+"godišnjaci: 1966/67, 1967/68, 1968/69, 1970/71",
 []
 ],
 [
@@ -165,7 +166,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54",
+"godišnjaci: 1948/49, 1950, 1951, 1953/54",
 []
 ],
 [
@@ -285,9 +286,10 @@
 "Božo Jurišić",
 1937,
 [
-1
+1,
+20
 ],
-"godišnjaci: 1959/60",
+"godišnjaci: 1959/60, 1960/61",
 []
 ],
 [
@@ -332,6 +334,7 @@
 1942,
 [
 1,
+16,
 20,
 10
 ],
@@ -356,7 +359,7 @@
 20,
 10
 ],
-"godišnjaci: 1952, 1952/53, 1954/55, 1955/56",
+"godišnjaci: 1951, 1952, 1952/53, 1954/55",
 []
 ],
 [
@@ -403,7 +406,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55, 1955/56",
+"godišnjaci: 1948/49, 1950, 1951, 1953/54",
 []
 ],
 [
@@ -423,7 +426,7 @@
 2,
 20
 ],
-"godišnjaci: 1967/68, 1968/69, 1972/73, 1973/74",
+"godišnjaci: 1967/68, 1968/69, 1969/70, 1970/71",
 []
 ],
 [
@@ -511,16 +514,17 @@
 [
 2
 ],
-"godišnjaci: 1974/75, 1975/76",
+"godišnjaci: 1973/74, 1974/75, 1975/76",
 []
 ],
 [
 "Drago Vrhovec",
 1933,
 [
-1
+1,
+20
 ],
-"godišnjaci: 1963/64",
+"godišnjaci: 1959/60, 1960/61, 1963/64",
 []
 ],
 [
@@ -547,7 +551,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55, 1955/56, 1960/61",
+"godišnjaci: 1950, 1951, 1953/54, 1954/55",
 []
 ],
 [
@@ -556,7 +560,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55",
+"godišnjaci: 1953/54, 1954/55, 1958/59",
 []
 ],
 [
@@ -628,7 +632,8 @@
 1930,
 [
 1,
-3
+3,
+16
 ],
 "godišnjaci: 1953/54, 1954/55, 1955/56, 1956/57",
 []
@@ -713,7 +718,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -722,7 +727,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55, 1955/56",
+"godišnjaci: 1948/49, 1951, 1953/54, 1954/55",
 []
 ],
 [
@@ -741,7 +746,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54",
+"godišnjaci: 1948/49, 1950, 1951, 1953/54",
 []
 ],
 [
@@ -759,7 +764,7 @@
 [
 3
 ],
-"godišnjaci: 1955/56",
+"godišnjaci: 1955/56, 1956/57",
 []
 ],
 [
@@ -768,7 +773,7 @@
 [
 2
 ],
-"godišnjaci: 1958/59, 1959/60",
+"godišnjaci: 1957/58, 1958/59, 1959/60",
 []
 ],
 [
@@ -777,7 +782,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55, 1955/56",
+"godišnjaci: 1953/54, 1954/55, 1955/56, 1956/57",
 []
 ],
 [
@@ -851,7 +856,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77, 1977/78, 1978/79, 1979/80",
+"godišnjaci: 1972/73, 1976/77, 1977/78, 1978/79",
 []
 ],
 [
@@ -1060,7 +1065,7 @@
 20,
 10
 ],
-"godišnjaci: 1969/70, 1971/72, 1973/74",
+"godišnjaci: 1969/70, 1970/71, 1971/72, 1973/74",
 []
 ],
 [
@@ -1122,9 +1127,10 @@
 1934,
 [
 1,
-3
+3,
+16
 ],
-"godišnjaci: 1954/55, 1955/56, 1956/57",
+"godišnjaci: 1954/55, 1955/56, 1956/57, 1957/58",
 []
 ],
 [
@@ -1142,7 +1148,7 @@
 [
 2
 ],
-"godišnjaci: 1965/66, 1967/68, 1968/69",
+"godišnjaci: 1965/66, 1967/68, 1968/69, 1969/70",
 []
 ],
 [
@@ -1160,7 +1166,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -1169,7 +1175,7 @@
 [
 2
 ],
-"godišnjaci: 1965/66, 1966/67",
+"godišnjaci: 1965/66, 1966/67, 1969/70, 1970/71",
 []
 ],
 [
@@ -1196,7 +1202,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77",
+"godišnjaci: 1974/75, 1976/77",
 []
 ],
 [
@@ -1205,7 +1211,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77, 1977/78, 1978/79, 1979/80",
+"godišnjaci: 1973/74, 1974/75, 1976/77, 1977/78",
 []
 ],
 [
@@ -1214,7 +1220,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77, 1979/80",
+"godišnjaci: 1974/75, 1976/77, 1979/80",
 []
 ],
 [
@@ -1241,7 +1247,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -1269,7 +1275,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -1306,9 +1312,10 @@
 "Marko Vujković",
 1950,
 [
-2
+2,
+3
 ],
-"godišnjaci: 1975/76",
+"godišnjaci: 1970/71, 1971/72, 1973/74, 1975/76",
 []
 ],
 [
@@ -1364,7 +1371,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77, 1977/78, 1978/79, 1979/80",
+"godišnjaci: 1971/72, 1972/73, 1973/74, 1974/75",
 []
 ],
 [
@@ -1382,7 +1389,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77",
+"godišnjaci: 1974/75, 1976/77",
 []
 ],
 [
@@ -1488,7 +1495,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77",
+"godišnjaci: 1972/73, 1976/77",
 []
 ],
 [
@@ -1541,9 +1548,10 @@
 1953,
 [
 1,
+20,
 10
 ],
-"godišnjaci: 1973/74",
+"godišnjaci: 1973/74, 1974/75",
 []
 ],
 [
@@ -1635,7 +1643,7 @@
 [
 2
 ],
-"godišnjaci: 1958/59, 1959/60",
+"godišnjaci: 1955/56, 1956/57, 1957/58, 1958/59",
 []
 ],
 [
@@ -1653,7 +1661,7 @@
 [
 2
 ],
-"godišnjaci: 1965/66",
+"godišnjaci: 1965/66, 1970/71",
 []
 ],
 [
@@ -1671,7 +1679,7 @@
 [
 3
 ],
-"godišnjaci: 1954/55, 1955/56",
+"godišnjaci: 1954/55, 1955/56, 1956/57, 1957/58",
 []
 ],
 [
@@ -1680,7 +1688,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -1689,7 +1697,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -1698,7 +1706,7 @@
 [
 3
 ],
-"godišnjaci: 1968/69, 1976/77, 1977/78",
+"godišnjaci: 1968/69, 1969/70, 1970/71, 1971/72",
 []
 ],
 [
@@ -1743,7 +1751,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -1825,7 +1833,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48, 1950, 1951",
 []
 ],
 [
@@ -1897,7 +1905,7 @@
 [
 3
 ],
-"godišnjaci: 1955/56",
+"godišnjaci: 1955/56, 1956/57, 1957/58",
 []
 ],
 [
@@ -1916,7 +1924,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55, 1955/56",
+"godišnjaci: 1950, 1951, 1953/54, 1954/55",
 []
 ],
 [
@@ -1943,7 +1951,7 @@
 [
 2
 ],
-"godišnjaci: 1958/59, 1959/60, 1960/61",
+"godišnjaci: 1955/56, 1956/57, 1957/58, 1958/59",
 []
 ],
 [
@@ -1988,7 +1996,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77",
+"godišnjaci: 1973/74, 1974/75, 1976/77",
 []
 ],
 [
@@ -2035,7 +2043,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -2044,7 +2052,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54, 1954/55, 1955/56",
+"godišnjaci: 1951, 1953/54, 1954/55, 1955/56",
 []
 ],
 [
@@ -2053,7 +2061,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1947/48",
 []
 ],
 [
@@ -2080,7 +2088,7 @@
 [
 2
 ],
-"godišnjaci: 1967/68, 1968/69",
+"godišnjaci: 1967/68, 1968/69, 1969/70, 1970/71",
 []
 ],
 [
@@ -2117,7 +2125,7 @@
 [
 3
 ],
-"godišnjaci: 1955/56, 1960/61, 1962/63, 1963/64",
+"godišnjaci: 1955/56, 1956/57, 1958/59, 1959/60",
 []
 ],
 [
@@ -2126,7 +2134,7 @@
 [
 2
 ],
-"godišnjaci: 1966/67, 1967/68, 1968/69",
+"godišnjaci: 1966/67, 1967/68, 1968/69, 1969/70",
 []
 ],
 [
@@ -2185,7 +2193,7 @@
 16,
 10
 ],
-"godišnjaci: 1955/56, 1956/57, 1960/61, 1962/63",
+"godišnjaci: 1955/56, 1956/57, 1957/58, 1958/59",
 []
 ],
 [
@@ -2243,7 +2251,7 @@
 20,
 10
 ],
-"godišnjaci: 1967/68, 1971/72, 1972/73, 1973/74",
+"godišnjaci: 1967/68, 1970/71, 1971/72, 1972/73",
 []
 ],
 [
@@ -2262,7 +2270,7 @@
 1,
 16
 ],
-"godišnjaci: 1960/61, 1962/63, 1963/64, 1964/65",
+"godišnjaci: 1957/58, 1958/59, 1960/61, 1962/63",
 []
 ],
 [
@@ -2291,7 +2299,7 @@
 20,
 10
 ],
-"godišnjaci: 1948/49, 1952, 1952/53",
+"godišnjaci: 1948/49, 1951, 1952, 1952/53",
 []
 ],
 [
@@ -2394,7 +2402,7 @@
 [
 3
 ],
-"godišnjaci: 1955/56, 1960/61, 1962/63, 1963/64",
+"godišnjaci: 1955/56, 1956/57, 1959/60, 1960/61",
 []
 ],
 [
@@ -2403,7 +2411,7 @@
 [
 2
 ],
-"godišnjaci: 1946/47",
+"godišnjaci: 1946/47, 1950",
 []
 ],
 [
@@ -2450,9 +2458,10 @@
 "Žarko Maksan",
 1935,
 [
-0
+0,
+2
 ],
-"godišnjaci: 1955/56",
+"godišnjaci: 1955/56, 1956/57",
 []
 ],
 [
@@ -2497,9 +2506,10 @@
 1946,
 [
 1,
+16,
 10
 ],
-"godišnjaci: 1964/65",
+"godišnjaci: 1964/65, 1969/70",
 []
 ],
 [
@@ -2517,7 +2527,7 @@
 [
 3
 ],
-"godišnjaci: 1967/68, 1968/69",
+"godišnjaci: 1967/68, 1968/69, 1969/70, 1970/71",
 []
 ],
 [
@@ -2539,12 +2549,48 @@
 []
 ],
 [
+"Angelo Zicovich",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Angelo Zikovich",
+0,
+[
+2
+],
+"godišnjaci: 1950",
+[]
+],
+[
+"Angelo Ziković",
+0,
+[
+2
+],
+"godišnjaci: 1951",
+[]
+],
+[
+"Ante Doričić",
+0,
+[
+2
+],
+"godišnjaci: 1951, 1955/56",
+[]
+],
+[
 "Ante Dragun",
 0,
 [
 3
 ],
-"godišnjaci: 1968/69",
+"godišnjaci: 1968/69, 1969/70, 1970/71",
 []
 ],
 [
@@ -2557,12 +2603,111 @@
 []
 ],
 [
+"Anton Kivela",
+0,
+[
+2
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
 "Antonio Mario Nori",
 0,
 [
 2
 ],
 "godišnjaci: 1946/47",
+[]
+],
+[
+"Antun Barišić",
+0,
+[
+3
+],
+"godišnjaci: 1965/66",
+[]
+],
+[
+"Antun Batinić",
+0,
+[
+3
+],
+"godišnjaci: 1972/73, 1973/74, 1974/75",
+[]
+],
+[
+"Antun Lončar",
+0,
+[
+3
+],
+"godišnjaci: 1972/73, 1973/74",
+[]
+],
+[
+"Antun Mandić",
+0,
+[
+3
+],
+"godišnjaci: 1973/74",
+[]
+],
+[
+"Antun Nagyszombaty",
+0,
+[
+3
+],
+"godišnjaci: 1950",
+[]
+],
+[
+"Antun Nađsombat",
+0,
+[
+3
+],
+"godišnjaci: 1948/49, 1951",
+[]
+],
+[
+"Ario Ansel",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Attilio Cergnar",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Bogdan Žakula",
+0,
+[
+3
+],
+"godišnjaci: 1969/70",
+[]
+],
+[
+"Bojan Tomić",
+0,
+[
+2
+],
+"godišnjaci: 1970/71",
 []
 ],
 [
@@ -2580,7 +2725,25 @@
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63, 1963/64, 1964/65",
+"godišnjaci: 1959/60, 1960/61, 1962/63, 1963/64",
+[]
+],
+[
+"Boro Bejatović",
+0,
+[
+3
+],
+"godišnjaci: 1973/74",
+[]
+],
+[
+"Boro Gavrilović",
+0,
+[
+3
+],
+"godišnjaci: 1971/72",
 []
 ],
 [
@@ -2589,7 +2752,16 @@
 [
 3
 ],
-"godišnjaci: 1960/61",
+"godišnjaci: 1959/60, 1960/61",
+[]
+],
+[
+"Božidar Zagoršćak",
+0,
+[
+3
+],
+"godišnjaci: 1948/49, 1950",
 []
 ],
 [
@@ -2611,6 +2783,15 @@
 []
 ],
 [
+"Branislav Milković",
+0,
+[
+2
+],
+"godišnjaci: 1955/56, 1956/57",
+[]
+],
+[
 "Branislav Radojević",
 0,
 [
@@ -2625,7 +2806,61 @@
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63, 1963/64, 1964/65",
+"godišnjaci: 1958/59, 1959/60, 1960/61, 1962/63",
+[]
+],
+[
+"Branko Lukaček",
+0,
+[
+3
+],
+"godišnjaci: 1971/72",
+[]
+],
+[
+"Branko Mihaljević",
+0,
+[
+3
+],
+"godišnjaci: 1951",
+[]
+],
+[
+"Branko Milanović",
+0,
+[
+3
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Branko Nikolić",
+0,
+[
+3
+],
+"godišnjaci: 1956/57, 1957/58",
+[]
+],
+[
+"Bruno Peršić",
+0,
+[
+2
+],
+"godišnjaci: 1955/56",
+[]
+],
+[
+"Cesare Oblak",
+0,
+[
+2
+],
+"godišnjaci: 1951",
 []
 ],
 [
@@ -2638,12 +2873,49 @@
 []
 ],
 [
+"Darko Pavletić",
+0,
+[
+2
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
 "Dejan Ćirić",
 0,
 [
 3
 ],
 "godišnjaci: 1968/69",
+[]
+],
+[
+"Donato Peloza",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Dragan Babić",
+0,
+[
+3
+],
+"godišnjaci: 1970/71, 1971/72",
+[]
+],
+[
+"Dragan Gabrić",
+0,
+[
+2,
+16
+],
+"godišnjaci: 1951, 1955/56, 1956/57",
 []
 ],
 [
@@ -2654,6 +2926,33 @@
 3
 ],
 "godišnjaci: 1960/61, 1961/62, 1962/63",
+[]
+],
+[
+"Dragan Rajović",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Drago Fegeli",
+0,
+[
+3
+],
+"godišnjaci: 1956/57, 1957/58",
+[]
+],
+[
+"Drago Grizbaher",
+0,
+[
+3
+],
+"godišnjaci: 1972/73, 1973/74",
 []
 ],
 [
@@ -2675,6 +2974,24 @@
 []
 ],
 [
+"Drago Vranković",
+0,
+[
+2
+],
+"godišnjaci: 1955/56, 1956/57",
+[]
+],
+[
+"Drago Vukosavljević",
+0,
+[
+3
+],
+"godišnjaci: 1970/71",
+[]
+],
+[
 "Dragutin Lihtar",
 0,
 [
@@ -2689,7 +3006,7 @@
 [
 3
 ],
-"godišnjaci: 1962/63, 1963/64",
+"godišnjaci: 1958/59, 1962/63, 1963/64",
 []
 ],
 [
@@ -2698,7 +3015,34 @@
 [
 3
 ],
-"godišnjaci: 1960/61, 1963/64",
+"godišnjaci: 1959/60, 1960/61, 1963/64",
+[]
+],
+[
+"Dušan Bašić",
+0,
+[
+3
+],
+"godišnjaci: 1972/73",
+[]
+],
+[
+"Duško Mišić",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Edo Pleše",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
 []
 ],
 [
@@ -2720,6 +3064,51 @@
 []
 ],
 [
+"Ervin Žibret",
+0,
+[
+3
+],
+"godišnjaci: 1950",
+[]
+],
+[
+"Etore Surina",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Eugen Ravnik",
+0,
+[
+2
+],
+"godišnjaci: 1955/56, 1956/57, 1957/58",
+[]
+],
+[
+"Eugen Švast",
+0,
+[
+2
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
+"Fadil Sejdić",
+0,
+[
+3
+],
+"godišnjaci: 1948/49, 1950, 1951",
+[]
+],
+[
 "Franjo Mesaroš",
 0,
 [
@@ -2735,6 +3124,24 @@
 3
 ],
 "godišnjaci: 1963/64, 1964/65, 1965/66",
+[]
+],
+[
+"Franz Tretinjak",
+0,
+[
+3
+],
+"godišnjaci: 1950",
+[]
+],
+[
+"Giovanni Car",
+0,
+[
+2
+],
+"godišnjaci: 1951",
 []
 ],
 [
@@ -2756,12 +3163,39 @@
 []
 ],
 [
+"Igor Fabijanac",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Ilario Krisman",
+0,
+[
+2
+],
+"godišnjaci: 1947/48, 1950",
+[]
+],
+[
+"Ilija Malenčić",
+0,
+[
+2
+],
+"godišnjaci: 1950",
+[]
+],
+[
 "Ivan Bjelić",
 0,
 [
 3
 ],
-"godišnjaci: 1963/64, 1964/65, 1966/67",
+"godišnjaci: 1963/64, 1964/65, 1965/66, 1966/67",
 []
 ],
 [
@@ -2774,6 +3208,96 @@
 []
 ],
 [
+"Ivan Car",
+0,
+[
+2
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
+"Ivan Glaser",
+0,
+[
+3
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Ivan Gucmirtl",
+0,
+[
+3
+],
+"godišnjaci: 1958/59",
+[]
+],
+[
+"Ivan Krković",
+0,
+[
+2
+],
+"godišnjaci: 1955/56",
+[]
+],
+[
+"Ivan Miličić",
+0,
+[
+3
+],
+"godišnjaci: 1957/58, 1958/59",
+[]
+],
+[
+"Ivan Pavičić",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Ivan Pernar",
+0,
+[
+3
+],
+"godišnjaci: 1948/49",
+[]
+],
+[
+"Ivan Tomljenović",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Ivan Vidoš",
+0,
+[
+2
+],
+"godišnjaci: 1973/74",
+[]
+],
+[
+"Ivan Vuković",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
 "Ivica Božičević",
 0,
 [
@@ -2783,12 +3307,21 @@
 []
 ],
 [
+"Ivica Farkaš",
+0,
+[
+3
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
 "Ivica Rukavina",
 0,
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63, 1963/64, 1964/65",
+"godišnjaci: 1957/58, 1958/59, 1959/60, 1960/61",
 []
 ],
 [
@@ -2815,7 +3348,7 @@
 [
 3
 ],
-"godišnjaci: 1966/67, 1967/68, 1968/69",
+"godišnjaci: 1966/67, 1967/68, 1968/69, 1969/70",
 []
 ],
 [
@@ -2828,12 +3361,39 @@
 []
 ],
 [
+"Josip Butković",
+0,
+[
+2
+],
+"godišnjaci: 1951",
+[]
+],
+[
 "Josip Ham",
 0,
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63, 1963/64, 1964/65",
+"godišnjaci: 1957/58, 1958/59, 1959/60, 1960/61",
+[]
+],
+[
+"Josip Jeseničnik",
+0,
+[
+2
+],
+"godišnjaci: 1971/72",
+[]
+],
+[
+"Josip Kezdi",
+0,
+[
+3
+],
+"godišnjaci: 1950, 1951",
 []
 ],
 [
@@ -2842,7 +3402,16 @@
 [
 3
 ],
-"godišnjaci: 1953/54",
+"godišnjaci: 1950, 1951, 1953/54",
+[]
+],
+[
+"Josip Lukaček",
+0,
+[
+3
+],
+"godišnjaci: 1972/73",
 []
 ],
 [
@@ -2860,7 +3429,25 @@
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63, 1966/67, 1967/68",
+"godišnjaci: 1958/59, 1960/61, 1962/63, 1966/67",
+[]
+],
+[
+"Josip Wagner",
+0,
+[
+3
+],
+"godišnjaci: 1969/70",
+[]
+],
+[
+"Jovan Mrđanov",
+0,
+[
+3
+],
+"godišnjaci: 1957/58",
 []
 ],
 [
@@ -2882,6 +3469,15 @@
 []
 ],
 [
+"Kiš Mijo",
+0,
+[
+3
+],
+"godišnjaci: 1948/49",
+[]
+],
+[
 "Krešimir Gucmirtl",
 0,
 [
@@ -2896,7 +3492,97 @@
 [
 3
 ],
-"godišnjaci: 1963/64",
+"godišnjaci: 1959/60, 1963/64",
+[]
+],
+[
+"Krsto Lazić",
+0,
+[
+3
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Krunoslav Gilić",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Lazar Slavković",
+0,
+[
+3
+],
+"godišnjaci: 1959/60",
+[]
+],
+[
+"Livio Brusić",
+0,
+[
+2
+],
+"godišnjaci: 1955/56, 1956/57, 1957/58",
+[]
+],
+[
+"Ljubiša Arsenović",
+0,
+[
+2
+],
+"godišnjaci: 1955/56",
+[]
+],
+[
+"Ljubomir Ajduković",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Ljubomir Božić",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Ljudevit Bracoduro",
+0,
+[
+2
+],
+"godišnjaci: 1951",
+[]
+],
+[
+"Ljudevit Rupnik",
+0,
+[
+3
+],
+"godišnjaci: 1948/49",
+[]
+],
+[
+"Luciano Bartolomei",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
 []
 ],
 [
@@ -2909,12 +3595,40 @@
 []
 ],
 [
+"Marin Žužić",
+0,
+[
+3
+],
+"godišnjaci: 1973/74, 1974/75",
+[]
+],
+[
+"Marino Brenco",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Mario Jutt",
+0,
+[
+2,
+20
+],
+"godišnjaci: 1970/71, 1972/73, 1973/74",
+[]
+],
+[
 "Marko Pezelj",
 0,
 [
 3
 ],
-"godišnjaci: 1960/61",
+"godišnjaci: 1956/57, 1959/60, 1960/61",
 []
 ],
 [
@@ -2923,7 +3637,7 @@
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63, 1963/64, 1964/65",
+"godišnjaci: 1958/59, 1959/60, 1960/61, 1962/63",
 []
 ],
 [
@@ -2933,6 +3647,24 @@
 3
 ],
 "godišnjaci: 1963/64",
+[]
+],
+[
+"Mihailo Belogrlić",
+0,
+[
+3
+],
+"godišnjaci: 1958/59, 1959/60",
+[]
+],
+[
+"Mihaljević Vilim",
+0,
+[
+3
+],
+"godišnjaci: 1948/49",
 []
 ],
 [
@@ -2954,6 +3686,15 @@
 []
 ],
 [
+"Milan Adamović",
+0,
+[
+3
+],
+"godišnjaci: 1948/49, 1950",
+[]
+],
+[
 "Milan Barić",
 0,
 [
@@ -2963,12 +3704,93 @@
 []
 ],
 [
+"Milan Panić",
+0,
+[
+2
+],
+"godišnjaci: 1947/48, 1950, 1951",
+[]
+],
+[
+"Milan Relić",
+0,
+[
+3
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
+"Milan Tikas",
+0,
+[
+3
+],
+"godišnjaci: 1948/49, 1950, 1951",
+[]
+],
+[
 "Milan Vještica",
 0,
 [
 3
 ],
 "godišnjaci: 1966/67",
+[]
+],
+[
+"Milenko Lozušić",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Miljenko Mazi",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Milorad Ljubačev",
+0,
+[
+2
+],
+"godišnjaci: 1947/48, 1950, 1951",
+[]
+],
+[
+"Milorad Samardžija",
+0,
+[
+3
+],
+"godišnjaci: 1969/70, 1970/71",
+[]
+],
+[
+"Miloš Jovanović",
+0,
+[
+3
+],
+"godišnjaci: 1956/57, 1957/58, 1958/59, 1959/60",
+[]
+],
+[
+"Milutin Ninković",
+0,
+[
+2
+],
+"godišnjaci: 1955/56",
 []
 ],
 [
@@ -2986,7 +3808,16 @@
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63, 1963/64",
+"godišnjaci: 1958/59, 1959/60, 1960/61, 1962/63",
+[]
+],
+[
+"Miroslav Dacijev",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
 []
 ],
 [
@@ -3004,7 +3835,7 @@
 [
 3
 ],
-"godišnjaci: 1955/56",
+"godišnjaci: 1955/56, 1956/57, 1957/58",
 []
 ],
 [
@@ -3035,6 +3866,15 @@
 []
 ],
 [
+"Nikica Zupčić",
+0,
+[
+2
+],
+"godišnjaci: 1973/74",
+[]
+],
+[
 "Nikola Babić",
 0,
 [
@@ -3049,7 +3889,16 @@
 [
 3
 ],
-"godišnjaci: 1965/66, 1967/68, 1968/69",
+"godišnjaci: 1965/66, 1966/67, 1967/68, 1968/69",
+[]
+],
+[
+"Nikola Relić",
+0,
+[
+2
+],
+"godišnjaci: 1955/56, 1956/57",
 []
 ],
 [
@@ -3058,7 +3907,25 @@
 [
 3
 ],
-"godišnjaci: 1960/61",
+"godišnjaci: 1958/59, 1959/60, 1960/61",
+[]
+],
+[
+"Nikola Vojvodić",
+0,
+[
+3
+],
+"godišnjaci: 1972/73",
+[]
+],
+[
+"Nino Vlah",
+0,
+[
+2
+],
+"godišnjaci: 1955/56",
 []
 ],
 [
@@ -3067,7 +3934,34 @@
 [
 3
 ],
-"godišnjaci: 1968/69",
+"godišnjaci: 1968/69, 1969/70, 1970/71, 1971/72",
+[]
+],
+[
+"Pavao Zbanatski",
+0,
+[
+3
+],
+"godišnjaci: 1948/49",
+[]
+],
+[
+"Pavo Zbanatski",
+0,
+[
+3
+],
+"godišnjaci: 1950",
+[]
+],
+[
+"Petar Gavrilović",
+0,
+[
+3
+],
+"godišnjaci: 1969/70",
 []
 ],
 [
@@ -3094,7 +3988,7 @@
 [
 3
 ],
-"godišnjaci: 1953/54",
+"godišnjaci: 1951, 1953/54",
 []
 ],
 [
@@ -3107,12 +4001,39 @@
 []
 ],
 [
+"Radivoje Popović",
+0,
+[
+3
+],
+"godišnjaci: 1951",
+[]
+],
+[
+"Ranko Lakić",
+0,
+[
+2
+],
+"godišnjaci: 1970/71",
+[]
+],
+[
 "Rifat Adžulović",
 0,
 [
 3
 ],
 "godišnjaci: 1967/68",
+[]
+],
+[
+"Risto Nikolić",
+0,
+[
+2
+],
+"godišnjaci: 1950",
 []
 ],
 [
@@ -3125,12 +4046,66 @@
 []
 ],
 [
+"Savo Prodanović",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Sead Begić",
+0,
+[
+3
+],
+"godišnjaci: 1969/70",
+[]
+],
+[
 "Sead Bećarević",
 0,
 [
 3
 ],
 "godišnjaci: 1966/67",
+[]
+],
+[
+"Sergio Makin",
+0,
+[
+2
+],
+"godišnjaci: 1970/71, 1971/72",
+[]
+],
+[
+"Silvano Chinchella",
+0,
+[
+2
+],
+"godišnjaci: 1947/48, 1951",
+[]
+],
+[
+"Silvano Sinosich",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Silvano Sinošić",
+0,
+[
+2
+],
+"godišnjaci: 1950",
 []
 ],
 [
@@ -3143,12 +4118,30 @@
 []
 ],
 [
+"Slavko Vojnović",
+0,
+[
+3
+],
+"godišnjaci: 1951",
+[]
+],
+[
 "Slavko Špehar",
 0,
 [
 3
 ],
 "godišnjaci: 1962/63, 1963/64, 1964/65, 1965/66",
+[]
+],
+[
+"Slobodan Kitić",
+0,
+[
+3
+],
+"godišnjaci: 1959/60",
 []
 ],
 [
@@ -3161,6 +4154,15 @@
 []
 ],
 [
+"Slobodan Miljković",
+0,
+[
+3
+],
+"godišnjaci: 1970/71, 1971/72, 1972/73, 1973/74",
+[]
+],
+[
 "Slobodan Čendić",
 0,
 [
@@ -3170,12 +4172,58 @@
 []
 ],
 [
+"Stevan Osojnak",
+0,
+[
+2
+],
+"godišnjaci: 1950",
+[]
+],
+[
+"Stevan Sekereš",
+0,
+[
+3
+],
+"godišnjaci: 1957/58",
+[]
+],
+[
+"Stevica Divjački",
+0,
+[
+3
+],
+"godišnjaci: 1957/58, 1958/59, 1959/60",
+[]
+],
+[
+"Stevica Krsmanović",
+0,
+[
+2,
+3
+],
+"godišnjaci: 1969/70, 1970/71, 1971/72",
+[]
+],
+[
+"Stjepan Jeger",
+0,
+[
+3
+],
+"godišnjaci: 1957/58, 1958/59",
+[]
+],
+[
 "Stjepan Peršić",
 0,
 [
 3
 ],
-"godišnjaci: 1960/61",
+"godišnjaci: 1958/59, 1960/61",
 []
 ],
 [
@@ -3188,12 +4236,103 @@
 []
 ],
 [
+"Svetislav Stefanović",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Svetozar Vrajić",
+0,
+[
+3
+],
+"godišnjaci: 1973/74",
+[]
+],
+[
+"Teodor Nikolnikov",
+0,
+[
+2,
+3
+],
+"godišnjaci: 1948/49, 1950, 1951",
+[]
+],
+[
+"Tihomir Mrvoš",
+0,
+[
+2
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
+"Tomislav Kovačić",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Tomislav Mihovilović",
+0,
+[
+2
+],
+"godišnjaci: 1951",
+[]
+],
+[
+"Umberto Vecchietti",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Velimir Đorđević",
+0,
+[
+3
+],
+"godišnjaci: 1959/60",
+[]
+],
+[
 "Veljko Vojvodić",
 0,
 [
 3
 ],
 "godišnjaci: 1960/61",
+[]
+],
+[
+"Vinicio Zidarić",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Vito Paravić",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
 []
 ],
 [
@@ -3206,12 +4345,39 @@
 []
 ],
 [
+"Vladimir Adamović",
+0,
+[
+3
+],
+"godišnjaci: 1950",
+[]
+],
+[
 "Vlado Domazet",
 0,
 [
 2
 ],
 "godišnjaci: 1958/59, 1959/60",
+[]
+],
+[
+"Vlado Golja",
+0,
+[
+2
+],
+"godišnjaci: 1969/70, 1970/71, 1971/72, 1972/73",
+[]
+],
+[
+"Vlado Horvat",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
 []
 ],
 [
@@ -3224,12 +4390,39 @@
 []
 ],
 [
+"Vlado Uskoković",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
 "Vojdrag Kesić",
 0,
 [
 0
 ],
 "godišnjaci: 1946/47",
+[]
+],
+[
+"Vojislav Janković",
+0,
+[
+3
+],
+"godišnjaci: 1957/58, 1958/59",
+[]
+],
+[
+"Vojislav Pilipović",
+0,
+[
+3
+],
+"godišnjaci: 1959/60",
 []
 ],
 [
@@ -3242,6 +4435,15 @@
 []
 ],
 [
+"Zdenko Kurtović",
+0,
+[
+3
+],
+"godišnjaci: 1973/74, 1974/75",
+[]
+],
+[
 "Zdravko Mak",
 0,
 [
@@ -3251,12 +4453,48 @@
 []
 ],
 [
+"Zdravko Rupnik",
+0,
+[
+3
+],
+"godišnjaci: 1972/73, 1973/74, 1974/75",
+[]
+],
+[
 "Zdravko Čakalo",
 0,
 [
 3
 ],
-"godišnjaci: 1968/69",
+"godišnjaci: 1968/69, 1969/70, 1970/71, 1972/73",
+[]
+],
+[
+"Zlatko Križanović",
+0,
+[
+2
+],
+"godišnjaci: 1973/74",
+[]
+],
+[
+"Zlatko Majsterić",
+0,
+[
+3
+],
+"godišnjaci: 1972/73, 1973/74, 1974/75",
+[]
+],
+[
+"Zlatko Milić",
+0,
+[
+2
+],
+"godišnjaci: 1971/72",
 []
 ],
 [
@@ -3274,7 +4512,7 @@
 [
 3
 ],
-"godišnjaci: 1976/77",
+"godišnjaci: 1970/71, 1971/72, 1972/73, 1973/74",
 []
 ],
 [
@@ -3283,7 +4521,34 @@
 [
 3
 ],
-"godišnjaci: 1960/61, 1962/63",
+"godišnjaci: 1959/60, 1960/61, 1962/63",
+[]
+],
+[
+"Zoran Volf",
+0,
+[
+2
+],
+"godišnjaci: 1973/74",
+[]
+],
+[
+"Zoran Vraneš",
+0,
+[
+3
+],
+"godišnjaci: 1970/71",
+[]
+],
+[
+"Zvonimir Canjuga",
+0,
+[
+2
+],
+"godišnjaci: 1950",
 []
 ],
 [
@@ -3297,12 +4562,85 @@
 []
 ],
 [
+"Zvonko Beuc",
+0,
+[
+2,
+16
+],
+"godišnjaci: 1955/56",
+[]
+],
+[
+"Zvonko Kolak",
+0,
+[
+3
+],
+"godišnjaci: 1971/72",
+[]
+],
+[
+"Zvonko Kurtanjek",
+0,
+[
+2
+],
+"godišnjaci: 1950",
+[]
+],
+[
+"Zvonko Vukelić",
+0,
+[
+2
+],
+"godišnjaci: 1950, 1951",
+[]
+],
+[
 "Čedo Smiljanić",
 0,
 [
 3
 ],
 "godišnjaci: 1964/65, 1965/66, 1966/67, 1967/68",
+[]
+],
+[
+"Đani Benusi",
+0,
+[
+2
+],
+"godišnjaci: 1956/57",
+[]
+],
+[
+"Đuro Brkić",
+0,
+[
+3
+],
+"godišnjaci: 1974/75",
+[]
+],
+[
+"Đuro Horvatinović",
+0,
+[
+2
+],
+"godišnjaci: 1947/48",
+[]
+],
+[
+"Đuro Jarić",
+0,
+[
+3
+],
+"godišnjaci: 1958/59",
 []
 ],
 [
@@ -3321,6 +4659,15 @@
 0
 ],
 "godišnjaci: 1952/53",
+[]
+],
+[
+"Žarko Momirski",
+0,
+[
+3
+],
+"godišnjaci: 1969/70, 1970/71",
 []
 ],
 [
@@ -3348,6 +4695,15 @@
 3
 ],
 "godišnjaci: 1965/66, 1966/67, 1967/68, 1968/69",
+[]
+],
+[
+"Žitomir Palčić",
+0,
+[
+2
+],
+"godišnjaci: 1971/72",
 []
 ],
 [
@@ -3411,204 +4767,6 @@
 3
 ],
 "https://globalsportsarchive.com/en/soccer/athlete/filip-lisnic/113268/career",
-[]
-],
-[
-"Risto Nikolić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Teodor Nikolnikov",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Tihomir Mrvoš",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Silvano Sinošić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Zvonko Vukelić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Zvonko Kurtanjek",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Anton Kivela",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Milorad Ljubačev",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Ilija Malenčić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Milan Panić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Angelo Zikovich",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Eugen Švast",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Ivan Car",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Ilario Krisman",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Darko Pavletić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1950.pdf",
-[]
-],
-[
-"Ljudevit Bracoduro",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1951.pdf",
-[]
-],
-[
-"Ante Doričić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1951.pdf",
-[]
-],
-[
-"Josip Butković",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1951.pdf",
-[]
-],
-[
-"Tomislav Mihovilović",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1951.pdf",
-[]
-],
-[
-"Miljenko Batinić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2023/05/YUGOSLAVIA-SECOND-LEAGUE-1951.pdf",
-[]
-],
-[
-"Vlado Golja",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2024/07/druga-liga-west-71-72.pdf",
-[]
-],
-[
-"Bojan Tomić",
-0,
-[
-2
-],
-"https://www.historical-lineups.com/wp-content/uploads/2024/04/Druga-liga-1970-71-ovest.pdf",
 []
 ],
 [
@@ -3711,6 +4869,15 @@
 []
 ],
 [
+"Zdenko Iskra",
+1953,
+[
+0
+],
+"godišnjak 1983/84 (Z. Iskra) i sl.wikipedia",
+[]
+],
+[
 "Ivica Beljan",
 0,
 [
@@ -3726,7 +4893,7 @@
 [
 16
 ],
-"godišnjaci: 1957/58, 1960/61, 1962/63, 1963/64"
+"godišnjaci: 1957/58, 1958/59, 1960/61, 1962/63"
 ],
 [
 "Božo Broketa|1922",
@@ -3734,6 +4901,14 @@
 16
 ],
 "godišnjaci: 1946/47, 1947/48, 1948/49, 1950"
+],
+[
+"Branko Pleše|1915",
+[
+16,
+20
+],
+"godišnjaci: 1946/47, 1947/48, 1948/49, 1951"
 ],
 [
 "Branko Viđak|1920",
@@ -3754,7 +4929,7 @@
 [
 16
 ],
-"godišnjaci: 1950, 1951, 1952, 1952/53"
+"godišnjaci: 1948/49, 1950, 1951, 1952"
 ],
 [
 "Dragoljub Blažić|1938",
@@ -3768,7 +4943,7 @@
 [
 16
 ],
-"godišnjaci: 1953/54, 1954/55, 1956/57"
+"godišnjaci: 1953/54, 1954/55, 1955/56, 1956/57"
 ],
 [
 "Dražen Boban|0",
@@ -3783,7 +4958,7 @@
 16,
 20
 ],
-"godišnjaci: 1951, 1952, 1952/53, 1954/55"
+"godišnjaci: 1951, 1952, 1952/53, 1953/54"
 ],
 [
 "Goran Jurišić|0",
@@ -3792,6 +4967,20 @@
 20
 ],
 "godišnjaci: 1973/74, 1976/77"
+],
+[
+"Gordan Irović|1934",
+[
+16
+],
+"godišnjaci: 1956/57, 1957/58, 1958/59, 1959/60"
+],
+[
+"Ivica Horvat|1926",
+[
+3
+],
+"godišnjaci: 1946/47, 1947/48, 1948/49, 1950"
 ],
 [
 "Ivan Pavlica|1945",
@@ -3815,11 +5004,18 @@
 "godišnjaci: 1972/73, 1973/74, 1974/75, 1976/77"
 ],
 [
+"Ivica Kiš|0",
+[
+3
+],
+"godišnjaci: 1965/66, 1966/67, 1967/68, 1968/69"
+],
+[
 "Ivica Matković|1953",
 [
 3
 ],
-"godišnjaci: 1970/71, 1971/72, 1973/74, 1974/75"
+"godišnjaci: 1970/71, 1971/72, 1972/73, 1973/74"
 ],
 [
 "Ivica Tanković|0",
@@ -3842,6 +5038,13 @@
 20
 ],
 "godišnjaci: 1967/68, 1969/70, 1970/71, 1973/74"
+],
+[
+"Josip Drago Horvat|1924",
+[
+20
+],
+"godišnjaci: 1946/47, 1947/48, 1948/49, 1950"
 ],
 [
 "Joško Duplančić|0",
@@ -3886,6 +5089,13 @@
 "godišnjaci: 1946/47, 1948/49, 1950, 1951"
 ],
 [
+"Miljenko Batinić|1921",
+[
+2
+],
+"godišnjaci: 1946/47, 1947/48, 1948/49, 1950"
+],
+[
 "Mirko Mijović|0",
 [
 20
@@ -3897,14 +5107,21 @@
 [
 20
 ],
-"godišnjaci: 1974/75, 1975/76, 1976/77, 1978/79"
+"godišnjaci: 1972/73, 1973/74, 1974/75, 1975/76"
 ],
 [
 "Mladen Cukon|1946",
 [
 20
 ],
-"godišnjaci: 1966/67, 1974/75, 1976/77"
+"godišnjaci: 1966/67, 1970/71, 1971/72, 1972/73"
+],
+[
+"Pavle Garov|1939",
+[
+20
+],
+"godišnjaci: 1956/57, 1957/58, 1958/59, 1959/60"
 ],
 [
 "Petar Lončarić|0",
@@ -3932,21 +5149,28 @@
 [
 16
 ],
-"godišnjaci: 1957/58, 1960/61, 1962/63"
+"godišnjaci: 1957/58, 1958/59, 1960/61, 1962/63"
 ],
 [
 "Vilim Medved|0",
 [
 20
 ],
-"godišnjaci: 1946/47, 1952, 1952/53, 1954/55"
+"godišnjaci: 1946/47, 1952, 1952/53, 1953/54"
 ],
 [
 "Vladimir Kovačić|1950",
 [
 20
 ],
-"godišnjaci: 1967/68, 1969/70, 1972/73"
+"godišnjaci: 1967/68, 1969/70, 1970/71, 1972/73"
+],
+[
+"Vladimir Majerović|1929",
+[
+20
+],
+"godišnjaci: 1952, 1952/53, 1953/54, 1954/55"
 ],
 [
 "Vladimir Smolčić|0",
@@ -3954,6 +5178,13 @@
 3
 ],
 "godišnjaci: 1969/70, 1970/71, 1971/72, 1974/75"
+],
+[
+"Vladimir Šal|1932",
+[
+3
+],
+"godišnjaci: 1950, 1951, 1952/53, 1955/56"
 ],
 [
 "Zdravko Prelčec|0",
@@ -3975,6 +5206,20 @@
 20
 ],
 "godišnjaci: 1963/64, 1964/65, 1965/66, 1966/67"
+],
+[
+"Zlatomir Obradov|1941",
+[
+3
+],
+"godišnjaci: 1966/67, 1967/68, 1969/70, 1970/71"
+],
+[
+"Želimir Stinčić|1950",
+[
+20
+],
+"godišnjaci: 1974/75, 1976/77, 1977/78, 1978/79"
 ],
 [
 "Željko Jurin|0",

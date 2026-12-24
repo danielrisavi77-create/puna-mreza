@@ -15,9 +15,9 @@ def god(m):
     if not g: return 0
     g=int(g);g=g if g>99 else 1900+g
     return g if 1895<=g<=1976 else 0
-KL=[('x',r'PANČEVO|ZRENJANIN|\(ZR|KULA|BEOGRAD|SARAJEVO|SKOPLJE|SUBOTICA|NOVI SAD|TUZLA|MOSTAR|MARIBOR|LJUBLJANA'),('cibalia',r'VINKOVCI|DINAMO \(?V'),('hajduk','HAJDUK'),('zagreb',r'^\W*(?:\d+\W+)?(?:NK |NOGOMETNI KLUB )?\W*ZAGREB'),('dinamo','DINAMO'),
+KL=[('x',r'PANČEVO|ZRENJANIN|\(ZR|KULA|BEOGRAD|SARAJEVO|SKOPLJE|SUBOTICA|NOVI SAD|TUZLA|MOSTAR|MARIBOR|LJUBLJANA'),('cibalia',r'VINKOVCI|DINAMO \(?V'),('metalac','METALAC'),('hajduk','HAJDUK'),('zagreb',r'^\W*(?:\d+\W+)?(?:NK |NOGOMETNI KLUB )?\W*ZAGREB'),('dinamo','DINAMO'),
  ('lokomotiva','LOKOMOTIVA.*ZAGREB'),('orijent','ORIJENT'),('uljanik','ULJANIK'),('rijeka','RIJEKA|KVARNER'),('osijek','OSIJEK|SLAVONIJA|UDARNIK'),('sibenik','ŠIBENIK'),('varazdin','VARTEKS|VARAŽDIN'),('zadar','ZADAR'),
- ('split',r'^\W*(?:\d+\W+)?(?:R?NK |RADNIČKI NOGOMETNI KLUB |RSD |RFD )?\W*SPLIT'),('istra','ISTRA'),('segesta','SEGESTA'),('karlovac','KARLOVAC'),('borovo','BOROVO'),('tresnjevka','TREŠNJEVKA'),('belisce','BELIŠĆE'),('metalac','METALAC.*ZAGREB'),('gosk','GOŠK|DUBROVNIK'),('junak','JUNAK'),('solin','SOLIN'),('bspk','SLAVONSKI BROD'),('sesvete','SESVETE'),('medimurje','ČAKOVEC')]
+ ('split',r'^\W*(?:\d+\W+)?(?:R?NK |RADNIČKI NOGOMETNI KLUB |RSD |RFD )?\W*SPLIT'),('istra','ISTRA'),('segesta','SEGESTA'),('karlovac','KARLOVAC'),('borovo','BOROVO'),('tresnjevka','TREŠNJEVKA'),('belisce','BELIŠĆE'),('gosk','GOŠK|DUBROVNIK'),('junak','JUNAK'),('solin','SOLIN'),('bsk','SLAVONSKI BROD'),('sesvete','SESVETE'),('medimurje','ČAKOVEC')]
 def klub(l):
     t=l.upper().replace('Ð','Đ')
     for k,r in KL:
