@@ -2,7 +2,7 @@
 
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
-- Album i utrka (krajnji cilj): tko će prvi skupiti svih 2438 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
+- Album i utrka (krajnji cilj): tko će prvi skupiti svih 2514 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
 - Serija (glavni mod): 25 sekundi po sličici, igraš dok ne pogriješiš, koliko puta dnevno želiš. Popunjena mreža donosi novu i težu, kasnije i s desetljećima rođenja.
 - Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
@@ -24,10 +24,10 @@ npm start                    # http://localhost:8788
 
 ## Objava
 
-- Stranica: GitHub Pages, grana `main`, mapa `/docs`.
-- API: Neon Function `igra` iz `api/neon.mjs` (esbuild, jedna datoteka `index.mjs`), postavka `BAZA=mreza`. Adresu baze Neon daje sam. Adresa API-ja je u `alati/api.txt`.
-- Dopuštene stranice: `STRANICE` u `api/jezgra.mjs`. Promijeni ih kad stigne domena.
-- Besplatni Neon ima milijun poziva mjesečno, a otvoreni dvoboj pita za potez svake dvije sekunde. GitHub Pages nije za komercijalne stranice, pa prije oglasa stranicu treba preseliti.
+- Stranica: Vercel, projekt `puna-mreza`, mapa `docs/` (`vercel.json`). Svako spajanje u `main` objavljuje novu verziju.
+- API: Neon Function `igra` iz `server/neon.mjs` (esbuild, jedna datoteka `index.mjs`), postavka `BAZA=mreza`. Adresu baze Neon daje sam. Adresa API-ja je u `alati/api.txt`.
+- Dopuštene stranice: `STRANICE` u `server/jezgra.mjs`. Promijeni ih kad stigne domena.
+- Besplatni Neon ima milijun poziva mjesečno, a otvoreni dvoboj pita za potez svake dvije sekunde.
 
 ## Zaštita od varanja
 
@@ -41,8 +41,8 @@ npm start                    # http://localhost:8788
 | Mjesto | Što je |
 |---|---|
 | `db/migrations/` | tablice i sva pravila igre u Postgres funkcijama |
-| `api/jezgra.mjs` | popis dopuštenih funkcija, anonimna prijava potpisanim ključem |
-| `api/neon.mjs`, `netlify/functions/`, `api/lokalno.mjs` | isti API na Neonu, Netlifyju i lokalno |
+| `server/jezgra.mjs` | popis dopuštenih funkcija, anonimna prijava potpisanim ključem |
+| `server/neon.mjs`, `netlify/functions/`, `server/lokalno.mjs` | isti API na Neonu, Netlifyju i lokalno |
 | `db/tests/`, `test/` | testovi pravila, prototipa i cijelog toka s dva igrača |
 
 Obrazac za anonimne igrače, lige s kodom i ljestvicu preuzet je iz igre „Baba, nije bilo tako!”.
@@ -63,7 +63,7 @@ Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa
 
 ## Podaci
 
-6217 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
+6203 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
 
 Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije, članci o sezonama te popisi momčadi iz jugoslavenskih godišnjaka 1946. do 1991. (historical-lineups.com). Skripte su u `alati/izvori/`.
 
@@ -85,6 +85,6 @@ Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu 
 
 ## Sljedeće
 
-1. Uključiti GitHub Pages, pa test s malom grupom.
+1. Test s malom grupom.
 2. Točnost baze, uz prijave igrača (tablica `reports`).
 3. Domena i javna objava.

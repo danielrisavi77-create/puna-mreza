@@ -10,7 +10,7 @@ const FN = { my_state: [], guess: ['p_day', 'p_cell', 'p_player'], give_up: ['p_
 const NEW = new Set(['guess', 'give_up', 'save_profile', 'report_missing', 'run_start', 'duel_new', 'duel_join', 'duel_get']); // samo one smiju otvoriti novog igrača
 const OPEN = { my_state: null, my_album: [], run_get: null, my_leagues: [], club_board: { players_today: 0, clubs: [] } };
 const SVI = new Set(['utrka']); // vidi i tko još nije igrao
-const STRANICE = (process.env.STRANICE || 'https://danielrisavi77-create.github.io').split(','); // odakle se smije zvati
+const STRANICE = (process.env.STRANICE || 'https://puna-mreza.vercel.app').split(','); // odakle se smije zvati
 
 // SESSION_SECRET nije obavezan: bez njega se ključ izvodi iz lozinke baze (promjena lozinke tada odjavi sve igrače)
 const key = () => { const k = process.env.SESSION_SECRET, d = process.env.DATABASE_URL; if (k) { if (k.length < 32) throw new Error('SESSION_SECRET je prekratak'); return k; }

@@ -1,4 +1,4 @@
-// Lokalni server: DATABASE_URL=... SESSION_SECRET=... node api/lokalno.mjs
+// Lokalni server: DATABASE_URL=... SESSION_SECRET=... node server/lokalno.mjs
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';

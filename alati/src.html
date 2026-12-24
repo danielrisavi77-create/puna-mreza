@@ -84,7 +84,7 @@ dialog{border:0;border-radius:4px;padding:16px;width:min(500px,calc(100vw - 20px
 <section id="lige" hidden><h2 style="font-size:34px;margin-bottom:12px">Ljestvica</h2><p id="lmsg" role="status" style="font-weight:700;margin-bottom:10px"></p><div id="lbody"></div></section>
 
 <dialog id="dlg" aria-labelledby="ask"><div class="red" style="align-items:start"><h2 id="ask" style="font-size:21px"></h2><button id="shut" class="link">Zatvori</button></div>
-<div class="sat" id="sat2" aria-hidden="true"><span><i></i></span><b></b></div><p id="cilj" class="sitno" style="margin-top:4px"></p><input id="q" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Prezime igrača" aria-label="Prezime igrača" style="margin:10px 0"><div id="hits"></div></dialog>
+<div class="sat" id="sat2" aria-hidden="true"><span><i></i></span><b></b></div><p id="cilj" class="sitno" style="margin-top:4px"></p><input id="q" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Cijelo prezime" aria-label="Cijelo prezime igrača" style="margin:10px 0"><div id="hits"></div></dialog>
 <dialog id="dij" aria-labelledby="dij-n"><div class="red"><h2 id="dij-n" style="font-size:21px">Podijeli</h2><button id="dij-x" class="link">Zatvori</button></div><img id="slika" alt="Slika rezultata za dijeljenje"><div class="stog"><button class="b jak" id="dij-s">Podijeli sliku</button><button class="b" id="dij-t">Kopiraj tekst</button></div></dialog>
 </main><nav aria-label="Glavni izbornik"><div id="tabs"></div></nav>
 <script>
@@ -137,6 +137,9 @@ for(const p of PL){p[1]??=0;p[3]??=12;p[4]??=0} // na internetu stranica ne zna 
 const GR=/*GRIDS*/{d:[],p:[]},DAY0='2026-12-24';
 const plain=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const IX=PL.map(p=>' '+plain(p[0]+(p[1]?' '+p[1]:'')));
+// prezimena: sve osim prve riječi (jednočlano ime vrijedi cijelo); nudimo tek cijelo prezime, a jedno krivo slovo opraštamo
+const PZ=PL.map(p=>[p[0],...(p[1]?String(p[1]).split('|'):[])].flatMap(n=>{const w=plain(n).split(/[^\p{L}]+/u).filter(Boolean);return w.length>1?w.slice(1).filter((x,i,a)=>x.length>2||i===a.length-1):w}));
+const slicno=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x===y.slice(1)||x.slice(1)===y||x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const blank=()=>({f:Array(9).fill(null),n:0,quit:false});
 let S={v:2,mode:'h',p:0,d:{},pr:{},al:{},ime:'',lvl:1,w:[0,0,0],ak:0,best:0},cur=0,last=null,D=null,R=null,U=null,nova=null;
@@ -217,10 +220,11 @@ function album(){const a=ALB(),n=a.length,s=TIT.findLast(t=>t[0]<=n),x=TIT.find(
 function open(i){cur=i;const k=G().f[i],p=k&&find(k);$('ask').textContent=label(i);$('cilj').textContent=p?`Prelijepi: treba ti ${tier(p)===1?'rijetka ili zlatna':'zlatna'} sličica, dakle manje poznat igrač.`:'';$('cilj').hidden=!p;$('q').value='';$('hits').replaceChildren();$('sat2').hidden=$('sat').hidden;otkucaj();$('dlg').showModal();$('q').focus()}
 function search(){
  const t=plain($('q').value).trim().split(/\s+/).filter(Boolean),h=$('hits');h.replaceChildren();if(t.join('').length<2)return;
- const a=[];for(let i=0;i<PL.length&&a.length<8;i++)if(t.every(w=>IX[i].includes(' '+w)))a.push(PL[i]);
- if(!a.length){h.append(el('p','','Nema takvog igrača u bazi. Pokušaj samo s prezimenom.'));
+ let a=[];for(const f of[(x,y)=>x===y,slicno]){for(let i=0;i<PL.length;i++){const k=t.findIndex(w=>PZ[i].some(z=>f(w,z)));if(k>=0&&t.every((w,j)=>j===k||IX[i].includes(' '+w)))a.push(PL[i])}if(a.length)break}
+ a.sort((x,y)=>x[0].localeCompare(y[0],'hr')||x[2]-y[2]);
+ if(!a.length){h.append(el('p','',t.length>1||t[0].length>9?'Nema takvog igrača u bazi. Provjeri prezime.':'Upiši cijelo prezime.'));
   const n=$('q').value.trim().replace(/\s+/g,' ');if(daily()&&n.length>4&&n.length<51&&/^[\p{L}.'’-]+( [\p{L}.'’-]+)+$/u.test(n)){const b=el('button');b.id='fali';b.append(el('span','',`Prijavi da fali: ${n}`));b.onclick=()=>missing(n,b);h.append(b)}}
- for(const p of a){const b=el('button');const used=(ser()?R.used:G().f).includes(id(p));b.append(el('span','',p[0]),el('small','',used?ser()?'već iskorišten':'već u mreži':p[2]&&(pair(cur)[1]<32||a.some(q=>q!==p&&q[0]===p[0]))?`r. ${p[2]}.`:''));b.disabled=used;b.onclick=()=>guess(p);h.append(b)}}
+ for(const p of a){const b=el('button');const used=(ser()?R.used:G().f).includes(id(p));b.append(el('span','',p[0]),el('small','',used?ser()?'već iskorišten':'već u mreži':[p[2]&&(pair(cur)[1]<32||a.some(q=>q!==p&&q[0]===p[0]))?`r. ${p[2]}.`:'',id(p)in S.al?'imaš ga':''].filter(Boolean).join(', ')));b.disabled=used;b.onclick=()=>guess(p);h.append(b)}}
 const manjka=q=>q.map(q=>F[q].a||`klub ${F[q].n}`).join(' ni '),lack=(p,c)=>manjka(pair(c).filter(q=>!ima(p,q)));
 const doubt=p=>`${p[0]}: za njega nemamo potpune podatke. Pokušaj ti nije oduzet.`;
 const unsure=(p,c)=>{const[a,b]=pair(c),n=[...p];n[4]|=16;return p[4]>>11&1&&ima(n,a)&&ima(n,b)||p[4]>>22&1&&ima(p,a)||!p[2]&&b>31&&ima(p,a)};

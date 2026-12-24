@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 import json,os,sys,pathlib,subprocess,time,urllib.request,urllib.error,datetime
 K=pathlib.Path(__file__).resolve().parent.parent;U='http://localhost:8788'
-sv=subprocess.Popen(['node',str(K/'api/lokalno.mjs')],env={**os.environ,'DATABASE_URL':'postgresql://postgres@localhost/mreza?host=/tmp/pg&port=5433','SESSION_SECRET':'x'*40});time.sleep(1.5)
+sv=subprocess.Popen(['node',str(K/'server/lokalno.mjs')],env={**os.environ,'DATABASE_URL':'postgresql://postgres@localhost/mreza?host=/tmp/pg&port=5433','SESSION_SECRET':'x'*40});time.sleep(1.5)
 PL=json.load(open(K/'alati/players.json'));GR=json.load(open(K/'alati/grids.json'))
 from zoneinfo import ZoneInfo
 day=(datetime.datetime.now(ZoneInfo('Europe/Zagreb')).date()-datetime.date(2026,12,24)).days;g=GR['d'][day%120]
@@ -10,7 +10,7 @@ def post(fn,b='{}',h={}):
     try: r=urllib.request.urlopen(urllib.request.Request(U+'/api/'+fn,b.encode(),{'content-type':'application/json',**h}));return r.status,json.load(r),r.headers.get('set-cookie')
     except urllib.error.HTTPError as e: return e.code,json.load(e),None
 try:
-    assert post('shares')[0]==404;assert post('constructor')[0]==404;assert post('my_state')[1]=={'data':None};assert post('guess',h={'origin':'https://zlo.example'})[0]==403;assert post('my_state',h={'origin':'https://danielrisavi77-create.github.io'})[0]==200;assert post('utrka')[1]['data']['top']==[]
+    assert post('shares')[0]==404;assert post('constructor')[0]==404;assert post('my_state')[1]=={'data':None};assert post('guess',h={'origin':'https://zlo.example'})[0]==403;assert post('my_state',h={'origin':'https://puna-mreza.vercel.app'})[0]==200;assert post('utrka')[1]['data']['top']==[]
     assert post('guess','{"p_day":"x"}')[0]==400;assert post('my_state',h={'x-pm':'00000000-0000-0000-0000-000000000000.'+'a'*43})[1]=={'data':None}
     u=set();A=[]
     for a in g[0]:
