@@ -16,14 +16,14 @@ Rijetkost dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična, 4 do
 ```bash
 npm install
 export DATABASE_URL=...      # bilo koji Postgres, npr. Neon
-export SESSION_SECRET=...    # nasumičnih barem 32 znaka
+export SESSION_SECRET=...    # nije obavezan; barem 32 znaka, inače se izvodi iz lozinke baze
 npm run migriraj
 npm start                    # http://localhost:8788
 ```
 
 ## Objava
 
-Neon za bazu, Netlify za stranicu i API. U Netlify idu iste dvije varijable, `DATABASE_URL` neka bude Neonova adresa s `-pooler`. Tajne ne idu u repozitorij.
+Neon za bazu, Netlify za stranicu i API. U Netlify ide `DATABASE_URL`, Neonova adresa s `-pooler`. Promjena lozinke baze bez zasebnog `SESSION_SECRET` odjavljuje sve igrače. Tajne ne idu u repozitorij.
 
 ## Kako je složeno
 
