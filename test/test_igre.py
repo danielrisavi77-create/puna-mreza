@@ -40,6 +40,8 @@ with sync_playwright() as p:
     e=nova();e.clock.install();e.goto(U,wait_until='domcontentloaded');e.click('nav [data-m="s"]');slika2=lambda n:SL and (e.clock.run_for(400),e.screenshot(path=str(SL/f'{n}.png')));slika2('serija0');e.click('#s-go')
     import subprocess
     IME=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync('src.html','utf8'),a=s.indexOf('const KRED='),b=s.indexOf('for(const p of PL){');const KD=JSON.parse(require('fs').readFileSync('klubovi.json')),KL=Object.keys(KD).map(Number);console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))"]))
+    # svako ime u bazi mora se moći naći kad se upiše cijelo
+    e.click('button.cell >> nth=0');nema=e.evaluate("n=>{const q=document.querySelector('#q'),o=[];for(const x of n){q.value=x;q.dispatchEvent(new Event('input'));if(![...document.querySelectorAll('#hits button span')].some(s=>s.textContent===x))o.push(x)}q.value='';q.dispatchEvent(new Event('input'));return o}",[q[0] for q in PL]);assert not nema,(len(nema),nema[:20]);e.click('#shut')
     us=set()
     def uvjeti(): h=[IME.index(x.strip()) for x in e.locator('.hd span').all_inner_texts()];return h[:3],h[3:]
     for k in range(20):

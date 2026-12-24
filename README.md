@@ -30,6 +30,19 @@ npm start                    # http://localhost:8788
 - Dopuštene stranice: `STRANICE` u `server/jezgra.mjs`. Promijeni ih kad stigne domena.
 - Besplatni Neon ima milijun poziva mjesečno, a otvoreni dvoboj pita za potez svake dvije sekunde.
 
+## Plus
+
+Neograničene serije i stare dnevne mreže za 2,99 € mjesečno. Bez prednosti: u utrku svima ulazi samo prvih pet serija u danu (`postavke.besplatno`). Isključeno je dok je `postavke.plus = false`.
+
+Uključivanje:
+
+1. Stripe: uključi Managed Payments, napravi proizvod s mjesečnom cijenom 2,99 € i odgovarajućom poreznom oznakom.
+2. Webhook na `<API>/api/stripe` za `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted` i `invoice.paid`.
+3. Tajne funkcije `igra`: `STRIPE_KEY`, `STRIPE_CIJENA`, `STRIPE_WEBHOOK`. Ne idu u repozitorij ni u razgovor.
+4. Probna kupnja u Stripeovu testnom načinu, pa `update public.postavke set plus = true`.
+
+Prije naplate fale: prijava kojom se Plus vraća na novom uređaju, uvjeti korištenja, privatnost i povrat.
+
 ## Zaštita od varanja
 
 - Sat, mrežu i provjeru vodi server. Stranica ne zna točne odgovore, a rješenje dobije tek nakon kraja.
