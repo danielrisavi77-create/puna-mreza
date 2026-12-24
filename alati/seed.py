@@ -1,5 +1,6 @@
 # Iz players.json i grids.json radi ../db/seed.sql. Smije se pokretati više puta.
 import json
+from parovi import parovi,vrsta,dohvatljivi
 q=lambda s:"'"+s.replace("'","''")+"'"
 P={}
 for n,_,y,s,m in json.load(open('players.json')): z=P.get(f'{n}|{y}',(n,0,0));P[f'{n}|{y}']=(n,z[1]|m,max(z[2],s))
@@ -12,4 +13,8 @@ o=['-- Generirano: alati/seed.py','insert into public.players (id, name, mask, f
  'insert into public.grids (no, r, c) values',
  ',\n'.join(f"({i},'{{{','.join(map(str,r))}}}','{{{','.join(map(str,c))}}}')" for i,(r,c) in enumerate(G)),
  'on conflict (no) do update set r = excluded.r, c = excluded.c;']
+o+=['truncate public.pairs, public.album_info;',
+ 'insert into public.pairs (r, c, kind, n, easy) values',
+ ',\n'.join(f"({r},{c},'{vrsta(c)}',{n},{e})" for (r,c),(n,e) in parovi().items())+';',
+ f'insert into public.album_info (total) values ({len(dohvatljivi())});']
 open('../db/seed.sql','w').write('\n'.join(o)+'\n');print(len(P),'igrača',len(G),'mreža')

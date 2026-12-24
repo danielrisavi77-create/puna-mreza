@@ -1,8 +1,10 @@
 // Lokalni server: DATABASE_URL=... SESSION_SECRET=... node api/lokalno.mjs
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { obradi } from './jezgra.mjs';
-const page = new URL('../javno/index.html', import.meta.url), port = process.env.PORT || 8788;
+import pg from 'pg';
+import { napravi } from './jezgra.mjs';
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL }), obradi = napravi(async (q, p) => Object.values((await pool.query(q, p)).rows[0])[0]);
+const page = new URL('../docs/index.html', import.meta.url), port = process.env.PORT || 8788;
 http.createServer(async (q, s) => {
   if (!q.url.startsWith('/api/')) { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return s.end(await readFile(page)); }
   const b = []; for await (const x of q) b.push(x);

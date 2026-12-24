@@ -2,8 +2,9 @@
 
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
-- Album (krajnji cilj): 2923 sličice igrača Hajduka, Dinama, Rijeke i Osijeka, momčadi po jedanaest i titule. Čuva se na uređaju.
-- Dvoboj: tri sličice u nizu, 45 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
+- Album i utrka (krajnji cilj): tko će prvi skupiti svih 2438 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
+- Serija (glavni mod): 25 sekundi po sličici, igraš dok ne pogriješiš, koliko puta dnevno želiš. Popunjena mreža donosi novu i težu, kasnije i s desetljećima rođenja.
+- Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
 - Dijeljenje: slika mreže, dvoboja ili albuma i link s izazovom.
 
@@ -11,7 +12,7 @@ Rijetkost dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična, 4 do
 
 ## Pokretanje
 
-`index.html` je prototip bez servera, otvara se izravno u pregledniku. `javno/index.html` je prava igra s ligama i traži server.
+`index.html` je prototip bez servera, otvara se izravno u pregledniku. `docs/index.html` je prava igra i traži server. U nju ne idu odgovori, samo imena i godine.
 
 ```bash
 npm install
@@ -23,15 +24,25 @@ npm start                    # http://localhost:8788
 
 ## Objava
 
-Neon za bazu, Netlify za stranicu i API. U Netlify ide `DATABASE_URL`, Neonova adresa s `-pooler`. Promjena lozinke baze bez zasebnog `SESSION_SECRET` odjavljuje sve igrače. Tajne ne idu u repozitorij.
+- Stranica: GitHub Pages, grana `main`, mapa `/docs`.
+- API: Neon Function `igra` iz `api/neon.mjs` (esbuild, jedna datoteka `index.mjs`), postavka `BAZA=mreza`. Adresu baze Neon daje sam. Adresa API-ja je u `alati/api.txt`.
+- Dopuštene stranice: `STRANICE` u `api/jezgra.mjs`. Promijeni ih kad stigne domena.
+- Besplatni Neon ima milijun poziva mjesečno, a otvoreni dvoboj pita za potez svake dvije sekunde. GitHub Pages nije za komercijalne stranice, pa prije oglasa stranicu treba preseliti.
+
+## Zaštita od varanja
+
+- Sat, mrežu i provjeru vodi server. Stranica ne zna točne odgovore, a rješenje dobije tek nakon kraja.
+- Odgovor brži od sekunde se odbija. Prosjek ispod tri sekunde na 60 odgovora ili 300 pogodaka u seriji šalje igrača na provjeru i miče ga s ljestvice.
+- Provjera: `select p.nick, r.* from race r join profiles p on p.id = r.user_id where sumnja is not null`. Vraćanje: `update race set sumnja = null, t_sum = 0, t_n = 0 where user_id = ...`. Micanje: `hidden = true`.
+- Što ostaje: baza s odgovorima je u ovom javnom repozitoriju, a netko može brzo i googlati. Prije nagrade repozitorij treba biti privatan.
 
 ## Kako je složeno
 
 | Mjesto | Što je |
 |---|---|
 | `db/migrations/` | tablice i sva pravila igre u Postgres funkcijama |
-| `api/jezgra.mjs` | popis dopuštenih funkcija, anonimna prijava u potpisanom kolačiću |
-| `netlify/functions/`, `api/lokalno.mjs` | isti API na Netlifyju i lokalno |
+| `api/jezgra.mjs` | popis dopuštenih funkcija, anonimna prijava potpisanim ključem |
+| `api/neon.mjs`, `netlify/functions/`, `api/lokalno.mjs` | isti API na Neonu, Netlifyju i lokalno |
 | `db/tests/`, `test/` | testovi pravila, prototipa i cijelog toka s dva igrača |
 
 Obrazac za anonimne igrače, lige s kodom i ljestvicu preuzet je iz igre „Baba, nije bilo tako!”.
@@ -45,7 +56,7 @@ Naredbe se pokreću iz mape `alati/`.
 | `python3 fetch2.py` i `python3 extra.py` | povlače karijere s Wikidate u `raw.json` i `extra.json` |
 | `python3 data.py` | slaže bazu igrača i raspored: 120 dnevnih mreža i 30 za vježbu |
 | `python3 seed.py` | iz baze igrača radi `../db/seed.sql` |
-| `python3 build.py` | iz `src.html` i podataka radi `../index.html` i `../javno/index.html` |
+| `python3 build.py` | iz `src.html` i podataka radi `../index.html` i `../docs/index.html` |
 | `python3 ../test/test_igre.py` | prolazi cijelu igru (treba Playwright) |
 
 Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa i današnju mrežu.
@@ -74,6 +85,6 @@ Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu 
 
 ## Sljedeće
 
-1. Netlify (baza na Neonu je postavljena), pa test s malom grupom. Dvoboj preko linka provjerava protivnikov potez svake dvije sekunde, pa paziti na broj poziva.
+1. Uključiti GitHub Pages, pa test s malom grupom.
 2. Točnost baze, uz prijave igrača (tablica `reports`).
 3. Domena i javna objava.
