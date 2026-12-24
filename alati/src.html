@@ -126,7 +126,21 @@ const GL=['M30 14c9 0 12 6 12 14 0 10-6 17-12 17s-12-7-12-17c0-8 3-14 12-14z','M
 const TIJ='M4 80c0-13 6-18 18-21l2-6h12l2 6c12 3 18 8 18 21z';
 const hash=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)>>>0;return h};
 const klub=(p,b)=>b!=null&&b<4&&p[4]>>b&1?b:[0,1,2,3].find(i=>p[4]>>i&1)??0;
-const lik=(p,b)=>{const d=DR[klub(p,b)],h=hash(p[0]);return`<svg viewBox="0 7 60 66" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="${DOBA(p[2])}" d="M-60 0h180v80H-60z"/><path fill="#fff" opacity=".28" d="M${h%2?-20:80} 0v80L${h%2?50:10} 0z"/><path fill="#17233F" d="${GL[h%3]}M25 40h10v16H25z"/><path fill="${d[0]}" d="${TIJ}"/>${d[2]?`<g><path fill="${d[3]}" d="${d[2]}"/></g>`:''}<path fill="none" stroke="${d[1]}" stroke-width="3" d="M23 56q7 8 14 0"/><path fill="none" stroke="#17233F" stroke-width="1.500" d="${TIJ}"/></svg>`};
+/* izmišljeni portreti: frizura, brkovi i brada ovise samo o razdoblju i imenu, ne o stvarnom izgledu igrača */
+const FR={ // [kosa iza glave, kosa ispred]
+a:['','M18 29c-1-12 5-18 13-18 8 0 12 5 11 17l-2-5c-6 1-13 0-17-5-1 5-3 7-5 11z'],                      // zalizana, razdjeljak
+b:['','M18 28c-2-11 4-17 12-17s14 6 12 17l-2-6c-7-3-13-3-20 0z'],                                       // kratka
+c:['M17 25c-2 9-3 17-2 24 3 2 6 1 7-1V26zM43 25c2 9 3 17 2 24-3 2-6 1-7-1V26z','M17 30c-3-14 4-20 13-20s16 6 13 20l-3-8c-4 0-8-2-10-6-2 4-6 6-10 6z'], // duga, razdijeljena
+d:['M16 26c-6 5-5 15 1 18h5V26zM44 26c6 5 5 15-1 18h-5V26z','M17 29c-6-3-3-9 0-10-1-6 6-9 9-7 3-4 9-3 10 0 5-1 9 4 7 8 3 3 2 8-1 9l-3-7c-6 2-13 2-19 0z'], // kovrčava
+e:['M19 38c-3 6-4 12-3 17h28c1-5 0-11-3-17z','M18 29c-2-12 4-18 12-18s14 6 12 18l-3-7c-6-2-12-2-18 0z'],  // fudbalerka
+f:['','M18 27l-2-7 4 1-1-6 5 3 1-6 5 4 4-4 1 6 5-2-1 6 4 0-3 6-2-5c-6-2-12-2-18 0z'],                    // na ježa
+g:['','M19 24c0-9 5-13 11-13s11 4 11 13c-3-4-6-5-11-5s-8 1-11 5z'],                                     // ošišana
+h:['','M20 22c-3-4-1-8 2-8 1-4 6-5 8-3 3-3 8-1 8 2 4 0 5 5 2 9-6-3-14-3-20 0zM18.500 30v-6l2-2v6zM41.500 30v-6l-2-2v6z'], // kovrče gore, kratko sa strane
+k:['M26 11c-1-6 9-6 8 0z','M18 28c-1-12 5-17 12-17s13 5 12 17l-2-7c-6-3-14-3-20 0z'],                   // punđa
+l:['','M18.500 32v-7l2 1v5zM41.500 32v-7l-2 1v5z']};                                                     // ćelav
+const RAZD=y=>!y?'abg':y<1930?'aabl':y<1945?'aabgl':y<1960?'bccdd':y<1973?'cdeeb':y<1985?'befgl':y<1995?'bfghk':'bghhk';
+const lik=(p,b)=>{const d=DR[klub(p,b)],h=hash(p[0]),y=p[2],q=n=>(h>>>n)%100,z=RAZD(y),f=FR[z[h%z.length]],T='#17233F',L='#fff',br=y>1940&&y<1968&&q(5)<45||y&&y<1930&&q(5)<35,bd=y>1983&&q(7)<45,H=['#17233F','#33415F','#55627F'][q(9)%3],w=q(11)%3-1;
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 7 60 66" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="${DOBA(y)}" d="M-60 0h180v80H-60z"/><path fill="#fff" opacity=".28" d="M${h%2?-20:80} 0v80L${h%2?50:10} 0z"/>${f[0]?`<path fill="${H}" d="${f[0]}"/>`:''}<path fill="${L}" stroke="${T}" stroke-width="1.300" d="M25 40h10v16H25z"/><path fill="${d[0]}" d="${TIJ}"/>${d[2]?`<path fill="${d[3]}" d="${d[2]}"/>`:''}<path fill="none" stroke="${d[1]}" stroke-width="3" d="M23 56q7 8 14 0"/><path fill="none" stroke="${T}" stroke-width="1.500" d="${TIJ}"/><path fill="${L}" stroke="${T}" stroke-width="1.300" d="M19 28c-3-1-3 6 0 6M41 28c3-1 3 6 0 6"/><path fill="${L}" stroke="${T}" stroke-width="1.300" d="M19 27c0-9 4-13 11-13s11 4 11 13c0 ${10+w}-5 ${18+w}-11 ${18+w}S19 ${37+w} 19 27z"/>${bd?`<path fill="${H}" opacity=".92" d="M19.500 32c2 3 3 5 6 5 3-2 6-2 9 0 3 0 4-2 6-5-1 9-5 ${13.5+w}-10.500 ${13.5+w}S20 41 19.500 32z"/><path fill="${L}" d="M27 39.500q3 2 6 0-3-1.500-6 0z"/>`:`<path fill="none" stroke="${T}" stroke-width="1.300" stroke-linecap="round" d="M27 ${39.500}q3 ${q(13)<50?2:.8} 6 0"/>`}${br?`<path fill="${H}" d="M24.500 38c1-3 4-3 5.500-1.800 1.500-1.200 4.500-1.200 5.500 1.800-2-.8-4-.6-5.500-.2-1.500-.4-3.500-.6-5.500.2z"/>`:''}<path fill="${T}" d="M24.200 29.200a1.300 1.500 0 1 0 2.600 0 1.300 1.500 0 1 0-2.600 0zM33.200 29.200a1.300 1.500 0 1 0 2.600 0 1.300 1.500 0 1 0-2.600 0z"/><path fill="none" stroke="${T}" stroke-width="1.300" stroke-linecap="round" d="M23 ${26-q(15)%2}q2.500-1.500 5 0M32 26q2.500-1.500 5 ${q(15)%2?-1:0}M30 30.500l-1 4h2"/><path fill="${H}" stroke="${T}" stroke-width=".8" stroke-linejoin="round" d="${f[1]}"/></svg>`};
 const DUH='<svg viewBox="0 0 60 72" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="currentColor" d="M30 14c9 0 12 6 12 14 0 10-6 17-12 17s-12-7-12-17c0-8 3-14 12-14zM4 80c0-13 6-18 18-21l2-6h12l2 6c12 3 18 8 18 21z"/></svg>';
 const tier=p=>p[3]>=12?1:p[3]>=4?2:3,TN=['','obična','rijetka','zlatna'];
 function slic(p,b,{o=0,nova=0,pobj=0,zn=''}={}){const e=el('div',`sl t${tier(p)}${o?' o'+o:''}${nova?' nova':''}${pobj?' pobj':''}`),w=p[0].split(' '),pz=w.length>1?w.slice(1).join(' '):p[0],s=el('span','sl-s'),i=el('span','ime');
@@ -191,7 +205,7 @@ function mreza(){
   else{e=el(o||dv&&!moj()?'div':'button','utor'+(o?' kraj':''));e.innerHTML=DUH;if(e.tagName==='BUTTON')e.setAttribute('aria-label',label(i))}
   e.classList.add('cell');if(p)e.classList.add('ok');e.dataset.i=i;q.append(e)}
  nova=null;$('quit').hidden=o;$('quit').textContent=dv?'Preskoči potez':se?'Završi seriju':'Predajem se';if(dv&&!moj())$('quit').hidden=true;$('mod').hidden=!dv;$('mod').textContent=o?'Novi dvoboj':'Izađi';
- $('note').hidden=dv;kraj(o)}
+ $('note').hidden=dv;$('note').textContent=(live()?'Točno polje nosi 10 bodova, a puna mreža još 5 za svaki preostali pokušaj. ':'')+NAP;kraj(o)}
 const mark=(g,i)=>{const s=g.sh?.[i];return s?s.n<2?'prvi odgovor':`${s.pct} % igrača`:''};
 function kraj(o){
  const e=$('end');e.hidden=!o;if(!o)return;e.replaceChildren();const g=G();
@@ -246,6 +260,7 @@ async function guess(p){
  else if(unsure(p,cur))$('msg').textContent=doubt(p);
  else{g.n++;last=`Prijava za Punu mrežu: ${p[0]}${p[2]?` (${p[2]})`:''}, polje ${label(cur)}`;$('rep').textContent='Mislim da je točno: kopiraj prijavu';$('msg').textContent=`${p[0]}: promašaj. U bazi nema: ${lack(p,cur)}.`}
  draw()}
+const NAP='Vrijede svi nastupi u karijeri, i nakon odlaska iz kluba. Isti igrač vrijedi samo jednom. Fali li netko, upiši mu ime i prijavi ga. '+(ONLINE?'':'Album se čuva na ovom uređaju. ')+'Podaci: Wikidata, Wikipedija, historical-lineups.com i RSSSF (B. Matasović, I. Kramaršić).';
 /* ---------- serija ---------- */
 const rnd=a=>a[Math.random()*a.length|0],mijesaj=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const vrsta=c=>c<4?'v':c===4?'h':c>31?'d':c>15&&c<22?'m':c===10||c===12?'r':'z';
@@ -332,8 +347,8 @@ async function dijeli(v){const c=el('canvas');c.width=1080;c.height=1350;const x
  else{H=D.win?`${D.names[D.win-1]} pobjeđuje`:'Neriješeno';sub=`${D.names[0]} protiv: ${D.names[1]}. Tko je sljedeći?`;TXT=`${H}! ${D.names.join(' – ')}\n${D.o.map((w,i)=>['⬜','🟦','🟥'][w]+(i%3===2?'\n':'')).join('')}Izazovi me: ${LINK}`}
  t(H,150,76);t(sub,215,42,'"Sofia Sans"','700');
  const kv=v==='album'?A.slice(-9).reverse():v==='serija'?R.used.slice(-9).reverse().map(find):g.f.map(k=>k&&find(k)),r=['#fff','#b9c6d8','#e0a100'];x.fillStyle='#fff';x.fillRect(70,262,940,980);
- for(let i=0;i<9;i++){const X=96+i%3*302,Y=288+(i/3|0)*312,p=kv[i],w=v==='dvoboj'?D.o[i]:0;x.save();x.beginPath();x.rect(X,Y,284,304);x.fillStyle=p?w?['','#1C54D4','#D9302A'][w]:r[tier(p)-1]:'#E7EDF8';x.fill();x.clip();x.beginPath();x.rect(X+12,Y+12,260,280);x.clip();x.fillStyle=p?DOBA(p[2]):'#E7EDF8';x.fillRect(X,Y,284,304);x.translate(X+22,Y+4);x.scale(4,4);
-  if(p){const d=DR[klub(p,v==='album'||v==='serija'?null:cfg()[0][i/3|0])];x.fillStyle='#17233F';x.fill(new Path2D(GL[hash(p[0])%3]+'M25 40h10v16H25z'));const T=new Path2D(TIJ);x.fillStyle=d[0];x.fill(T);if(d[2]){x.fillStyle=d[3];x.fill(new Path2D(d[2]))}x.strokeStyle='#17233F';x.lineWidth=1.5;x.stroke(T)}else{x.fillStyle='#a9b8d6';x.fill(new Path2D(GL[0]+TIJ))}x.restore();
+ const LK=await Promise.all([0,1,2,3,4,5,6,7,8].map(i=>kv[i]&&new Promise(ok=>{const m=new Image;m.onload=()=>ok(m);m.onerror=()=>ok(m);m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(lik(kv[i],v==='album'||v==='serija'?null:cfg()[0][i/3|0]).replace('<svg ','<svg width="480" height="528" '))})));
+ for(let i=0;i<9;i++){const X=96+i%3*302,Y=288+(i/3|0)*312,p=kv[i],w=v==='dvoboj'?D.o[i]:0;x.save();x.beginPath();x.rect(X,Y,284,304);x.fillStyle=p?w?['','#1C54D4','#D9302A'][w]:r[tier(p)-1]:'#E7EDF8';x.fill();x.clip();x.beginPath();x.rect(X+12,Y+12,260,280);x.clip();if(p){const g=LK[i],k=Math.max(260/66,232/66);x.fillStyle=DOBA(p[2]);x.fillRect(X,Y,284,304);x.drawImage(g,X+142-30*k,Y+12+(v==='mreza'?20:0),60*k,66*k)}else{x.fillStyle='#E7EDF8';x.fillRect(X,Y,284,304);x.translate(X+22,Y+4);x.scale(4,4);x.fillStyle='#a9b8d6';x.fill(new Path2D(GL[0]+TIJ))}x.restore();
   if(p&&v!=='mreza'){x.fillStyle='#fff';x.fillRect(X+12,Y+246,260,46);x.fillStyle='#17233F';x.textAlign='center';let q=38,s=p[0].split(' ').slice(1).join(' ')||p[0];do{x.font=`800 ${q}px "Sofia Sans Extra Condensed", sans-serif`;q-=2}while(x.measureText(s).width>246);x.fillText(s,X+142,Y+281);x.textAlign='left'}}
  x.fillStyle='#17233F';t(U&&!/claude/.test(U)?`Puna mreža, ${U}`:'Puna mreža',1312,44);
  SL=await new Promise(r=>c.toBlob(r,'image/png'));$('slika').src=c.toDataURL('image/jpeg',.88);$('dij-t').textContent='Kopiraj tekst';let f;try{f=navigator.canShare?.({files:[new File([SL],'puna-mreza.png',{type:'image/png'})]})}catch{}$('dij-s').hidden=!f;$('dij').showModal()}
@@ -352,7 +367,6 @@ $('mod').onclick=izadi;
 $('a-p').onclick=()=>copy($('a-p'),`${LINK}/#prijenos=${PM}`).then(()=>{if($('a-p').textContent==='Kopirano')$('a-p').textContent='Link je kopiran. Otvori ga na drugom mobitelu i nikome ga ne šalji.'});
 $('d-bot').onclick=()=>{imeOk();ONLINE?noviDvoboj('bot'+(S.lvl+1)):kreni('bot')};$('d-duo').onclick=()=>{imeOk();ONLINE?noviDvoboj('duo'):kreni('duo')};$('d-link').onclick=noviLink;
 $('lvl').onclick=e=>{const b=e.target.closest('[data-l]');if(b){imeOk();S.lvl=+b.dataset.l;draw()}};$('a-k').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.ak=+b.dataset.k;draw()}};$('a-s').onclick=()=>dijeli('album');
-$('note').textContent=(ONLINE?'Točno polje nosi 10 bodova, a puna mreža još 5 za svaki preostali pokušaj. ':'')+'Vrijede svi nastupi u karijeri, i nakon odlaska iz kluba. Isti igrač može u mrežu samo jednom. Fali li netko, upiši mu ime i prijavi ga. '+(ONLINE?'':'Album se čuva na ovom uređaju. ')+'Podaci: Wikidata, Wikipedija, historical-lineups.com i RSSSF (B. Matasović, I. Kramaršić).';
 /* lige i navijači */
 let inv='';
 const KL={hajduk:['Hajduk',0],dinamo:['Dinamo',1],rijeka:['Rijeka',2],osijek:['Osijek',3],ostali:['Drugi klub',20]};

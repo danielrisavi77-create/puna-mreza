@@ -2,7 +2,7 @@
 
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
-- Album i utrka (krajnji cilj): tko će prvi skupiti svih 2514 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
+- Album i utrka (krajnji cilj): tko će prvi skupiti svih 2517 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
 - Serija (glavni mod): 25 sekundi po sličici, igraš dok ne pogriješiš, koliko puta dnevno želiš. Popunjena mreža donosi novu i težu, kasnije i s desetljećima rođenja.
 - Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
@@ -63,7 +63,7 @@ Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa
 
 ## Podaci
 
-6203 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
+6184 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
 
 Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije, članci o sezonama te popisi momčadi iz jugoslavenskih godišnjaka 1946. do 1991. (historical-lineups.com). Skripte su u `alati/izvori/`.
 
@@ -71,6 +71,8 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 - `dopuna3.json`: godišnjaci i provjereni nalazi pretrage, svaki s izvorom.
 - `dopuna4.json`: igrači svih ostalih hrvatskih klubova, s popisom klubova.
 - `dopuna5.json`: RSSSF, strijelci i sastavi prvaka od 1992. (slobodno uz navođenje autora: Brunislav Matasović, Igor Kramaršić, Bojan Purić, Misha Miladinovich).
+- `dopuna6.json`: naknadno nađene godine rođenja i igrači upisani pod dva imena. Seed prebacuje već osvojene sličice na novi zapis.
+- Portreti su izmišljeni i crtaju se u pregledniku (`lik` u `alati/src.html`). Fotografije igrača se ne koriste.
 - Prijave igrača koji fale: tablica `missing_players`, zbroj po imenu daje `select name, count(*) from missing_players group by key, name order by 2 desc`.
 - Oznaka 22: karijera nije potpuna. Kod takvog igrača promašaj ne troši pokušaj.
 
