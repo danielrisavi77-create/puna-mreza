@@ -153,17 +153,19 @@ function search(){
  if(!a.length)h.append(el('p','','Nema takvog igrača u bazi. Pokušaj samo s prezimenom.'));
  for(const p of a){const b=el('button');const used=G().f.includes(id(p));b.append(el('span','',p[0]),el('small','',used?'već u mreži':p[2]?`r. ${p[2]}.`:''));b.disabled=used;b.onclick=()=>guess(p);h.append(b)}}
 const lack=(p,c)=>pair(c).filter(q=>!(p[4]>>q&1)).map(q=>F[q].a||`klub ${F[q].n}`).join(' ni ');
+const doubt=p=>`${p[0]}: za njega nemamo potpune podatke. Pokušaj ti nije oduzet.`;
+const unsure=(p,c)=>{const k=need(c),[a]=pair(c);return p[4]>>11&1&&((p[4]|16)&k)===k||p[4]>>22&1&&p[4]>>a&1};
 async function guess(p){
  if(live()){if(busy)return;busy=true;$('dlg').close();last=null;$('msg').textContent='Sudac gleda VAR…';const c=cur;
   try{const r=await api('guess',{p_day:day,p_cell:c,p_player:id(p)}),k=need(c);take(r);NET.streak=r.streak;
    if(r.result==='gol')$('msg').textContent=full()?'Sudac svira kraj. Mreža je puna!':`${p[0]}: gol!`;
-   else if(r.result==='nesigurno')$('msg').textContent=`${p[0]}: nismo sigurni je li nastupio za reprezentaciju. Pokušaj ti nije oduzet.`;
+   else if(r.result==='nesigurno')$('msg').textContent=doubt(p);
    else{last={p_day:day,p_cell:c,p_player:id(p)};$('rep').textContent='Mislim da je točno: prijavi';$('msg').textContent=`${p[0]}: promašaj. U bazi nema: ${lack(p,c)}.`}
    draw()}catch(e){$('msg').textContent=say(e);if(['novi_dan','igra_gotova','polje_puno','vec_u_mrezi'].includes(e.message)){day=today();const t=$('msg').textContent;await sync();$('msg').textContent=t}}
   busy=false;return}
  const g=G(),k=need(cur);$('dlg').close();last=null;
  if((p[4]&k)===k){g.f[cur]=id(p);g.n++;$('msg').textContent=full()?'Sudac svira kraj. Mreža je puna!':`${p[0]}: gol!`}
- else if((p[4]|16)&k&&((p[4]|16)&k)===k&&p[4]>>11&1)$('msg').textContent=`${p[0]}: nismo sigurni je li nastupio za reprezentaciju. Pokušaj ti nije oduzet.`;
+ else if(unsure(p,cur))$('msg').textContent=doubt(p);
  else{g.n++;last=`Prijava za Punu mrežu: ${p[0]}${p[2]?` (${p[2]})`:''}, polje ${label(cur)}`;$('rep').textContent='Mislim da je točno: kopiraj prijavu';$('msg').textContent=`${p[0]}: promašaj. U bazi nema: ${lack(p,cur)}.`}
  draw()}
 $('rep').onclick=async()=>{if(typeof last==='object'){const x=last;try{await api('report',x);$('rep').textContent='Hvala, provjerit ćemo.'}catch(e){$('rep').textContent=say(e)}return}try{await navigator.clipboard.writeText(last);$('rep').textContent='Prijava je kopirana.'}catch{$('rep').textContent=last}};

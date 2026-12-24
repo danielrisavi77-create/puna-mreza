@@ -45,7 +45,13 @@ Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa
 
 ## Podaci
 
-Izvor je Wikidata (CC0). Nastupi za reprezentaciju koji tamo nedostaju ručno su dopunjeni u `data.py`. Baza nije potpuna.
+2416 igrača. Izvori: Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije te nastupi po sezonama iz članaka engleske Wikipedije o klubovima, svi iz službenih kopija (`alati/izvori/`). Uzete su samo činjenice, ne i tekst.
+
+- `dopuna.json`, `dopuna2.json`: sve dodano povrh Wikidate, uključujući spojena imena i uklonjene greške s obrazloženjem.
+- `jedan_izvor.json`: podaci koje potvrđuje samo jedan izvor, za daljnju provjeru.
+- Oznaka 22: igrač čija karijera nije potpuna. Kod njega promašaj ne troši pokušaj.
+
+Najslabije pokriveno: Osijek prije 1990., Rijeka 1946. do 1957., Dinamo 1945. do 1990.
 
 ## Sljedeće
 

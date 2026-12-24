@@ -34,6 +34,7 @@ for lang in ('en','hr'):
             if len(m)==1: k=m[0]
             else: P[k]={'n':n,'e':None,'s':1,'y':y,'c':set(),'cn':set(),'b':set()};name.setdefault(pl(n),[]).append(k)
         for b in f: src.setdefault((k,b),set()).add(lang)
+D2=json.load(open('dopuna2.json'));MAKNI={(k,b) for k,b,_,_ in D2['makni']}
 CT=['Q38','Q183','Q29','Q142','Q43'];out=[];hit=set();JEDAN=[]
 for k,x in P.items():
     if not x['n']: continue
@@ -53,15 +54,30 @@ for k,x in P.items():
         if x['c']&set(qs): w.add(16+i)
     for b in w: src.setdefault((k,b),set()).add('wd')
     if x['n'] in add and int(x['y'] or 0)>1968: src.setdefault((k,4),set()).add('rucno');hit.add(x['n'])
-    bits={b for b in range(22) if (k,b) in src}
+    bits={b for b in range(22) if (k,b) in src and (k,b) not in MAKNI}
     m=sum(1<<b for b in bits)
     if k in sport and 4 not in bits: m|=1<<11   # moguća reprezentacija, nepotvrđeno
     y=x['y'] if re.fullmatch('1[89]\\d\\d|20\\d\\d',x['y'] or '') else ''
+    x['n']=re.sub(r' \(.*','',x['n'])
     out.append([x['n'],x['e'] if x['e'] and x['e']!=x['n'] else 0,int(y or 0),x['s'],m])
     for b in range(5):
         if len(src.get((k,b),()))==1: JEDAN.append([k,x['n'],int(y or 0),b,next(iter(src[(k,b)])),x['s']])
 json.dump(sorted(JEDAN,key=lambda z:-z[5]),open('jedan_izvor.json','w'),ensure_ascii=False)
 print('nenadjeni',add-hit)
+# --- dopuna 2: nastupi po sezonama iz članaka o klubovima; bez potpune karijere (oznaka 22), pa takav promašaj ne troši pokušaj
+T={f'{p[0]}|{p[2]}':p for p in out}
+for n,y,b,_,ima in D2['novi']:
+    m=sum(1<<i for i in b);i=f'{n}|{y}'
+    if i in T: T[i][4]|=m
+    else: T[i]=[n,0,y,0,m|1<<22];out.append(T[i])
+for i,v in D2['alias'].items():
+    if i in T: T[i][1]=' / '.join(dict.fromkeys(([T[i][1]] if T[i][1] else [])+v))
+out=[p for p in out if p[4]&31]  # svatko mora imati barem jedan od četiri kluba ili reprezentaciju
+Z={}
+for p in out:
+    q=Z.setdefault(f'{p[0]}|{p[2]}',p)
+    if q is not p: q[4]|=p[4]
+out=list(Z.values())
 out.sort(key=lambda x:-x[3]);json.dump(out,open('players.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out))
 
