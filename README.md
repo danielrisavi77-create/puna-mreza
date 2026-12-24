@@ -58,7 +58,7 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 
 Provjera: `alati/izvori/sastavi.py` uspoređuje bazu sa sastavima svih utakmica, a `momcadi2.py` zbraja nastupe (zbroj / 11 mora dati broj utakmica).
 
-- Potpuno: Hajduk prvenstvo 1946. do danas; Rijeka 1974. do danas i sve ranije sezone osim 1948/49 i 1951. do 1955.; Osijek 1948. do 1991. osim 1952/53; Dinamo 1946. do 1991.
+- Potpuno: Hajduk 1946. do danas (osim 1991/92); Dinamo 1946. do 1991.; Rijeka 1946. do danas osim 1948/49 i 1952. do 1955.; Osijek 1948. do 1991. osim 1952., 1952/53, 1975/76 i 1980/81. Vrijedi za prvenstvo, ne i za sve kup utakmice.
 - Djelomično: Dinamo i Osijek od 1992. do 2007., manji klubovi od 1992., svi klubovi prije 1941.
 
 Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu (calcio.com, worldfootball.net, Sportnet, Transfermarkt, FBref, hnl.hr i službene stranice klubova).
