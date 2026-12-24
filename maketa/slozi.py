@@ -11,6 +11,7 @@ for e in 'srn':
     for i,k in enumerate(K): g.paste(o(IG,f'd-{e}-{k}').resize((264,290),Image.LANCZOS),(i%7*264,i//7*290))
     spremi(g,'dres-'+e,82)
 i=o(SC,'polica');a=i.split()[3].getbbox();spremi(i.crop((0,a[1],1200,a[3])),'polica')
+spremi(o(SC,'medalje').resize((960,240),Image.LANCZOS),'medalje',86);pk=o(SC,'paketic');spremi(pk.crop(pk.split()[3].getbbox()),'paketic',84)
 z=o(SC,'znacke');spremi(z.resize((z.width*3//5,z.height*3//5),Image.LANCZOS),'znacke',86)
 for n in('folija-z','folija-s'): spremi(o(SC,n).convert('RGB').resize((250,326),Image.LANCZOS),n,80)
 for n,w,q in(('noc-m',1080,74),('noc-s',1920,76),('noc-t',1800,72)):   # noćna utakmica, uz završnu obradu

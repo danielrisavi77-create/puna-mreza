@@ -14,6 +14,8 @@ def rpc(c,f,*a): c.execute(f"select public.{f}({','.join(['%s']*len(a))})",a);re
 def parovi_klubova():
     from parovi import KLUBOVI,sifre
     return {k:next(ID(p) for p in PL if sifre(p)==[k]) for k in KLUBOVI}
+def sifre_(p):
+    from parovi import sifre;return sifre(p)
 def err(c,f,*a):
     try: rpc(c,f,*a);return None
     except psycopg2.Error as e: return e.diag.message_primary
@@ -24,7 +26,7 @@ R=rpc(x,'run_start');ok(25<R['left']<=30,'sat kreće');P=nadi(R,0,[]);ok(err(x,'
 used=[]
 for k in range(30):
     i=k%9;p=nadi(R,i,used);stari(u);R=rpc(x,'run_guess',i,p);used.append(p);assert R['result']==('puna' if i==8 else 'gol'),R
-ok(R['hits']==30 and R['lvl']==4 and 20<R['left']<=25,'30 pogodaka kroz četiri mreže');stari(u);ok(err(x,'run_guess',5,used[0])=='vec_u_seriji','isti igrač dvaput u seriji');ok(err(x,'run_guess',0,nadi(R,0,used))=='polje_puno','puno polje')
+ok(R['hits']==30 and R['lvl']==4 and 20<R['left']<=25,'30 pogodaka kroz četiri mreže');stari(u);ok(err(x,'run_guess',5,used[-1])=='vec_u_seriji','isti igrač dvaput u istoj mreži');ok(err(x,'run_guess',0,nadi(R,0,used))=='polje_puno','puno polje')
 for z in (2,1): R=rpc(x,'run_guess',5,nadi(R,5,used,False));ok(R['result']=='promasaj' and R['why'] is None and R['zivoti']==z and R['sol'] is None and 20<R['left']<=25,f'promašaj, ostaje {z}, bez rješenja');ok(err(x,'run_guess',5,used[0])=='prebrzo','odmah nakon promašaja je prebrzo');stari(u)
 m=nadi(R,5,used,False);R=rpc(x,'run_guess',5,m);ok(R['result']=='promasaj' and R['why']=='promasaj' and R['lack'] and len(R['sol']['names'])==3,'treći promašaj završava seriju');ok(err(x,'run_guess',5,used[0])=='nema_serije','poslije kraja nema dalje')
 al=rpc(x,'my_album');ok([a[0] for a in al]==used,'album je na serveru');U=rpc(x,'utrka');ok(U['me']['s']==30 and U['me']['t']==33 and U['me']['best']==30 and U['top']==[],'bez nadimka nema na ljestvici')
@@ -53,6 +55,23 @@ Q=rpc(d[0],'dan_stat',day);ok(Q['n']==0 and Q['moj']==1 and Q['polja'][0]['top']
 e4=user();rpc(e4[0],'run_start')
 for kod,z in parovi_klubova().items(): A.execute("select stick(%s,%s,'serija')",(e4[1],z))
 A.execute('select stickers from race where user_id=%s',(e4[1],));ok(A.fetchone()[0]==len(parovi_klubova()) and len(rpc(e4[0],'my_album'))==len(parovi_klubova()),'sličica za svaki od svih klubova')
+# isti igrač opet vrijedi u sljedećoj mreži iste serije
+g1=user();R=rpc(g1[0],'run_start');us=[]
+for i in range(9): p=nadi(R,i,us);stari(g1[1]);R=rpc(g1[0],'run_guess',i,p);us.append(p)
+BI={ID(z):z for z in PL}
+for _ in range(400):
+    pon=[(i,q) for i in range(9) for q in us if ima(BI[q],R['r'][i//3]) and ima(BI[q],R['c'][i%3])]
+    if pon: break
+    A.execute("update runs set r=g.r,c=g.c from (select (z).r,(z).c from (select run_grid(1) z) y) g where user_id=%s and why is null",(g1[1],));R=rpc(g1[0],'run_get')
+i,q=pon[0];stari(g1[1]);R=rpc(g1[0],'run_guess',i,q);A.execute('select stickers,tries from race where user_id=%s',(g1[1],));ok(R['result']=='gol' and A.fetchone()==(9,10),'ponovljeni igrač vrijedi, ali nije nova sličica')
+# lov: klub je u svakoj mreži, a stupci traže ono što fali
+rpc(g1[0],'run_guess',None,None);R=rpc(g1[0],'run_lov',86);ok(R['r'][0]==86 and R['lov']==86 and err(g1[0],'run_lov',5)=='los_zahtjev','lov na HAŠK')
+A.execute("insert into album(user_id,player,src) select %s,id,'plus' from players where alb and meets(mask,born,86) and id<>'Ivan Hitrec|1911' on conflict do nothing",(g1[1],));A.execute('select (g).r,(g).c from (select lov_grid(%s,86) g from generate_series(1,40)) q',(g1[1],));ok(all(any(ima(BI['Ivan Hitrec|1911'],z) for z in c) for r,c in A.fetchall()),'zadnja sličica kluba uvijek ima polje')
+# nagrade
+n1=user();rpc(n1[0],'run_start');N={n[0]:n for n in rpc(n1[0],'nagrade')};ok(len(N)==30 and not any(n[5] for n in N.values()) and err(n1[0],'nagrada_uzmi','a10')=='nije_osvojeno','nagrade su zaključane')
+for p in [q for q in PL if q[3]>40 and sifre_(q)][:10]: A.execute("select stick(%s,%s,'serija')",(n1[1],ID(p)))
+K_=rpc(n1[0],'nagrada_uzmi','a10');A.execute("select count(*),count(*) filter (where tier(fame)=3) from album a join players p on p.id=a.player where user_id=%s and src='paket' and alb",(n1[1],));c_=A.fetchone();A.execute('select stickers from race where user_id=%s',(n1[1],));ok(len(K_['paket'])==3 and c_[0]==3 and c_[1]>=1 and A.fetchone()[0]==10,'paketić: tri nove, jedna zlatna, utrka ista');ok(err(n1[0],'nagrada_uzmi','a10')=='vec_uzeto','isti paketić samo jednom')
+N={n[0]:n for n in rpc(n1[0],'nagrade')};ok(N['a50'][4]==10 and N['a10'][5],'paketić ne otključava iduću nagradu');A.execute("select stick(%s,%s,'serija')",(n1[1],K_['paket'][0]));A.execute('select stickers from race where user_id=%s',(n1[1],));ok(A.fetchone()[0]==11,'pogodak sličice iz paketića ulazi u utrku')
 # računalo i isti mobitel
 for kind in ('bot1','bot2','bot3'):
     W=Counter()
@@ -70,5 +89,5 @@ for t in ('race','runs','album','pairs'):
     except psycopg2.Error: ok(True,t+' zatvorena')
 D=rpc(x,'duel_new','Mate','bot1')
 T2=rpc(x,'statistika')['dv'];ok(T2[2]==36 and T2[0]==0,'dvoboji se zbrajaju')
-for f in ('stick','tried','run_over'): ok(err(x,f,u,'x','y') is not None,f+' nedostupna')
+for f in ('stick','tried','run_over','run_novi','lov_grid'): ok(err(x,f,u,'x','y') is not None,f+' nedostupna')
 rpc(x,'delete_me');A.execute('select count(*) from album where user_id=%s',(u,));ok(A.fetchone()[0]==0,'brisanje podataka');print('GREŠKE:',bad)
