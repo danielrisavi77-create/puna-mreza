@@ -1,6 +1,6 @@
 # Iz players.json i grids.json radi ../db/seed.sql. Smije se pokretati više puta.
 import json
-from parovi import parovi,vrsta,dohvatljivi
+from parovi import parovi,vrsta,dohvatljivi,KLUBOVI
 q=lambda s:"'"+s.replace("'","''")+"'"
 P={}
 for n,_,y,s,m in json.load(open('players.json')): z=P.get(f'{n}|{y}',(n,0,0));P[f'{n}|{y}']=(n,z[1]|m,max(z[2],s))
@@ -19,7 +19,8 @@ o=['-- Generirano: alati/seed.py','insert into public.players (id, name, mask, f
  ',\n'.join(f"({i},'{{{','.join(map(str,r))}}}','{{{','.join(map(str,c))}}}')" for i,(r,c) in enumerate(G)),
  'on conflict (no) do update set r = excluded.r, c = excluded.c;']
 o+=['update public.race r set stickers = x.n from (select user_id, count(*) n from public.album group by user_id) x where x.user_id = r.user_id and x.n <> r.stickers;',
- 'truncate public.pairs, public.album_info;',
+ 'truncate public.pairs, public.album_info, public.klubovi;',
+ 'insert into public.klubovi (c, name, razina) values '+', '.join(f'({k},{q(v[0])},{v[1]})' for k,v in KLUBOVI.items())+';',
  'insert into public.pairs (r, c, kind, n, easy) values',
  ',\n'.join(f"({r},{c},'{vrsta(c)}',{n},{e})" for (r,c),(n,e) in parovi().items())+';',
  f'insert into public.album_info (total) values ({len(dohvatljivi())});']

@@ -12,12 +12,13 @@ def err(c,f,*x):
     try: rpc(c,f,*x);return None
     except psycopg2.Error as e: return e.diag.message_primary
 A.execute("select public.zg_today()-date '2026-12-24', (public.grid_for(public.zg_today())).r, (public.grid_for(public.zg_today())).c");day,R,C=A.fetchone()
-PL=json.load(open(K/'alati/players.json'));ID=lambda p:f'{p[0]}|{p[2]}'
+PL=json.load(open(K/'alati/players.json'))
+import os,sys;os.chdir(K/'alati');sys.path.insert(0,str(K/'alati'));from parovi import ima,sifre,dohvatljivi;ID=lambda p:f'{p[0]}|{p[2]}'
 def sol(used=()):
     u=set(used);o=[]
     for r in R:
         for c in C:
-            p=next(p for p in PL if p[4]>>r&1 and p[4]>>c&1 and ID(p) not in u);u.add(ID(p));o.append(ID(p))
+            p=next(p for p in PL if ima(p,r) and ima(p,c) and ID(p) not in u);u.add(ID(p));o.append(ID(p))
     return o
 u1,c1=user();u2,c2=user()
 for t in('players','grids','profiles','games','picks','leagues','league_members','reports','missing_players'):
@@ -27,17 +28,17 @@ for t in('players','grids','profiles','games','picks','leagues','league_members'
 ok(err(c1,'shares',u1,'2026-12-24') is not None,'pomoćne funkcije nisu dostupne')
 n=psycopg2.connect(DSN).cursor();n.execute('set role anon');ok(err(n,'my_state') is not None,'bez prijave ništa')
 S=sol();ok(err(c1,'guess',day+1,0,S[0])=='novi_dan','krivi dan odbijen');ok(err(c1,'guess',day,9,S[0])=='krivo_polje','krivo polje odbijeno');ok(err(c1,'guess',day,0,'X|1')=='nepoznat_igrac','nepoznat igrač')
-miss=next(ID(p) for p in PL if not p[4]&(1<<R[0]) and not p[4]&2048)
+miss=next(ID(p) for p in PL if not ima(p,R[0]) and not p[4]&2048)
 g=rpc(c1,'guess',day,0,miss);ok(g['result']=='promasaj' and g['n']==1,'promašaj troši pokušaj')
-unsure=next((ID(p) for p in PL if p[4]>>11&1 and p[4]>>R[0]&1),None)
+unsure=next((ID(p) for p in PL if p[4]>>11&1 and ima(p,R[0])),None)
 if 4 in C and unsure:
     g=rpc(c1,'guess',day,C.index(4),unsure);ok(g['result']=='nesigurno' and g['n']==1,'nesigurna reprezentacija ne troši pokušaj')
-half=next(ID(p) for p in PL if p[4]>>22&1 and p[4]>>R[0]&1 and not p[4]>>C[0]&1)
+half=next(ID(p) for p in PL if p[4]>>22&1 and ima(p,R[0]) and not ima(p,C[0]))
 g=rpc(c1,'guess',day,0,half);ok(g['result']=='nesigurno' and g['n']==1,'nepotpuna karijera ne troši pokušaj')
 for i,p in enumerate(S): g=rpc(c1,'guess',day,i,p)
 ok(g['done'] and g['score']==100 and g['streak']==1,f"puna mreža u 10 pokušaja = 100 bodova ({g['score']})");ok(err(c1,'guess',day,0,S[0])=='igra_gotova','nakon kraja nema pogađanja')
 rpc(c2,'guess',day,0,S[0]);ok(err(c2,'guess',day,1,S[0])=='vec_u_mrezi','isti igrač samo jednom');ok(err(c2,'guess',day,0,S[1])=='polje_puno','puno polje')
-u3,c3=user();alt=next(ID(p) for p in PL if p[4]>>R[0]&1 and p[4]>>C[0]&1 and ID(p)!=S[0]);g=rpc(c3,'guess',day,0,alt);ok(g['shares']['0']=={'pct':33,'n':3},'postotak: 1 od 3')
+u3,c3=user();alt=next(ID(p) for p in PL if ima(p,R[0]) and ima(p,C[0]) and ID(p)!=S[0]);g=rpc(c3,'guess',day,0,alt);ok(g['shares']['0']=={'pct':33,'n':3},'postotak: 1 od 3')
 g=rpc(c3,'give_up',day);ok(g['done'] and g['quit'],'predaja');s=rpc(c1,'give_up',day);ok(not s['quit'],'predaja ne mijenja gotovu igru')
 u4,c4=user()
 for i in range(12): g=rpc(c4,'guess',day,0,miss)

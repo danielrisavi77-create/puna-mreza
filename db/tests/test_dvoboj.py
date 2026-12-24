@@ -1,7 +1,8 @@
 # Pravila dvoboja: db/tests/postavi.sh pa python3 db/tests/test_dvoboj.py
 import psycopg2,json,pathlib
 K=pathlib.Path(__file__).resolve().parents[2];DSN='host=/tmp/pg port=5433 user=postgres dbname=mreza'
-PL=json.load(open(K/'alati/players.json'));ID=lambda p:f'{p[0]}|{p[2]}';T=lambda p:1 if p[3]>=12 else 2 if p[3]>=4 else 3
+PL=json.load(open(K/'alati/players.json'))
+import os,sys;os.chdir(K/'alati');sys.path.insert(0,str(K/'alati'));from parovi import ima,sifre,dohvatljivi;ID=lambda p:f'{p[0]}|{p[2]}';T=lambda p:1 if p[3]>=12 else 2 if p[3]>=4 else 3
 A=psycopg2.connect(DSN);A.autocommit=True;A=A.cursor();bad=[]
 def ok(x,t):
     print('OK  ' if x else 'LOŠE',t)
@@ -18,12 +19,12 @@ ok(err(x,'duel_move',k,0,'Luka Modrić|1985')=='igra_gotova','nema poteza prije 
 D=rpc(y,'duel_join',k.lower(),'Ana');ok(D['state']=='igra' and D['me']==2 and D['names']==['Mate','Ana'],'drugi igrač ušao');ok(err(z,'duel_join',k,'Uljez')=='dvoboj_pun','treći ne može')
 C={1:x,2:y}
 def nadi(i,t=None,no=()):
-    need=1<<D['r'][i//3]|1<<D['c'][i%3];return next((ID(p) for p in PL if p[4]&need==need and (t is None or T(p)==t) and ID(p) not in no and sum(ID(q)==ID(p) for q in PL)==1),None)
+    return next((ID(p) for p in PL if ima(p,D['r'][i//3]) and ima(p,D['c'][i%3]) and (t is None or T(p)==t) and ID(p) not in no and sum(ID(q)==ID(p) for q in PL)==1),None)
 t=D['turn'];ok(err(C[3-t],'duel_move',k,0,nadi(0))=='nisi_na_redu','protivnik ne igra izvan reda')
 c0=next(i for i in range(9) if all(nadi(i,q) for q in(1,2,3)));a1=nadi(c0,1);D=rpc(C[t],'duel_move',k,c0,a1);ok(D['o'][c0]==t and D['turn']==3-t,'sličica zalijepljena')
 ok(err(C[3-t],'duel_move',k,c0,a1)=='vec_u_mrezi','isti igrač dvaput');b1=nadi(c0,1,(a1,));ok(b1 is None or err(C[3-t],'duel_move',k,c0,b1)=='nije_rjeda','obična ne prelijepi običnu')
 D=rpc(C[3-t],'duel_move',k,c0,nadi(c0,3));ok(D['o'][c0]==3-t,'zlatna prelijepi običnu');ok(err(C[t],'duel_move',k,c0,nadi(c0,2))=='zlatna','zlatna je zaštićena')
-free=[i for i in range(9) if i!=c0];bits=1<<D['r'][free[0]//3];m=next(ID(p) for p in PL if not p[4]&bits and not p[4]&2048);D=rpc(C[t],'duel_move',k,free[0],m);ok(D['last']['res']=='promasaj' and D['turn']==3-t,'promašaj predaje potez')
+free=[i for i in range(9) if i!=c0];m=next(ID(p) for p in PL if not ima(p,D['r'][free[0]//3]) and not p[4]&2048);D=rpc(C[t],'duel_move',k,free[0],m);ok(D['last']['res']=='promasaj' and D['turn']==3-t,'promašaj predaje potez')
 D=rpc(C[3-t],'duel_move',k,None,None);ok(D['last']['res']=='preskok' and D['turn']==t,'preskok')
 A.execute("update duels set until=now()-interval '9 seconds' where code=%s",(k,));ok(err(C[t],'duel_move',k,free[0],nadi(free[0]))=='nisi_na_redu','prekasno');D=rpc(C[3-t],'duel_get',k);ok(D['last']['res']=='vrijeme' and D['turn']==3-t,'istek vremena')
 s=rpc(z,'duel_get',k);ok(s['me']==0,'gledatelj samo gleda')
