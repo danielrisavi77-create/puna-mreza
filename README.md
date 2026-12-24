@@ -2,7 +2,7 @@
 
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
-- Album (krajnji cilj): 2924 sličice igrača Hajduka, Dinama, Rijeke i Osijeka, momčadi po jedanaest i titule. Čuva se na uređaju.
+- Album (krajnji cilj): 2923 sličice igrača Hajduka, Dinama, Rijeke i Osijeka, momčadi po jedanaest i titule. Čuva se na uređaju.
 - Dvoboj: tri sličice u nizu, 45 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
 - Dijeljenje: slika mreže, dvoboja ili albuma i link s izazovom.
