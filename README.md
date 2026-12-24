@@ -49,6 +49,6 @@ Izvor je Wikidata (CC0). Nastupi za reprezentaciju koji tamo nedostaju ručno su
 
 ## Sljedeće
 
-1. Neon i Netlify, pa test s malom grupom.
+1. Netlify (baza na Neonu je postavljena), pa test s malom grupom.
 2. Točnost baze, uz prijave igrača (tablica `reports`).
 3. Domena i javna objava.
