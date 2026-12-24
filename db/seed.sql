@@ -6434,7 +6434,7 @@ insert into public.grids (no, r, c) values
 (118,'{16,0,1}','{6,28,32}'),
 (119,'{3,24,0}','{4,13,1}')
 on conflict (no) do update set r = excluded.r, c = excluded.c;
-update public.race r set stickers = x.n from (select user_id, count(*) n from public.album group by user_id) x where x.user_id = r.user_id and x.n <> r.stickers;
+update public.race r set stickers = x.n from (select user_id, count(*) n from public.album where src <> 'plus' group by user_id) x where x.user_id = r.user_id and x.n <> r.stickers;
 truncate public.pairs, public.album_info, public.klubovi;
 insert into public.klubovi (c, name, razina) values (0,'Hajduk',1), (1,'Dinamo',1), (2,'Rijeka',1), (3,'Osijek',1), (16,'Lokomotiva',2), (17,'Slaven Belupo',2), (18,'Istra',2), (19,'Šibenik',2), (20,'NK Zagreb',2), (21,'Inter Zaprešić',2), (23,'Varaždin',2), (24,'Cibalia',2), (25,'Zadar',2), (26,'RNK Split',2), (27,'Hrvatski dragovoljac',2), (28,'Gorica',2), (29,'Građanski Zagreb',3), (64,'Rudeš',2), (65,'Segesta',2), (66,'Međimurje',2), (67,'Kamen Ingrad',3), (68,'Pomorac',3), (69,'Karlovac',3), (70,'Marsonia',3), (71,'Orijent',3), (72,'Sesvete',3), (73,'Lučko',3), (74,'Belišće',3), (75,'GOŠK Dubrovnik',3), (76,'Neretva',3), (77,'Primorac Stobreč',3), (78,'Samobor',3), (79,'Dubrava',3), (80,'Vukovar',3), (81,'Pazinka',3), (82,'Trešnjevka',3), (83,'Metalac Osijek',3), (84,'Borovo',3), (85,'Concordia',3), (86,'HAŠK',3), (87,'BSK Slavonski Brod',3);
 insert into public.pairs (r, c, kind, n, easy) values
