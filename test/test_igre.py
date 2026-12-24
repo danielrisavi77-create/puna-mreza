@@ -2,11 +2,12 @@
 from playwright.sync_api import sync_playwright
 import json,datetime,pathlib,sys
 K=pathlib.Path(__file__).resolve().parent.parent;SL=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else None
-PL=json.load(open(K/'alati/players.json'));GR=json.load(open(K/'alati/grids.json'))
+PL=json.load(open(K/'alati/players.json'))
+import os,sys;os.chdir(K/'alati');sys.path.insert(0,str(K/'alati'));from parovi import ima,sifre,dohvatljivi;GR=json.load(open(K/'alati/grids.json'))
 jed=lambda p:sum(q[0]==p[0] for q in PL)==1
 T=lambda p:1 if p[3]>=12 else 2 if p[3]>=4 else 3
 def nadi(g,i,u,t=None):
-    a,b=g[0][i//3],g[1][i%3];p=next(p for p in PL if p[4]>>a&1 and p[4]>>b&1 and p[0] not in u and (not t or T(p)==t) and jed(p));u.add(p[0]);return p[0]
+    a,b=g[0][i//3],g[1][i%3];p=next(p for p in PL if ima(p,a) and ima(p,b) and p[0] not in u and (not t or T(p)==t) and jed(p));u.add(p[0]);return p[0]
 with sync_playwright() as p:
     b=p.chromium.launch();er=[]
     def nova(**k):
@@ -17,7 +18,7 @@ with sync_playwright() as p:
     def upisi(g,i,n): g.click(f'button.cell[data-i="{i}"]');g.fill('#q',n);g.locator('#hits button:not([disabled])').filter(has=g.locator(f'span:text-is({json.dumps(n,ensure_ascii=False)})')).first.click()
     pg.clock.install(time=datetime.datetime(2026,12,24,20,0,tzinfo=datetime.timezone.utc));pg.goto(U,wait_until='domcontentloaded')
     pg.evaluate("""localStorage.setItem('mreza-1',JSON.stringify({m:0,g:[{f:['Marko Livaja|1993',...Array(8).fill(null)],n:1,quit:false}]}));localStorage.removeItem('mreza-2')""")
-    pg.reload();assert 'prvu sličicu' in pg.inner_text('#h-txt'),pg.inner_text('#h-txt')   # stari napredak odmah u albumu
+    pg.reload();assert 'Prva sličica' in pg.inner_text('#h-txt'),pg.inner_text('#h-txt')   # stari napredak odmah u albumu
     pg.click('#h-dan')
     def play(g,miss=False):
         u=set()
@@ -34,21 +35,21 @@ with sync_playwright() as p:
     from sys import path;path.insert(0,str(K/'alati'));import os;os.chdir(K/'alati');from parovi import ima
     e=nova();e.clock.install();e.goto(U,wait_until='domcontentloaded');e.click('nav [data-m="s"]');slika2=lambda n:SL and (e.clock.run_for(400),e.screenshot(path=str(SL/f'{n}.png')));slika2('serija0');e.click('#s-go')
     import subprocess
-    IME=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync('src.html','utf8'),a=s.indexOf('const shirt='),b=s.indexOf('for(const p of PL){');console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))"]))
+    IME=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync('src.html','utf8'),a=s.indexOf('const shirt='),b=s.indexOf('for(const p of PL){');const KD=JSON.parse(require('fs').readFileSync('klubovi.json')),KL=Object.keys(KD).map(Number);console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))"]))
     us=set()
     def uvjeti(): h=[IME.index(x.strip()) for x in e.locator('.hd span').all_inner_texts()];return h[:3],h[3:]
     for k in range(20):
         c,rr=uvjeti();i=k%9;n=next(q[0] for q in PL if ima(q,rr[i//3]) and ima(q,c[i%3]) and q[0] not in us and jed(q));us.add(n);upisi(e,i,n)
         if k==13: e.click('button.cell >> nth=0');e.fill('#q','per');assert 'cijelo prezime' in e.inner_text('#hits');e.fill('#q','peric');assert e.locator('#hits button').count()>5;slika2('unos');e.click('#shut');slika2('serija')
     assert '20 u nizu' in e.inner_text('#g-n') and '3. mreža' in e.inner_text('#left'),e.inner_text('#dan')
-    c,rr=uvjeti();n=next(q[0] for q in PL if not ima(q,rr[0]) and q[4]&15 and not q[4]>>11&1 and q[0] not in us and jed(q));upisi(e,0,n) if e.locator('button.cell[data-i="0"]').count() else upisi(e,8,next(q[0] for q in PL if not ima(q,rr[2]) and q[4]&15 and not q[4]>>11&1 and q[0] not in us and jed(q)))
+    c,rr=uvjeti();n=next(q[0] for q in PL if not ima(q,rr[0]) and sifre(q) and not q[4]>>11&1 and q[0] not in us and jed(q));upisi(e,0,n) if e.locator('button.cell[data-i="0"]').count() else upisi(e,8,next(q[0] for q in PL if not ima(q,rr[2]) and sifre(q) and not q[4]>>11&1 and q[0] not in us and jed(q)))
     assert 'promašaj' in M(e) and '20' in e.inner_text('.broj') and 'Moglo je' in e.inner_text('#end');slika2('kraj');e.click('#end button:has-text("Podijeli")');e.wait_for_selector('#dij[open]')
     if SL: import base64;(SL/'dijeliS.jpg').write_bytes(base64.b64decode(e.get_attribute('#slika','src').split(',')[1]))
     e.click('#dij-x');e.click('#opet');assert '0 u nizu' in e.inner_text('#g-n');e.click('button.cell >> nth=0');e.clock.run_for(31000);assert 'Isteklo' in M(e) and not e.is_visible('#dlg')
-    e.click('nav [data-m="a"]');assert e.inner_text('#a-t').startswith('20 od 2517'),e.inner_text('#a-t');slika2('album2')
+    e.click('nav [data-m="a"]');assert e.inner_text('#a-t').startswith(f'20 od {len(dohvatljivi())}'),e.inner_text('#a-t');slika2('album2')
     # dvoboj na jednom mobitelu
     d=nova();d.goto(U,wait_until='domcontentloaded');d.wait_for_timeout(500);d.evaluate('Math.random=()=>0');g=GR['p'][0];u=set();d.click('nav [data-m="x"]');slika(d,'postavke');d.fill('#ime','Mate');d.click('#d-duo')
-    c0=next(i for i in range(9) if len({T(q) for q in PL if q[4]>>g[0][i//3]&1 and q[4]>>g[1][i%3]&1 and jed(q)})==3)
+    c0=next(i for i in range(9) if len({T(q) for q in PL if ima(q,g[0][i//3]) and ima(q,g[1][i%3]) and jed(q)})==3)
     upisi(d,c0,nadi(g,c0,u,1));assert d.locator('.o1').count()==1
     d.click(f'button.cell[data-i="{c0}"]');d.fill('#q',nadi(g,c0,u,1));d.click('#hits button:not([disabled]) >> nth=0');assert 'rjeđa' in d.inner_text('#cilj');d.click('#shut')
     upisi(d,c0,nadi(g,c0,u,3));assert 'prelijepi' in M(d) and d.locator('.o2').count()==1 and d.locator(f'button.cell[data-i="{c0}"]').count()==0;slika(d,'dvoboj')

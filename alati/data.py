@@ -85,8 +85,10 @@ if os.path.exists('dopuna3.json'):
 # --- dopuna 4: igrači svih ostalih hrvatskih klubova (alati/izvori/svi_klubovi.py)
 if os.path.exists('dopuna4.json') and not os.environ.get('BEZ4'):
     T={f'{p[0]}|{p[2]}':p for p in out}
+    import re
+    MANJI=[(int(c)-32,re.compile(v[6])) for c,v in json.load(open('klubovi.json')).items() if len(v)>6]  # šifra 64 i više: bit c-32
     for r in json.load(open('dopuna4.json')):
-        m=sum(1<<x for x in r['b']);p=T.get(r['st'])
+        m=sum(1<<x for x in r['b'])|sum(1<<b for b,z in MANJI if any(z.search(k) and not re.search('HAŠK 1903|NK HAŠK|Radnik Kri',k) for k in r['k']));p=T.get(r['st'])
         if p: p[4]|=m&~0b1111 if set(r['iz'])<={'wd'} else m;p[1]=' / '.join(dict.fromkeys((p[1].split(' / ') if p[1] else [])+r['al'])) or 0
         elif not r['st']: out.append([r['ime'],' / '.join(r['al']) or 0,r['g'],r['s'],m|(0 if {'en','wd'}&set(r['iz']) else 1<<22)])
 # --- dopuna 5: RSSSF (alati/izvori/rsssf3.py)
@@ -100,7 +102,7 @@ if os.path.exists('dopuna5.json'):
     for n,y,b,_ in D5['novi']:
         if n in IM: print('dopuna5: već postoji',n,[(p[2],bin(p[4])) for p in IM[n]])
         out.append([n,0,y,0,sum(1<<x for x in b)|1<<22])
-SVI=0b11111|sum(1<<b for b in [*range(16,22),*range(23,31)])
+SVI=0b11111|sum(1<<b for b in [*range(16,22),*range(23,31),*range(32,56)])
 out=[p for p in out if p[4]&SVI]  # svatko mora imati barem jedan od četiri kluba ili reprezentaciju
 Z={}
 for p in out:

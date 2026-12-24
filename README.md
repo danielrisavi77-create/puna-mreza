@@ -2,7 +2,7 @@
 
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
-- Album i utrka (krajnji cilj): tko će prvi skupiti svih 2517 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
+- Album i utrka (krajnji cilj): tko će prvi skupiti svih 4131 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
 - Serija (glavni mod): 25 sekundi po sličici, igraš dok ne pogriješiš, koliko puta dnevno želiš. Popunjena mreža donosi novu i težu, kasnije i s desetljećima rođenja.
 - Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
@@ -63,7 +63,9 @@ Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa
 
 ## Podaci
 
-6184 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
+Klubovi su u `alati/klubovi.json`: šifra, ime, razina (1 velika četiri, 2 dugogodišnji prvoligaši, 3 ostali) i boje dresa. Iz njega se pune redovi mreža, album, dresovi i tablica `klubovi`. Šifre od 64 naviše su manji klubovi i u masci igrača stoje na bitu (šifra - 32). Raspored dnevnih mreža mijenja `python3 raspored.py <dan>`, a već odigrani dani se ne diraju.
+
+6184 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju.
 
 Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije, članci o sezonama te popisi momčadi iz jugoslavenskih godišnjaka 1946. do 1991. (historical-lineups.com). Skripte su u `alati/izvori/`.
 
@@ -72,6 +74,8 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 - `dopuna4.json`: igrači svih ostalih hrvatskih klubova, s popisom klubova.
 - `dopuna5.json`: RSSSF, strijelci i sastavi prvaka od 1992. (slobodno uz navođenje autora: Brunislav Matasović, Igor Kramaršić, Bojan Purić, Misha Miladinovich).
 - `dopuna6.json`: naknadno nađene godine rođenja i igrači upisani pod dva imena. Seed prebacuje već osvojene sličice na novi zapis.
+- Izgled „Kvartovski teren”: tribina, limeni semafor, reklame uz aut i razglas. Reklame na početnoj su izmišljene šale, mjesto za buduće sponzore. Bez grbova i znakova klubova i lige.
+- `docs/slika.png` je slika za podijeljeni link, radi je `alati/slika.py`.
 - Portreti su izmišljeni i crtaju se u pregledniku (`lik` u `alati/src.html`). Fotografije igrača se ne koriste.
 - Prijave igrača koji fale: tablica `missing_players`, zbroj po imenu daje `select name, count(*) from missing_players group by key, name order by 2 desc`.
 - Oznaka 22: karijera nije potpuna. Kod takvog igrača promašaj ne troši pokušaj.
