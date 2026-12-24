@@ -42,6 +42,10 @@ for l in range(1,9):
 # današnja mreža puni album
 d=user();day=rpc(d[0],'my_state')['game']['day'];g=json.load(open('grids.json'))['d'][day%120];G=dict(r=g[0],c=g[1]);p=nadi(G,0,[]);r=rpc(d[0],'guess',day,0,p);ok(rpc(d[0],'my_album')[0][0]==p and p in r['info'],'današnja mreža daje sličicu')
 ok(rpc(d[0],'guess',day,1,nadi(G,1,[p],False))['lack']==[G['c'][1]],'što fali');ok(err(d[0],'solutions',day)=='igra_traje','rješenja tek na kraju');rpc(d[0],'give_up',day);ok(len(rpc(d[0],'solutions',day))==9,'rješenja')
+# statistika: zbrojevi, usporedba i tko je što upisao
+T=rpc(x,'statistika');A.execute('select ok,ne,ist,serije,novih from dnevno where user_id=%s',(u,));B=A.fetchone();ok(B[:3]==(39,3,B[2]) and B[2]>=5 and T['uk']['ok']==39 and T['uk']['ne']==3 and T['best']==30 and T['niz']==1 and T['dani'][0][:2]==[0,39],'zbrojevi po danu');ok(sum(z[1] for z in T['znanje'])==78 and sum(z[2] for z in T['znanje'])==6,'znanje po uvjetu');ok(T['serije'][0]==30,'zadnje serije')
+Z=rpc(x,'serija_stat');ok(Z['n']==0 and len(Z['hist'])==7,'usporedba bez drugih');w1=user();R1=rpc(w1[0],'run_start');rpc(w1[0],'run_guess',None,None);Z=rpc(w1[0],'serija_stat');ok(Z['n']>=1 and Z['moj']==0 and sum(Z['hist'])==Z['n'],'usporedba sa svima')
+Q=rpc(d[0],'dan_stat',day);ok(Q['n']==0 and Q['moj']==1 and Q['polja'][0]['top']==[[p,1]] and Q['polja'][1]['n']==0,'dnevna raspodjela i najčešći odgovori');ok(err(y,'dan_stat',day)=='igra_traje','raspodjela tek na kraju')
 # računalo i isti mobitel
 for kind in ('bot1','bot2','bot3'):
     W=Counter()
@@ -57,5 +61,7 @@ D=rpc(x,'duel_new','Mate','duo');n0=len(rpc(x,'my_album'));ok(D['me']==1 and D['
 for t in ('race','runs','album','pairs'):
     try: x.execute(f'select * from {t}');ok(False,t+' zatvorena')
     except psycopg2.Error: ok(True,t+' zatvorena')
+D=rpc(x,'duel_new','Mate','bot1')
+T2=rpc(x,'statistika')['dv'];ok(T2[2]==36 and T2[0]==0,'dvoboji se zbrajaju')
 for f in ('stick','tried','run_over'): ok(err(x,f,u,'x','y') is not None,f+' nedostupna')
 rpc(x,'delete_me');A.execute('select count(*) from album where user_id=%s',(u,));ok(A.fetchone()[0]==0,'brisanje podataka');print('GREŠKE:',bad)

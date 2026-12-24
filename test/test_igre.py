@@ -53,6 +53,7 @@ with sync_playwright() as p:
     if SL: import base64;(SL/'dijeliS.jpg').write_bytes(base64.b64decode(e.get_attribute('#slika','src').split(',')[1]))
     e.click('#dij-x');e.click('#opet');assert 'Pogođeno: 0' in e.inner_text('#g-n');e.click('button.cell >> nth=0');e.clock.run_for(31000);assert 'Isteklo' in M(e) and '2 života' in M(e) and not e.is_visible('#dlg') and '2 od 3' in ziv();e.clock.run_for(52000);assert e.is_visible('.broj')
     e.click('nav [data-m="a"]');assert e.inner_text('#a-t').startswith(f'20 od {len(dohvatljivi())}'),e.inner_text('#a-t');slika2('album2')
+    e.click('nav [data-m="h"]');e.click('button[data-m="t"]');z=e.inner_text('.cet').split();assert '20' in z and '20' == z[z.index('serije')+1],z;assert '5 promašaja' in e.inner_text('.cet') or '6 promašaja' in e.inner_text('.cet'),z;assert e.locator('.pan svg').count()>=5;slika2('statistika')
     # dvoboj na jednom mobitelu
     d=nova();d.goto(U,wait_until='domcontentloaded');d.wait_for_timeout(500);d.evaluate('Math.random=()=>0');g=GR['p'][0];u=set();d.click('nav [data-m="x"]');slika(d,'postavke');d.fill('#ime','Mate');d.click('#d-duo')
     c0=next(i for i in range(9) if len({T(q) for q in PL if ima(q,g[0][i//3]) and ima(q,g[1][i%3]) and jed(q)})==3)

@@ -6,6 +6,7 @@ Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koj
 - Serija (glavni mod): 25 sekundi po sličici i tri života, koliko puta dnevno želiš. Promašaj ili istek vremena uzima život, a popunjena mreža vraća jedan i donosi novu, težu, kasnije i s desetljećima rođenja.
 - Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
+- Statistika: točnost, forma, brzina, znanje po klubovima, album po razdobljima, kalendar i dvoboji. Nakon serije i današnje mreže usporedba sa svim igračima (otvara se od pet drugih igrača). Zbrojevi su u `dnevno`, `znanje` i `dvoboji`, slike s izmišljenim igračima radi `test/slike_statistike.py`.
 - Dijeljenje: slika mreže, dvoboja ili albuma i link s izazovom.
 
 Rijetkost dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična, 4 do 11 rijetka, manje od 4 zlatna. Prag je na dva mjesta: `tier` u `alati/src.html` i `public.tier` u bazi.
