@@ -79,6 +79,7 @@ label{font-weight:700;display:block}input,select{width:100%;min-height:52px;font
 .pod{font:900 21px/1 var(--nat);margin:18px 0 2px}.wdl{display:flex;gap:2px;margin-top:12px;height:28px}.wdl i{font:800 15px/28px "Sofia Sans",sans-serif;padding-left:8px;border-radius:4px;color:#fff;min-width:4px;overflow:hidden}.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#cfd6db;margin-top:9px}.leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .pos{font:900 78px/.82 var(--nat);color:#ffb11f;text-shadow:0 0 16px #ff8a0066;display:block}.pos+p{font-weight:700;font-size:18px;margin-top:6px}.pol{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:12px}.pol div{padding:9px 8px;min-height:92px;border-radius:3px;font-size:13px;line-height:1.2;text-align:left;color:#fff}.pol b{display:block;font:900 27px/1 var(--nat);margin-bottom:4px}
 .gn{border-top:1px solid #2a3238;padding:0 0 10px}.gn summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;margin-bottom:-6px}.gn summary::after{content:'+';font:900 26px/1 var(--nat);color:#a7b1b8}.gn[open] summary::after{content:'–'}.gn:first-of-type{margin-top:12px}
+.b.plus{background:linear-gradient(#17803a,#116330);--sj:#3ddc5833;box-shadow:inset 0 0 0 1px #000,0 -1px 0 1px #3b4146,0 10px 18px #000a,0 16px 34px var(--sj)}.uspo{display:grid;grid-template-columns:1fr auto auto;margin:16px 0 4px}.uspo>*{padding:9px 0 9px 14px;border-top:1px solid #2a3238;font-style:normal;text-align:center}.uspo span{padding-left:0;text-align:left;font-weight:700}.uspo b{font:900 22px/1 var(--nat);border:0}.uspo span:first-child{border:0}.uspo .jak{color:#ffc857;font-weight:800}.stare{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}.stare button{min-height:62px;background:#1d2329;border-radius:3px;font:900 22px/1 var(--nat)}.stare small{display:block;font:500 13px/1.2 "Sofia Sans",sans-serif;color:#a7b1b8;margin-top:4px}.stare .got{background:#17492a}
 #oblak{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#11161a;font:700 14px/1.3 "Sofia Sans",sans-serif;padding:6px 10px;border-radius:3px;box-shadow:0 4px 14px #000b;max-width:220px}
 /* svlačionica i album */
 .kuke{display:flex;overflow-x:auto;margin:0 -14px 14px;padding:0 14px 10px;background:url(m/polica.webp) 14px 0/504px auto repeat-x local;scrollbar-width:none}.kuke::-webkit-scrollbar{display:none}
@@ -94,7 +95,7 @@ dialog{border:0;border-radius:4px;box-shadow:0 18px 50px #000b;padding:0 14px 14
 <main>
 
 <section id="v-h"><div class="sem" id="h-sem"><div class="red"><div><h2>Moj album</h2><p style="margin:4px 0 0">od <span id="h-uk"></span> sličica</p></div><span class="pl" id="h-pl" aria-hidden="true"></span></div><p id="h-txt" style="margin-top:9px;border-top:2px solid #f4f1e433;padding-top:8px"></p></div>
- <div class="stog"><button class="b z" data-m="s">Igraj seriju<small>25 sekundi po sličici, tri života</small></button><button class="b c" data-m="x">Dvoboj<small>Tko prvi složi tri u nizu</small></button><button class="karta" data-m="d" id="h-dan"></button><button class="b" data-m="t">Moja statistika<small>Točnost, brzina, forma i klubovi koje znaš</small></button><div class="b sala" id="h-sala"></div></div></section>
+ <div class="stog"><button class="b z" data-m="s">Igraj seriju<small>25 sekundi po sličici, tri života</small></button><button class="b c" data-m="x">Dvoboj<small>Tko prvi složi tri u nizu</small></button><button class="karta" data-m="d" id="h-dan"></button><button class="b" data-m="t">Moja statistika<small>Točnost, brzina, forma i klubovi koje znaš</small></button><button class="b plus" id="h-plus" data-m="p" hidden></button><div class="b sala" id="h-sala"></div></div></section>
 
 <section id="v-g" hidden><h2 class="skriveno" id="g-n"></h2>
  <div class="sem tri" id="dan"><div><span class="na" id="l-na"></span><span class="pl" id="l-pl" aria-hidden="true"></span></div><div><p id="left" style="font-weight:700"></p><p id="sub"></p></div><div class="sat" id="sat" role="timer" aria-label="Preostalo vrijeme"><span class="na">Sat</span><span class="pl"><i></i><i></i></span></div></div>
@@ -114,6 +115,8 @@ dialog{border:0;border-radius:4px;box-shadow:0 18px 50px #000b;padding:0 14px 14
  <div><div class="raz" id="lvl" role="group" aria-label="Težina računala" style="margin-bottom:8px"></div><button class="b p" id="d-bot">Igraj protiv računala</button></div></div><p id="xmsg" class="poruka" role="status"></p></section>
 
 <section id="v-t" hidden><h2 class="naslov">Statistika</h2><div id="t-b"></div></section>
+
+<section id="v-p" hidden><h2 class="naslov">Plus</h2><div id="p-b"></div></section>
 
 <section id="v-c" hidden><h2 class="naslov" id="c-n"></h2><div class="box"><p id="c-t"></p></div><div class="stog" id="c-b"></div></section>
 
@@ -164,14 +167,15 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const blank=()=>({f:Array(9).fill(null),n:0,quit:false});
 let S={v:2,mode:'h',p:0,d:{},pr:{},al:{},ime:'',lvl:1,w:[0,0,0],ak:0,best:0},cur=0,last=null,D=null,R=null,U=null,nova=null;
 const today=()=>{const s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return Math.max(0,Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(DAY0+'T00:00:00Z'))/864e5))};
+let PS=ONLINE?null:{on:true,besplatno:5,danas:0,ima:false,pregled:true},ARH=null,AG={};
 let day=today(),NET={streak:0,profile:null},busy=false;
-const duel=()=>S.mode==='x'&&!!D,ser=()=>S.mode==='s'&&!!R,live=()=>ONLINE&&S.mode==='d';
-const daily=()=>S.mode==='d',cfg=()=>duel()?D.cfg:ser()?R.cfg:GR.d[day%GR.d.length];
+const duel=()=>S.mode==='x'&&!!D,ser=()=>S.mode==='s'&&!!R,live=()=>ONLINE&&S.mode==='d'&&ARH==null,arh=()=>S.mode==='d'&&ARH!=null;
+const daily=()=>S.mode==='d',cfg=()=>duel()?D.cfg:ser()?R.cfg:GR.d[(arh()?ARH:day)%GR.d.length];
 const isFull=g=>!!g&&g.f.every(Boolean);
 const streak=()=>{if(ONLINE)return NET.streak;let n=0,i=isFull(S.d[day])?day:day-1;while(isFull(S.d[i])){n++;i--}return n};
 const id=p=>p[0]+'|'+p[2],MAPA=new Map(PL.map(p=>[id(p),p])),find=k=>MAPA.get(k);
 const save=()=>{try{localStorage.setItem('mreza-2',JSON.stringify(S))}catch{}};
-const G=()=>duel()?D:ser()?R:S.d[day]??=blank(),full=()=>isFull(G()),done=()=>full()||G().n>=MAX||G().quit;
+const G=()=>duel()?D:ser()?R:arh()?AG[ARH]??=blank():S.d[day]??=blank(),full=()=>isFull(G()),done=()=>full()||G().n>=MAX||G().quit;
 const pair=(i,c=cfg())=>[c[0][i/3|0],c[1][i%3]],ok=(p,i,c)=>{const[a,b]=pair(i,c);return ima(p,a)&&ima(p,b)};
 const good=(i,c)=>PL.filter(p=>ok(p,i,c));
 const label=i=>{const[a,b]=pair(i);return`${F[a].n} + ${F[b].a||F[b].n}`};
@@ -190,27 +194,28 @@ const RAZGOVOR=[['Mesnica kod Bepa','Kad je derbi, mesa ima za sve'],['Vulkanize
 const brojke=(e,n,k=1)=>{const t=String(n).padStart(k,'0');while(e.children.length<t.length)e.append(el('i'));while(e.children.length>t.length)e.lastChild.remove();[...t].forEach((c,i)=>{const x=e.children[i];if(x.textContent!==c){if(x.textContent){x.classList.remove('okret');void x.offsetWidth;x.classList.add('okret')}x.textContent=c;x.style.setProperty('--n',c)}})};
 const skoci=()=>{const t=$('tribina');t.classList.remove('skok');void t.offsetWidth;t.classList.add('skok')};
 const TIT=[[0,'Početnik'],[11,'Klinac s tribine'],[33,'Skupljač'],[77,'Kvartovski znalac'],[150,'Statističar'],[300,'Živi arhiv'],[600,'Legenda tribine'],[UK,'Puni album']];
-const OP={mreza:'Nema veze sa serverom. Pokušaj ponovno.',greska:'Nešto je zapelo kod nas. Pokušaj ponovno.',novi_dan:'Stigla je nova mreža. Osvježavam.',vec_u_mrezi:'Taj je igrač već u mreži.',polje_puno:'To je polje već popunjeno.',igra_gotova:'Današnja mreža je već gotova.',previse_zahtjeva:'Previše novih igrača s ove mreže. Pokušaj za sat vremena.',treba_profil:'Prvo upiši nadimak i klub.',nadimak_zauzet:'Nadimak je zauzet, probaj drugi.',los_nadimak:'Nadimak ima 2 do 18 znakova, bez navodnika, znakova < i > i uvreda.',los_naziv:'Naziv lige ima 2 do 40 znakova.',nema_lige:'Nema lige s tim kodom.',liga_puna:'Liga je puna, prima najviše 50 igrača.',previse_liga:'Možeš biti u najviše deset liga.',krivo_ime:'Upiši ime i prezime, samo slova.',nema_dvoboja:'Taj dvoboj više ne postoji. Pokreni novi.',dvoboj_pun:'U tom dvoboju već igraju dvoje.',nisi_na_redu:'Nisi na redu.',zlatna:'Zlatnu sličicu nitko ne može prelijepiti.',nije_rjeda:'Treba ti rjeđa sličica od one u polju.',nesigurno:'Za tog igrača nemamo potpune podatke. Pokušaj s drugim.',prebrzo:'Polako, probaj ponovno.',vec_u_seriji:'Tog si igrača već iskoristio u ovoj seriji.',nema_serije:'Ta je serija završila. Pokreni novu.',previse_serija:'Dosta je za danas, vrati se sutra.',previse_dvoboja:'Dosta je dvoboja za danas. Vrati se sutra.',previse_prijava:'Dosta je prijava za danas, hvala.'};
+const OP={mreza:'Nema veze sa serverom. Pokušaj ponovno.',greska:'Nešto je zapelo kod nas. Pokušaj ponovno.',novi_dan:'Stigla je nova mreža. Osvježavam.',vec_u_mrezi:'Taj je igrač već u mreži.',polje_puno:'To je polje već popunjeno.',igra_gotova:'Današnja mreža je već gotova.',previse_zahtjeva:'Previše novih igrača s ove mreže. Pokušaj za sat vremena.',treba_profil:'Prvo upiši nadimak i klub.',nadimak_zauzet:'Nadimak je zauzet, probaj drugi.',los_nadimak:'Nadimak ima 2 do 18 znakova, bez navodnika, znakova < i > i uvreda.',los_naziv:'Naziv lige ima 2 do 40 znakova.',nema_lige:'Nema lige s tim kodom.',liga_puna:'Liga je puna, prima najviše 50 igrača.',previse_liga:'Možeš biti u najviše deset liga.',krivo_ime:'Upiši ime i prezime, samo slova.',nema_dvoboja:'Taj dvoboj više ne postoji. Pokreni novi.',dvoboj_pun:'U tom dvoboju već igraju dvoje.',nisi_na_redu:'Nisi na redu.',zlatna:'Zlatnu sličicu nitko ne može prelijepiti.',nije_rjeda:'Treba ti rjeđa sličica od one u polju.',nesigurno:'Za tog igrača nemamo potpune podatke. Pokušaj s drugim.',prebrzo:'Polako, probaj ponovno.',vec_u_seriji:'Tog si igrača već iskoristio u ovoj seriji.',treba_plus:'To je dio Plusa.',nema_placanja:'Plaćanje još nije uključeno.',vec_plus:'Već imaš Plus.',treba_igrati:'Prvo odigraj jednu seriju, da znamo kome pripisati Plus.',nema_pretplate:'Nema pretplate na ovom uređaju.',prvo_otkazi:'Prvo otkaži Plus, pa obriši podatke. Inače bi se i dalje naplaćivao.',nema_serije:'Ta je serija završila. Pokreni novu.',previse_serija:'Dosta je za danas, vrati se sutra.',previse_dvoboja:'Dosta je dvoboja za danas. Vrati se sutra.',previse_prijava:'Dosta je prijava za danas, hvala.'};
 let PM='';try{PM=localStorage.getItem('mreza-pm')||''}catch{}
 const setPM=v=>{PM=v;try{v?localStorage.setItem('mreza-pm',v):localStorage.removeItem('mreza-pm')}catch{}};
 async function api(fn,a={}){let r;try{r=await fetch(API+'/api/'+fn,{method:'POST',headers:{'content-type':'application/json',...(PM?{'x-pm':PM}:{})},body:JSON.stringify(a)})}catch{throw Error('mreza')}
  const j=await r.json().catch(()=>({error:'greska'}));if(j.error||!r.ok)throw Error(j.error||'greska');if(j.pm)setPM(j.pm);upij(j.data?.info||j.data?.game?.info);return j.data}
 const say=e=>OP[e.message]||OP.greska;
 const take=g=>{S.d[g.day]={f:g.f.map(x=>x&&find(x)?x:null),n:g.n,quit:g.quit,sh:g.shares,pts:g.score}};
-async function sync(){try{const[r,al,ut]=await Promise.all([api('my_state'),api('my_album'),api('utrka')]);U=ut;S.al={};for(const[k,b,t]of al){upij({[k]:[b,t]});S.al[k]=1}S.best=ut.me?.best||0;if(r){take(r.game);NET.streak=r.streak;NET.profile=r.profile}else S.d[day]=blank();draw()}catch(e){$('msg').textContent=say(e)}}
+async function sync(){try{const[r,al,ut,ps]=await Promise.all([api('my_state'),api('my_album'),api('utrka'),api('plus_stanje').catch(()=>null)]);U=ut;PS=ps;S.al={};for(const[k,b,t]of al){upij({[k]:[b,t]});S.al[k]=1}S.best=ut.me?.best||0;if(r){take(r.game);NET.streak=r.streak;NET.profile=r.profile}else S.d[day]=blank();draw()}catch(e){$('msg').textContent=say(e)}}
 function draw(){
  const m=S.mode,c=m==='x'&&D?.state==='ceka',g=m==='d'||ser()||m==='x'&&D&&!c;
- $('v-h').hidden=m!=='h';$('v-g').hidden=!g;$('v-s').hidden=m!=='s'||!!R;$('v-x').hidden=m!=='x'||!!D;$('v-c').hidden=!c;$('v-a').hidden=m!=='a';$('v-t').hidden=m!=='t';$('lige').hidden=m!=='l';$('hero').hidden=m!=='h';$('ograda').hidden=m==='h';document.body.classList.toggle('pocetna',m==='h');
- $('tabs').innerHTML=[['h','Teren'],['s','Serija'],['x','Dvoboj'],['a','Album'],...(ONLINE?[['l','Ljestvica']]:[])].map(([k,t])=>`<button data-m="${k}"${m===k||k==='h'&&(m==='d'||m==='t')?' aria-current="page"':''}>${t}</button>`).join('');
- if(m==='h')home();if(m==='a')album();if(m==='t')stat();if(m==='x'&&!D)setup();if(m==='s'&&!R)$('s-r').textContent=S.best?`Tvoj rekord: ${S.best} u jednoj seriji`:'';if(c)cekaj();if(g)mreza();save()}
+ $('v-h').hidden=m!=='h';$('v-g').hidden=!g;$('v-s').hidden=m!=='s'||!!R;$('v-x').hidden=m!=='x'||!!D;$('v-c').hidden=!c;$('v-a').hidden=m!=='a';$('v-t').hidden=m!=='t';$('v-p').hidden=m!=='p';$('lige').hidden=m!=='l';$('hero').hidden=m!=='h';$('ograda').hidden=m==='h';document.body.classList.toggle('pocetna',m==='h');
+ $('tabs').innerHTML=[['h','Teren'],['s','Serija'],['x','Dvoboj'],['a','Album'],...(ONLINE?[['l','Ljestvica']]:[])].map(([k,t])=>`<button data-m="${k}"${m===k||k==='h'&&(m==='d'||m==='t'||m==='p')?' aria-current="page"':''}>${t}</button>`).join('');
+ if(m==='h')home();if(m==='a')album();if(m==='t')stat();if(m==='p')plusEkran();if(m==='x'&&!D)setup();if(m==='s'&&!R)$('s-r').textContent=S.best?`Tvoj rekord: ${S.best} u jednoj seriji`:'';if(m==='s'&&!R){const x=PS;$('s-r').append(x?.on&&!x.pregled?el('span','',`${S.best?' ':''}${x.danas<x.besplatno?`Danas još ${mn(x.besplatno-x.danas,'serija','serije','serija')} za utrku.`:x.ima?'Utrka je za danas zatvorena. Ova serija puni album i statistiku.':'Potrošio si današnje besplatne serije.'}`):'')}if(c)cekaj();if(g)mreza();save()}
 function home(){const a=ALB(),n=a.length;brojke($('h-pl'),n,4);$('h-uk').textContent=UK;
  const s=TIT.find(t=>t[0]>n);$('h-txt').textContent=n?`${n===1?'Prva sličica je tu. ':''}Još ${s?s[0]-n:0} do titule „${s?.[1]||'Puni album'}”.${U?.me?.m?` U utrci si ${U.me.m}.`:''}`:'Album je prazan. Prvu sličicu dobiješ za prvog pogođenog igrača.';
  const g=S.d[day],k=g?.f.filter(Boolean).length||0,b=$('h-dan'),x=g&&(isFull(g)||g.n>=MAX||g.quit),l=el('span','','Današnja mreža'),d=el('span','','Kolo');l.append(el('small','',x?`Gotovo, ${k} od 9. Nova u ponoć.`:g?.n?`Imaš ${k} od 9, nastavi`:'Devet polja, ista za sve'));d.append(el('i','',day+1));b.replaceChildren(l,d);
- const z=RAZGOVOR[day%RAZGOVOR.length];$('h-sala').replaceChildren(z[0],el('small','',z[1]))}
+ const z=RAZGOVOR[day%RAZGOVOR.length];{const b=$('h-plus');b.hidden=!PS?.on;b.replaceChildren(PS?.ima?'Stare mreže':'Plus',el('small','',PS?.ima?'Odigraj dane koje si propustio':'Neograničene serije i stare mreže'))}
+ $('h-sala').replaceChildren(z[0],el('small','',z[1]))}
 function mreza(){
  const g=G(),dv=duel(),se=ser(),o=dv?D.state==='gotovo':se?!!R.why:done(),c=cfg();$('dan').hidden=dv;$('dv').hidden=!dv;$('sat').hidden=o||!se;$('rep').hidden=!last||dv;
- if(dv)ploca();else{const st=streak();$('g-n').textContent=se?`Pogođeno: ${R.hits}`:`Mreža #${day+1}`;$('l-na').textContent='Pogođeno';brojke($('l-pl'),se?R.hits:g.f.filter(Boolean).length,se?2:1);$('left').textContent=se?`${R.lvl}. mreža`:`${day+1}. kolo${o?'':`, još ${mn(MAX-g.n,'pokušaj','pokušaja','pokušaja')}`}`;
-  if(se){const z=el('span','ziv');z.setAttribute('role','img');z.setAttribute('aria-label',`Životi: ${R.ziv} od 3`);for(let i=0;i<3;i++)z.append(el('i',i<R.ziv?'':'nema'));$('sub').replaceChildren(z)}else $('sub').textContent=st?`Niz punih mreža: ${st}.`:'Popuni svih devet i započni niz.'}
+ if(dv)ploca();else{const st=streak();$('g-n').textContent=se?`Pogođeno: ${R.hits}`:`Mreža #${(arh()?ARH:day)+1}`;$('l-na').textContent='Pogođeno';brojke($('l-pl'),se?R.hits:g.f.filter(Boolean).length,se?2:1);$('left').textContent=se?`${R.lvl}. mreža${R.van?', izvan utrke':''}`:`${(arh()?ARH:day)+1}. kolo${o?'':`, još ${mn(MAX-g.n,'pokušaj','pokušaja','pokušaja')}`}`;
+  if(se){const z=el('span','ziv');z.setAttribute('role','img');z.setAttribute('aria-label',`Životi: ${R.ziv} od 3`);for(let i=0;i<3;i++)z.append(el('i',i<R.ziv?'':'nema'));$('sub').replaceChildren(z)}else $('sub').textContent=arh()?`Stara mreža, ${datum(day-ARH)}`:st?`Niz punih mreža: ${st}.`:'Popuni svih devet i započni niz.'}
  const q=$('grid');q.replaceChildren(el('div'));const head=k=>{const h=el('div','hd');h.innerHTML=F[k].s;h.append(el('span','',F[k].n));return h};c[1].forEach(k=>q.append(head(k)));
  const L=dv&&o&&D.win?crta3(D.o,D.win):[];
  for(let i=0;i<9;i++){if(i%3===0)q.append(head(c[0][i/3]));const k=g.f[i],p=k&&find(k),w=dv?D.o[i]:0;
@@ -236,7 +241,7 @@ function kraj(o){
  const h=el('h2','','Tko je još mogao');h.style.fontSize='20px';e.append(s,h);
  {const x=el('div');h.before(x);if(live())api('dan_stat',{p_day:day}).then(d=>{if(daily())danStat(x,d,g)}).catch(()=>{})}
  const w=el('div');e.append(w);const pisi=L=>w.replaceChildren(...L.map((a,i)=>{const s=el('div','sol');s.append(el('b','',label(i)),el('span','',`${a.names.join(', ')} i još ${a.n-a.names.length}${live()&&mark(g,i)?`. Isto ime: ${mark(g,i)}`:''}`));return s}));
- if(live())(g.sol?Promise.resolve(g.sol):api('solutions',{p_day:day})).then(L=>{if(daily())pisi(g.sol=L)}).catch(()=>h.remove());else pisi(g.f.map((_,i)=>sol(i)))}
+ if(live()||arh()&&ONLINE)(g.sol?Promise.resolve(g.sol):api('solutions',{p_day:day})).then(L=>{if(daily())pisi(g.sol=L)}).catch(()=>h.remove());else pisi(g.f.map((_,i)=>sol(i)))}
 /* ---------- statistika ---------- */
 const br=(x,d=0)=>x==null?'–':Number(x).toFixed(d).replace('.',','),posto=(a,b)=>b?Math.round(a/b*100):0;
 const pan=(w,n,op)=>{const p=el('div','pan');if(n)p.append(el('h2','',n));if(op)p.append(el('p','op',op));w.append(p);return p};
@@ -285,6 +290,19 @@ function danStat(w,d,g){w.style.margin='22px -16px 26px';w.replaceChildren();con
  if(rj){const x=el('p','',`Tvoj najrjeđi odgovor: ${rj[0]}, ${rj[1]}\u00a0% igrača.`);x.style.cssText='margin-top:12px;font-weight:700';q.append(x)}
  const t=pan(w,'Glas naroda','Tri najčešća odgovora u svakom polju. Dodirni polje.');d.polja.forEach((x,i)=>{if(!x.n)return;const o=el('details','gn');o.append(el('summary','',label(i)));for(const[k,c]of x.top){const y=posto(c,x.n),l=el('div','tra'),m=el('div'),f=el('i'),z=el('div','kr'),ja=k===g.f[i];f.style.cssText=`width:${y}%;background:${ja?'#ffb11f':'var(--tiho)'}`;z.append(f);m.append(el('div','im',(find(k)?.[0]||k.split('|')[0])+(ja?' (ti)':'')),z);m.style.cssText='display:grid;gap:5px;grid-column:1/3';l.append(m,el('b','',y+'%'));o.append(l)}t.append(o)})}
 {const o=$('oblak'),pok=e=>{const t=e.target.closest?.('[data-t]');if(!t){o.hidden=true;return}o.textContent=t.dataset.t;o.hidden=false;const b=(t.querySelector('.mk')||t).getBoundingClientRect(),w=o.offsetWidth;o.style.left=Math.max(6,Math.min(innerWidth-w-6,b.left+b.width/2-w/2))+'px';o.style.top=Math.max(6,b.top-o.offsetHeight-8)+'px'};for(const v of['pointerover','click','focusin'])document.addEventListener(v,pok);addEventListener('scroll',()=>o.hidden=true,{passive:true})}
+/* ---------- plus ---------- */
+const uzmiA=x=>{AG[x.day]={f:x.f.map(k=>k&&find(k)?k:null),n:x.n,quit:x.done,sol:x.sol}};
+async function otvoriA(d){try{if(ONLINE)uzmiA(await api('arhiva',{p_day:d,p_cell:null,p_player:null}));ARH=d;S.mode='d';$('msg').textContent='';draw();scrollTo(0,0)}catch(e){$('pmsg').textContent=say(e)}}
+async function plati(fn,b){b.disabled=true;$('pmsg').textContent='';try{location.href=(await api(fn)).url}catch(e){$('pmsg').textContent=say(e);b.disabled=false}}
+async function plusEkran(){const w=$('p-b');if(ONLINE&&!w.children.length)w.append(el('p','poruka','Učitavam…'));let po={};if(ONLINE){try{PS=await api('plus_stanje');if(PS.ima)po=await api('arhiva_popis')}catch(e){w.replaceChildren(el('p','poruka',say(e)));return}if(S.mode!=='p')return}
+ const x=PS,m=el('p','poruka');m.id='pmsg';m.setAttribute('role','status');w.replaceChildren();
+ if(!x.ima){if(x.danas>=x.besplatno)w.append(el('p','poruka',`Odigrao si svih ${x.besplatno} današnjih serija. Nove stižu za ${doPonoci()}. Današnja mreža i dvoboji i dalje su otvoreni.`)),w.lastChild.style.margin='0 0 14px';
+  const p=pan(w,'Igraj koliko hoćeš','');p.append(el('span','pos','2,99 €'),el('p','','mjesečno, otkažeš kad hoćeš'));
+  const t=el('div','uspo');t.append(el('span',''),el('b','','Besplatno'),el('b','','Plus'));for(const[n,a,b]of[['Serije na dan',x.besplatno,'bez kraja'],['Današnja mreža','da','da'],['Dvoboji i lige','da','da'],['Statistika','cijela','cijela'],['Stare dnevne mreže','–','sve'],['Serije za utrku',`${x.besplatno} na dan`,`${x.besplatno} na dan`]])t.append(el('span','',n),el('i','',a),el('i','jak',b));p.append(t);
+  p.append(el('p','op','Plus ne daje prednost: u utrku svima ulazi samo prvih '+x.besplatno+' serija u danu. Ostale pune tvoj album i statistiku.'));
+  const b=el('button','b z','Uzmi Plus');b.append(el('small','',x.pregled?'Pregled, plaćanje još nije uključeno':'Plaćanje vodi Stripe, cijena uključuje PDV'));b.disabled=!!x.pregled;b.onclick=()=>plati('plus_kupi',b);const s=el('div','stog');s.append(b);w.append(s,m);return}
+ const p=pan(w,'Plus je uključen',x.otkazan?`Otkazan, vrijedi do ${new Date(x.do).toLocaleDateString('hr-HR')}`:'Hvala na podršci. Obnavlja se svaki mjesec dok ne otkažeš.');const u=el('button','link','Upravljaj pretplatom');u.style.color='#fff';u.onclick=()=>plati('plus_upravljaj',u);p.append(u,el('p','op','Plus je vezan uz ovaj album. Prije promjene mobitela prebaci album linkom, na dnu ekrana Album.'));w.append(m);
+ const a=pan(w,'Stare mreže',day?'Pune tvoj album, ali ne ulaze u utrku ni u niz.':'Prva stara mreža stiže sutra.'),l=el('div','stare');for(let d=day-1;d>=Math.max(0,day-120);d--){const b=el('button','',datum(day-d)),y=po[d];b.append(el('small','',y?`${y[0]} od 9`:'nova'));if(y?.[1])b.className='got';b.onclick=()=>otvoriA(d);l.append(b)}a.append(l)}
 const sol=(i,c)=>{const a=good(i,c);return{n:a.length,names:a.slice(0,3).map(p=>p[0])}};
 function album(){const a=ALB(),n=a.length,s=TIT.findLast(t=>t[0]<=n),x=TIT.find(t=>t[0]>n);
  $('a-t').textContent=`${n} od ${UK} sličica`;$('a-r').textContent=x?`${s[1]}. Sljedeća titula: ${x[1]}, na ${x[0]}.`:'Skupio si ih sve.';if(!KD[S.ak])S.ak=0;
@@ -310,6 +328,7 @@ async function missing(n,b){b.disabled=true;let t;
  b.replaceChildren(el('span','',t))}
 async function guess(p){
  if(duel())return potez(p);if(ser())return pogodiS(p);
+ if(arh()&&ONLINE){if(busy)return;busy=true;$('dlg').close();last=null;const c=cur;try{const x=await api('arhiva',{p_day:ARH,p_cell:c,p_player:id(p)});uzmiA(x);if(x.result==='gol'){nova=c;$('msg').textContent=`${p[0]}. ${osv(p)}`}else $('msg').textContent=x.result==='nesigurno'?doubt(p):`${p[0]}: promašaj. U bazi nema: ${manjka(x.lack||[])}.`;draw()}catch(e){$('msg').textContent=say(e)}busy=false;return}
  if(live()){if(busy)return;busy=true;$('dlg').close();last=null;$('msg').textContent='Sudac gleda VAR…';const c=cur;
   try{const r=await api('guess',{p_day:day,p_cell:c,p_player:id(p)}),_=take(r);NET.streak=r.streak;
    if(r.result==='gol'){nova=c;$('msg').textContent=`${p[0]}. ${osv(p)}`}
@@ -328,8 +347,8 @@ const rnd=a=>a[Math.random()*a.length|0],mijesaj=a=>a.map(x=>[Math.random(),x]).
 const vrsta=c=>KD[c]?'v':c===4?'h':c>31?'d':c===10||c===12?'r':'z';
 function mrezaS(l){for(let t=0;;t++){const k=Math.min(4,l+(t/60|0)),z=l===1?2:1,sr=l===2?2:1,uz=(f,n)=>mijesaj(KL.filter(f)).slice(0,n),r=[...new Set([...uz(k=>KD[k][1]===1,z),...uz(k=>KD[k][1]===2,sr),...uz(k=>KD[k][1]>1,3-z-sr)])];if(r.length<3)continue;
  const E=[0,8,4,1,0][k],M={v:2,z:2,h:1,r:1,d:k<3?1:2},b={},c=[];for(const x of mijesaj(Object.keys(PAR[r[0]]||{}).map(Number))){const v=vrsta(x);if(c.length<3&&!r.includes(x)&&(v!=='v'||KD[x][1]<(k<4?3:4))&&r.every(a=>PAR[a]?.[x]?.[1]>=E)&&(b[v]=(b[v]||0)+1)<=M[v])c.push(x)}if(c.length===3)return[r,c]}}
-const uzmiS=r=>{const st=R;R={cfg:[r.r,r.c],f:r.f,lvl:r.lvl,hits:r.hits,used:r.used,why:r.why,ziv:r.zivoti??(r.why?0:3),until:Date.now()+r.left*1e3,novih:st?.novih||0,rek:st?.rek};if(R.hits>S.best){S.best=R.hits;R.rek=1}};
-async function kreniS(){if(busy)return;busy=true;$('smsg').textContent='';try{const x=ONLINE&&await api('run_start');R=null;if(x)uzmiS(x);else R={cfg:mrezaS(1),f:Array(9).fill(null),lvl:1,hits:0,used:[],why:null,ziv:3,t:[],at:Date.now(),until:Date.now()+3e4,novih:0};$('msg').textContent='Kreni! Dodirni polje.';S.mode='s';draw();scrollTo(0,0)}catch(e){$(R?'msg':'smsg').textContent=say(e)}busy=false}
+const uzmiS=r=>{const st=R;R={cfg:[r.r,r.c],f:r.f,lvl:r.lvl,hits:r.hits,used:r.used,why:r.why,van:r.van,ziv:r.zivoti??(r.why?0:3),until:Date.now()+r.left*1e3,novih:st?.novih||0,rek:st?.rek};if(R.hits>S.best){S.best=R.hits;R.rek=1}};
+async function kreniS(){if(busy)return;busy=true;$('smsg').textContent='';try{const x=ONLINE&&await api('run_start');if(PS&&!PS.pregled)PS.danas++;R=null;if(x)uzmiS(x);else R={cfg:mrezaS(1),f:Array(9).fill(null),lvl:1,hits:0,used:[],why:null,ziv:3,t:[],at:Date.now(),until:Date.now()+3e4,novih:0};$('msg').textContent='Kreni! Dodirni polje.';S.mode='s';draw();scrollTo(0,0)}catch(e){busy=false;if(e.message==='treba_plus'){PS=await api('plus_stanje').catch(()=>PS);R=null;S.mode='p';draw();scrollTo(0,0);return}$(R?'msg':'smsg').textContent=say(e)}busy=false}
 const jos=n=>n===1?'Ostao ti je zadnji život.':`Ostala su ti ${n} života.`;
 async function istekS(){$('dlg').close();bilj(0,1,0);if(ONLINE){busy=true;try{const x=await api('run_get');if(x)uzmiS(x);else R.why='vrijeme'}catch(e){busy=false;R.why='vrijeme';return krajS('vrijeme',say(e))}busy=false}else{R.ziv--;R.at=Date.now();R.until=Date.now()+25e3}
  if(R.ziv<1||R.why)return krajS('vrijeme','Isteklo je vrijeme.');$('msg').textContent=`Isteklo je vrijeme. ${jos(R.ziv)}`;draw()}
@@ -411,7 +430,7 @@ async function dijeli(v){const c=el('canvas');c.width=1080;c.height=1350;const x
  const n=g?g.f.filter(Boolean).length:0,U=LINK.replace(/^https?:\/\//,'').split('/')[0];let H,sub;
  if(v==='album'){H=`${mn(A.length,'sličica','sličice','sličica')} u albumu`;sub='Koliko ih ti možeš skupiti?';TXT=`Imam ${H} u igri Puna mreža. ${sub} ${LINK}`}
  else if(v==='serija'){H=mn(R.hits,'pogodak','pogotka','pogodaka');sub='Tri života. Koliko ih ti možeš?';TXT=`Pogodio sam ${mn(R.hits,'nogometaša','nogometaša','nogometaša')} u jednoj seriji igre Puna mreža. ${sub} ${LINK}`}
- else if(v==='mreza'){H=isFull(g)?'Puna mreža!':`${n} od 9`;sub=`Mreža #${day+1}, ${mn(g.n,'pokušaj','pokušaja','pokušaja')}. Možeš li bolje?`;TXT=`Puna mreža #${day+1}\n${g.f.map((k,i)=>(k?['','🟦','🟪','🟨'][tier(find(k))]:'⬜')+(i%3===2?'\n':'')).join('')}${n}/9 u ${g.n} pokušaja\n${LINK}`}
+ else if(v==='mreza'){H=isFull(g)?'Puna mreža!':`${n} od 9`;sub=`Mreža #${(arh()?ARH:day)+1}, ${mn(g.n,'pokušaj','pokušaja','pokušaja')}. Možeš li bolje?`;TXT=`Puna mreža #${(arh()?ARH:day)+1}\n${g.f.map((k,i)=>(k?['','🟦','🟪','🟨'][tier(find(k))]:'⬜')+(i%3===2?'\n':'')).join('')}${n}/9 u ${g.n} pokušaja\n${LINK}`}
  else{H=D.win?`${D.names[D.win-1]} pobjeđuje`:'Neriješeno';sub=`${D.names[0]} protiv: ${D.names[1]}. Tko je sljedeći?`;TXT=`${H}! ${D.names.join(' – ')}\n${D.o.map((w,i)=>['⬜','🟦','🟥'][w]+(i%3===2?'\n':'')).join('')}Izazovi me: ${LINK}`}
  t(H,165,130,dis,'900');t(sub,215,42,'"Sofia Sans"','700');
  const kv=v==='album'?A.slice(-9).reverse():v==='serija'?R.used.slice(-9).reverse().map(find):g.f.map(k=>k&&find(k)),r=['#fff','#b9c6d8','#e0a100'];x.shadowBlur=30;x.fillStyle='#f8f3e6';x.fillRect(70,262,940,980);x.shadowBlur=0;
@@ -428,9 +447,9 @@ $('grid').onclick=e=>{const b=e.target.closest('button.cell');if(b)open(+b.datas
 $('q').oninput=search;$('q').onkeydown=e=>{if(e.key==='Enter'){const a=$('hits').querySelectorAll('button');if(a.length===1&&!a[0].disabled)a[0].click()}};
 $('shut').onclick=()=>$('dlg').close();for(const d of['dlg','dij'])$(d).onclick=e=>{if(e.target===$(d))$(d).close()};
 const clear=()=>{$('msg').textContent='';last=null;draw()};
-function idi(m){if(busy)return;if(m==='s'&&R?.why&&S.mode!=='l')R=null;if(m==='x'&&D&&S.mode==='x'&&D.state==='gotovo')return izadi();S.mode=m;if(m==='x'&&D)draw();else clear();scrollTo(0,0);if(m==='l')lige()}
+function idi(m){if(busy)return;ARH=null;if(m==='s'&&R?.why&&S.mode!=='l')R=null;if(m==='x'&&D&&S.mode==='x'&&D.state==='gotovo')return izadi();S.mode=m;if(m==='x'&&D)draw();else clear();scrollTo(0,0);if(m==='l')lige()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)idi(b.dataset.m)});
-$('quit').onclick=async()=>{if(duel())return D.type==='net'?netPotez(null):preskoci('preskače');if(ser()){if(ONLINE)api('run_guess',{p_cell:null,p_player:null}).catch(()=>{});return krajS('kraj','Serija je završena.')}if(live()){try{const r=await api('give_up',{p_day:day});take(r);NET.streak=r.streak;$('msg').textContent='';draw()}catch(e){$('msg').textContent=say(e)}return}G().quit=true;$('msg').textContent='';draw()};
+$('quit').onclick=async()=>{if(duel())return D.type==='net'?netPotez(null):preskoci('preskače');if(ser()){if(ONLINE)api('run_guess',{p_cell:null,p_player:null}).catch(()=>{});return krajS('kraj','Serija je završena.')}if(arh()&&ONLINE){try{uzmiA(await api('arhiva',{p_day:ARH,p_cell:0,p_player:null}));draw()}catch(e){$('msg').textContent=say(e)}return}if(live()){try{const r=await api('give_up',{p_day:day});take(r);NET.streak=r.streak;$('msg').textContent='';draw()}catch(e){$('msg').textContent=say(e)}return}G().quit=true;$('msg').textContent='';draw()};
 $('mod').onclick=izadi;
 $('a-p').onclick=()=>copy($('a-p'),`${LINK}/#prijenos=${PM}`).then(()=>{if($('a-p').textContent==='Kopirano')$('a-p').textContent='Link je kopiran. Otvori ga na drugom mobitelu i nikome ga ne šalji.'});
 $('d-bot').onclick=()=>{imeOk();ONLINE?noviDvoboj('bot'+(S.lvl+1)):kreni('bot')};$('d-duo').onclick=()=>{imeOk();ONLINE?noviDvoboj('duo'):kreni('duo')};$('d-link').onclick=noviLink;
@@ -469,7 +488,7 @@ function boot(d){let s=d&&(d.v||d.g)?d:null,pz='';try{s??=JSON.parse(localStorag
  if(s&&s.v===2)S={...S,...s,d:fix(s.d),pr:fix(s.pr)};else if(s&&s.g)S.pr=fix(Object.assign({},s.g)); // stari spremljeni napredak
  if(!s?.al)for(const g of[...Object.values(S.d),...Object.values(S.pr)])for(const k of g.f)if(k)S.al[k]=0;
  S.mode='h';S.al=Object.fromEntries(Object.entries(S.al).filter(([k])=>find(k)));if(ONLINE){const h=/^#prijenos=([0-9a-f-]{36}\.[\w-]{43})$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname);if(h[1]!==PM&&confirm('Prebaciti ovaj album na uređaj? Album koji je sad ovdje bit će zamijenjen.'))setPM(h[1])}const q=new URLSearchParams(location.search),k=x=>(q.get(x)||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);inv=k('liga');pz=k('dvoboj');if(inv)S.mode='l'}
- draw();if(ONLINE)sync().then(async()=>{if(S.mode==='l')lige();if(pz)try{uzmi(await api('duel_get',{p_code:pz}));S.mode='x';draw()}catch(e){S.mode='x';D=null;naLink();draw();$('xmsg').textContent=say(e)}})}
+ draw();if(ONLINE)sync().then(async()=>{const pq=new URLSearchParams(location.search).get('plus');if(pq){history.replaceState(null,'',location.pathname);S.mode='p';draw();if(pq==='hvala')for(let i=0;i<8&&!PS?.ima;i++){await new Promise(r=>setTimeout(r,1500));PS=await api('plus_stanje').catch(()=>PS);if(PS?.ima)draw()}}if(S.mode==='l')lige();if(pz)try{uzmi(await api('duel_get',{p_code:pz}));S.mode='x';draw()}catch(e){S.mode='x';D=null;naLink();draw();$('xmsg').textContent=say(e)}})}
 setInterval(()=>{const t=today();if(t!==day){day=t;if(!duel()&&!ser()){$('dlg').close();clear()}if(ONLINE)sync()}},20000);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 }
