@@ -13,7 +13,9 @@ const PO_IP = 300; // novih igrača po adresi na sat (mobilne mreže dijele adre
 let pool;
 const db = () => pool ??= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3, idleTimeoutMillis: 10000 });
 export const zatvori = async () => { await pool?.end(); pool = undefined; };
-const key = () => { const k = process.env.SESSION_SECRET; if (!k || k.length < 32) throw new Error('SESSION_SECRET nije postavljen'); return k; };
+// SESSION_SECRET nije obavezan: bez njega se ključ izvodi iz lozinke baze (promjena lozinke tada odjavi sve igrače)
+const key = () => { const k = process.env.SESSION_SECRET, d = process.env.DATABASE_URL; if (k) { if (k.length < 32) throw new Error('SESSION_SECRET je prekratak'); return k; }
+  const p = d && new URL(d).password; if (!p) throw new Error('DATABASE_URL nije postavljen'); return createHmac('sha256', p).update('puna-mreza:kolacic').digest('hex'); };
 const sign = s => createHmac('sha256', key()).update(s).digest('base64url');
 const read = req => {
   const m = /(?:^|;\s*)pm=([0-9a-f-]{36})\.([\w-]{43})(?:;|$)/.exec(req.headers.get('cookie') || '');
