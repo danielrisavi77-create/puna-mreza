@@ -23,6 +23,7 @@ try:
         def upisi(p,i,n):
             p.click(f'.cell[data-i="{i}"]');p.fill('#q',n);p.click('#hits button:not([disabled]) >> nth=0');p.wait_for_function("!document.querySelector('#msg').textContent.includes('VAR')")
         p=igrac();miss=next(q[0] for q in PL if not q[4]&(1<<g[0][0]) and not q[4]&2048 and sum(z[0]==q[0] for z in PL)==1)
+        p.click('.cell[data-i="0"]');p.fill('#q','Izmišljeni Igračić');p.click('#fali');p.wait_for_function("document.querySelector('#fali').textContent.includes('Hvala')");p.screenshot(path=str(K/'a0.png'));p.click('#shut')
         upisi(p,0,miss);print(p.inner_text('#msg'));p.click('#rep');p.wait_for_timeout(200);print(p.inner_text('#rep'))
         for i,n in enumerate(A): upisi(p,i,n)
         print(p.inner_text('#msg'),p.inner_text('#sub'),p.inner_text('.big').replace('\n',' '));assert '100' in p.inner_text('.big')

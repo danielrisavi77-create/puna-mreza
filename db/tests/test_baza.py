@@ -20,7 +20,7 @@ def sol(used=()):
             p=next(p for p in PL if p[4]>>r&1 and p[4]>>c&1 and ID(p) not in u);u.add(ID(p));o.append(ID(p))
     return o
 u1,c1=user();u2,c2=user()
-for t in('players','grids','profiles','games','picks','leagues','league_members','reports'):
+for t in('players','grids','profiles','games','picks','leagues','league_members','reports','missing_players'):
     try: c1.execute(f'select 1 from public.{t}');x=False
     except psycopg2.Error: x=True
     ok(x,f'tablica {t} nije izravno dostupna')
@@ -50,6 +50,9 @@ ok(rpc(c3,'my_leagues')==[],'tuđe lige se ne vide');ok(rpc(c1,'club_board')['cl
 for i in range(5):
     u,c=user();rpc(c,'save_profile',f'R{i}x','rijeka');rpc(c,'guess',day,0,S[0]);rpc(c,'give_up',day)
 b=rpc(c1,'club_board');ok([(x['klub'],float(x['avg']),x['players']) for x in b['clubs']]==[('rijeka',10.0,5)],'navijačka ljestvica')
+for z in('Pero  Novi','pero novi'): rpc(c1,'report_missing',day,0,z)
+ok(err(c1,'report_missing',day,0,'<b>x y')=='krivo_ime','HTML u prijavi odbijen')
+A.execute('select count(*),min(name) from missing_players');ok(A.fetchone()==(1,'Pero Novi'),'prijava igrača koji fali bilježi se jednom')
 rpc(c1,'report',day,0,miss);rpc(c1,'report',day,0,miss);A.execute('select count(*) from reports');ok(A.fetchone()[0]==1,'prijava se bilježi jednom')
 A.execute("insert into games(user_id,day,fields,done) select %s,public.zg_today()-k,9,true from generate_series(1,3) k",(u1,));ok(rpc(c1,'my_state')['streak']==4,'niz 4 dana');A.execute('delete from games where user_id=%s and day=public.zg_today()-2',(u1,));ok(rpc(c1,'my_state')['streak']==2,'rupa prekida niz')
 rpc(c2,'leave_league',code);rpc(c1,'leave_league',code);A.execute('select count(*) from leagues');ok(A.fetchone()[0]==0,'prazna liga se briše')
