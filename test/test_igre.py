@@ -45,11 +45,13 @@ with sync_playwright() as p:
     for k in range(20):
         c,rr=uvjeti();i=k%9;n=next(q[0] for q in PL if ima(q,rr[i//3]) and ima(q,c[i%3]) and q[0] not in us and jed(q));us.add(n);upisi(e,i,n)
         if k==13: e.click('button.cell >> nth=0');e.fill('#q','per');assert 'cijelo prezime' in e.inner_text('#hits');e.fill('#q','peric');assert e.locator('#hits button').count()>5;slika2('unos');e.click('#shut');slika2('serija')
-    assert '20 u nizu' in e.inner_text('#g-n') and '3. mreža' in e.inner_text('#left'),e.inner_text('#dan')
-    c,rr=uvjeti();n=next(q[0] for q in PL if not ima(q,rr[0]) and sifre(q) and not q[4]>>11&1 and q[0] not in us and jed(q));upisi(e,0,n) if e.locator('button.cell[data-i="0"]').count() else upisi(e,8,next(q[0] for q in PL if not ima(q,rr[2]) and sifre(q) and not q[4]>>11&1 and q[0] not in us and jed(q)))
+    assert 'Pogođeno: 20' in e.inner_text('#g-n') and '3. mreža' in e.inner_text('#left'),e.inner_text('#dan')
+    ziv=lambda:e.get_attribute('.ziv','aria-label')
+    for z in (3,2,1):
+      assert ziv()==f'Životi: {z} od 3',ziv();c,rr=uvjeti();n=next(q[0] for q in PL if not ima(q,rr[0]) and sifre(q) and not q[4]>>11&1 and q[0] not in us and jed(q));upisi(e,0,n) if e.locator('button.cell[data-i="0"]').count() else upisi(e,8,next(q[0] for q in PL if not ima(q,rr[2]) and sifre(q) and not q[4]>>11&1 and q[0] not in us and jed(q)))
     assert 'promašaj' in M(e) and '20' in e.inner_text('.broj') and 'Moglo je' in e.inner_text('#end');slika2('kraj');e.click('#end button:has-text("Podijeli")');e.wait_for_selector('#dij[open]')
     if SL: import base64;(SL/'dijeliS.jpg').write_bytes(base64.b64decode(e.get_attribute('#slika','src').split(',')[1]))
-    e.click('#dij-x');e.click('#opet');assert '0 u nizu' in e.inner_text('#g-n');e.click('button.cell >> nth=0');e.clock.run_for(31000);assert 'Isteklo' in M(e) and not e.is_visible('#dlg')
+    e.click('#dij-x');e.click('#opet');assert 'Pogođeno: 0' in e.inner_text('#g-n');e.click('button.cell >> nth=0');e.clock.run_for(31000);assert 'Isteklo' in M(e) and '2 života' in M(e) and not e.is_visible('#dlg') and '2 od 3' in ziv();e.clock.run_for(52000);assert e.is_visible('.broj')
     e.click('nav [data-m="a"]');assert e.inner_text('#a-t').startswith(f'20 od {len(dohvatljivi())}'),e.inner_text('#a-t');slika2('album2')
     # dvoboj na jednom mobitelu
     d=nova();d.goto(U,wait_until='domcontentloaded');d.wait_for_timeout(500);d.evaluate('Math.random=()=>0');g=GR['p'][0];u=set();d.click('nav [data-m="x"]');slika(d,'postavke');d.fill('#ime','Mate');d.click('#d-duo')
