@@ -34,7 +34,7 @@ try:
         q=igrac(inv.split(': ')[1]);q.wait_for_selector('#nick');q.fill('#nick','mate');q.click('#lbody .go >> nth=0');q.wait_for_function("document.querySelector('#lmsg').textContent");print(q.inner_text('#lmsg'))
         q.fill('#nick','Ana');q.select_option('#klub','dinamo');q.click('#lbody .go >> nth=0');B_=q.locator('.box',has_text='Kvartovska liga').locator('.lr');q.wait_for_selector('text=Kvartovska liga');print(B_.all_inner_texts());assert B_.count()==2
         q.screenshot(path=str(K/'a2.png'),full_page=True)
-        (q.click('nav [data-m="h"]'),q.click('#h-dan'));upisi(q,0,A[0]);assert '100 %' in q.locator('.cell.ok').get_attribute('title');q.screenshot(path=str(K/'a3.png'))
+        (q.click('nav [data-m="h"]'),q.click('#h-dan'));upisi(q,0,A[0]);assert '100\u00a0%' in q.locator('.cell.ok').get_attribute('title');q.screenshot(path=str(K/'a3.png'))
         # rješenja i maske nisu u javnoj stranici
         h=urllib.request.urlopen(U).read().decode();assert '["Luka Modrić",0,1985]' in h and '2130098' not in h
         # serija na serveru
