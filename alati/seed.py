@@ -18,7 +18,7 @@ o=['-- Generirano: alati/seed.py','insert into public.players (id, name, mask, f
  'insert into public.grids (no, r, c) values',
  ',\n'.join(f"({i},'{{{','.join(map(str,r))}}}','{{{','.join(map(str,c))}}}')" for i,(r,c) in enumerate(G)),
  'on conflict (no) do update set r = excluded.r, c = excluded.c;']
-o+=['update public.race r set stickers = x.n from (select user_id, count(*) n from public.album group by user_id) x where x.user_id = r.user_id and x.n <> r.stickers;',
+o+=['update public.race r set stickers = x.n from (select user_id, count(*) n from public.album where src <> 'plus' group by user_id) x where x.user_id = r.user_id and x.n <> r.stickers;',
  'truncate public.pairs, public.album_info, public.klubovi;',
  'insert into public.klubovi (c, name, razina) values '+', '.join(f'({k},{q(v[0])},{v[1]})' for k,v in KLUBOVI.items())+';',
  'insert into public.pairs (r, c, kind, n, easy) values',
