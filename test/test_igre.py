@@ -56,6 +56,10 @@ with sync_playwright() as p:
     e.click('#dij-x');e.click('#opet');assert 'Pogođeno: 0' in e.inner_text('#g-n');e.click('button.cell >> nth=0');e.clock.run_for(31000);assert 'Isteklo' in M(e) and '2 života' in M(e) and not e.is_visible('#dlg') and '2 od 3' in ziv();e.clock.run_for(52000);assert e.is_visible('.broj')
     e.click('nav [data-m="a"]');assert e.inner_text('#a-t').startswith(f'20 od {len(dohvatljivi())}'),e.inner_text('#a-t');slika2('album2')
     e.click('nav [data-m="h"]');e.click('button[data-m="t"]');z=e.inner_text('.cet').split();assert '20' in z and '20' == z[z.index('serije')+1],z;assert '5 promašaja' in e.inner_text('.cet') or '6 promašaja' in e.inner_text('.cet'),z;assert e.locator('.pan svg').count()>=5;slika2('statistika')
+    # nagrade i lov
+    BA="Object.keys(JSON.parse(localStorage['mreza-2']).al).length"
+    e.click('nav [data-m="h"]');assert 'čeka' in e.inner_text('#h-nag'),e.inner_text('#h-nag');e.click('[data-m="n"]');n0=e.evaluate(BA);slika2('nagrade');e.click('.sp >> nth=0',force=True);slika2('paketic');e.click('#pak-v',force=True);e.clock.run_for(4000);assert e.locator('#pak-s .sl').count()==3 and e.locator('#pak-s .t3').count()>=1;slika2('otvoren');e.click('#pak-x');assert e.evaluate(BA)==n0+3
+    e.click('nav [data-m="a"]');e.click('#a-k [data-k="86"]');slika2('album3');e.click('#lov');assert 'HAŠK' in e.inner_text('.hd >> nth=3') and 'HAŠK' in e.inner_text('#left');slika2('lov');e.click('#quit');e.click('#opet');assert 'HAŠK' in e.inner_text('.hd >> nth=3')
     # dvoboj na jednom mobitelu
     d=nova();d.goto(U,wait_until='domcontentloaded');d.wait_for_timeout(500);d.evaluate('Math.random=()=>0');g=GR['p'][0];u=set();d.click('nav [data-m="x"]');slika(d,'postavke');d.fill('#ime','Mate');d.click('#d-duo')
     c0=next(i for i in range(9) if len({T(q) for q in PL if ima(q,g[0][i//3]) and ima(q,g[1][i%3]) and jed(q)})==3)

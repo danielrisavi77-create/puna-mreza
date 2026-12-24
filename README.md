@@ -6,6 +6,8 @@ Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koj
 - Serija (glavni mod): 25 sekundi po sličici i tri života, koliko puta dnevno želiš. Promašaj ili istek vremena uzima život, a popunjena mreža vraća jedan i donosi novu, težu, kasnije i s desetljećima rođenja.
 - Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
+- Nagrade: 30 medalja (sličice, serije, zlatne, klubovi, dani, mreže, dvoboji), svaka nosi paketić sličica koje fale. Paketići pune album, ali ne ulaze u utrku.
+- Lov: serija u kojoj je odabrani klub u svakoj mreži, a bar jedan stupac traži sličicu koja fali. Bez lova se 29 sličica ne bi moglo pogoditi. U istoj mreži igrač vrijedi jednom, u sljedećoj opet.
 - Statistika: točnost, forma, brzina, znanje po klubovima, album po razdobljima, kalendar i dvoboji. Nakon serije i današnje mreže usporedba sa svim igračima (otvara se od pet drugih igrača). Zbrojevi su u `dnevno`, `znanje` i `dvoboji`, slike s izmišljenim igračima radi `test/slike_statistike.py`.
 - Dijeljenje: slika mreže, dvoboja ili albuma i link s izazovom.
 
@@ -84,6 +86,7 @@ Sve slike u `docs/m/` su vlastiti renderi iz Blendera (`pip install bpy opencv-p
 | `tribina.py` | noćna utakmica za naslovnicu (`m` mobitel, `s` široko) i protivnička tribina (`t`) |
 | `ljudi.py` | navijači i igrači: slobodna (CC0) mreža tijela iz projekta MakeHuman (`MH` je put do `mpfb2/src/mpfb/data`), poze, odjeća, šalovi |
 | `dresovi.py`, `oboji.py` | platneni dresovi iz simulacije tkanine u tri razdoblja, pa boje svih klubova iz `alati/klubovi.json` |
+| `nagrade.py` | medalje i paketić |
 | `scena.py`, `znacke.py` | trava, beton, folije, polica, značke |
 | `zavrsi.py`, `slozi.py` | završna obrada i pakiranje u webp |
 
