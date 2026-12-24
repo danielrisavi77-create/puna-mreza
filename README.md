@@ -45,7 +45,7 @@ Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa
 
 ## Podaci
 
-5247 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
+6166 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
 
 Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije, članci o sezonama te popisi momčadi iz jugoslavenskih godišnjaka 1946. do 1991. (historical-lineups.com). Skripte su u `alati/izvori/`.
 
@@ -54,7 +54,14 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 - `dopuna4.json`: igrači svih ostalih hrvatskih klubova, s popisom klubova.
 - Oznaka 22: karijera nije potpuna. Kod takvog igrača promašaj ne troši pokušaj.
 
-Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu (calcio.com, worldfootball.net, Sportnet, Transfermarkt, FBref).
+### Pokrivenost po sezonama
+
+Provjera: `alati/izvori/sastavi.py` uspoređuje bazu sa sastavima svih utakmica, a `momcadi2.py` zbraja nastupe (zbroj / 11 mora dati broj utakmica).
+
+- Potpuno: Hajduk prvenstvo 1946. do danas; Rijeka 1974. do danas i sve ranije sezone osim 1948/49 i 1951. do 1955.; Osijek 1948. do 1991. osim 1952/53; Dinamo 1946. do 1991.
+- Djelomično: Dinamo i Osijek od 1992. do 2007., manji klubovi od 1992., svi klubovi prije 1941.
+
+Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu (calcio.com, worldfootball.net, Sportnet, Transfermarkt, FBref, hnl.hr i službene stranice klubova).
 
 ## Sljedeće
 
