@@ -1,6 +1,13 @@
 # Puna mreža
 
-Dnevna nogometna mreža 3x3 na hrvatskom. U svako polje ide nogometaš koji spaja klub iz retka i uvjet iz stupca. Cilj: devet polja u 12 pokušaja.
+Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
+
+- Album (krajnji cilj): 2924 sličice igrača Hajduka, Dinama, Rijeke i Osijeka, momčadi po jedanaest i titule. Čuva se na uređaju.
+- Dvoboj: tri sličice u nizu, 45 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
+- Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
+- Dijeljenje: slika mreže, dvoboja ili albuma i link s izazovom.
+
+Rijetkost dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična, 4 do 11 rijetka, manje od 4 zlatna. Prag je na dva mjesta: `tier` u `alati/src.html` i `public.tier` u bazi.
 
 ## Pokretanje
 
@@ -45,7 +52,7 @@ Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa
 
 ## Podaci
 
-6218 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
+6217 igrača svih nacionalnosti koji su igrali za bilo koji hrvatski klub ili za reprezentaciju. U redovima mreže zasad su samo Hajduk, Dinamo, Rijeka i Osijek.
 
 Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije) i hrvatske Wikipedije, članci o sezonama te popisi momčadi iz jugoslavenskih godišnjaka 1946. do 1991. (historical-lineups.com). Skripte su u `alati/izvori/`.
 
@@ -67,6 +74,6 @@ Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu 
 
 ## Sljedeće
 
-1. Netlify (baza na Neonu je postavljena), pa test s malom grupom.
+1. Netlify (baza na Neonu je postavljena), pa test s malom grupom. Dvoboj preko linka provjerava protivnikov potez svake dvije sekunde, pa paziti na broj poziva.
 2. Točnost baze, uz prijave igrača (tablica `reports`).
 3. Domena i javna objava.

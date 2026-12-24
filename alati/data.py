@@ -107,6 +107,8 @@ for p in out:
     q=Z.setdefault(f'{p[0]}|{p[2]}',p)
     if q is not p: q[4]|=p[4]
 out=list(Z.values())
+for dup,pravi in {'Josip Španjić|1966':'Josip "Joško" Španjić|1966'}.items():  # ista osoba upisana dvaput
+    if dup in Z and pravi in Z: Z[pravi][4]|=Z[dup][4];out.remove(Z[dup])
 out.sort(key=lambda x:-x[3]);json.dump(out,open('players.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out))
 

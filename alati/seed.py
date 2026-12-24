@@ -2,10 +2,10 @@
 import json
 q=lambda s:"'"+s.replace("'","''")+"'"
 P={}
-for n,_,y,_,m in json.load(open('players.json')): P[f'{n}|{y}']=(n,P.get(f'{n}|{y}',(n,0))[1]|m)
+for n,_,y,s,m in json.load(open('players.json')): z=P.get(f'{n}|{y}',(n,0,0));P[f'{n}|{y}']=(n,z[1]|m,max(z[2],s))
 G=json.load(open('grids.json'))['d']
-o=['-- Generirano: alati/seed.py','insert into public.players (id, name, mask) values',',\n'.join(f'({q(k)},{q(n)},{m})' for k,(n,m) in P.items()),
- 'on conflict (id) do update set name = excluded.name, mask = excluded.mask;',
+o=['-- Generirano: alati/seed.py','insert into public.players (id, name, mask, fame) values',',\n'.join(f'({q(k)},{q(n)},{m},{s})' for k,(n,m,s) in P.items()),
+ 'on conflict (id) do update set name = excluded.name, mask = excluded.mask, fame = excluded.fame;',
  
  # tko je ispao iz baze, a nitko ga nije upisao ni prijavio, briše se
  'delete from public.players p where id <> all (array['+','.join(q(k) for k in P)+']) and not exists (select 1 from public.picks where player = p.id) and not exists (select 1 from public.reports where player = p.id);',
