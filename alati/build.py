@@ -11,8 +11,8 @@ G=json.load(open('grids.json'));P={};A="const LINK='',ONLINE=false,API='';"
 for (a,b),v in parovi().items(): P.setdefault(a,{})[b]=v
 # prototip bez servera zna sve odgovore; javna stranica dobiva samo imena i godine
 o=r(r(r(s,'/*PLAYERS*/[]',J([[*p[:4],p[4]&0x7fffffff,p[4]>>32] for p in PL])),'/*GRIDS*/{d:[],p:[]}',J(G)),'/*PAR*/{}',J(P))
-open('../index.html','w').write(r(o,A,"const LINK='https://claude.ai/artifact/82Vyb6ysx5tdC1NxpgmW4p',ONLINE=false,API='';"))
+open('../index.html','w').write(r(o.replace('__M__','docs/m/'),A,"const LINK='https://claude.ai/artifact/82Vyb6ysx5tdC1NxpgmW4p',ONLINE=false,API='';"))
 API=open('api.txt').read().strip() if os.path.exists('api.txt') else ''
 o=r(r(r(s,'/*PLAYERS*/[]',J([[p[0],p[1],p[2]] for p in PL])),'/*GRIDS*/{d:[],p:[]}',J({'d':G['d'],'p':[]})),'/*PAR*/{}','{}')
 os.makedirs('../docs',exist_ok=True)
-open('../docs/index.html','w').write(r(o,A,f"const LINK=location.origin+location.pathname.replace(/\\/$/,''),ONLINE=true,API=location.hostname==='localhost'?'':'{API}';"))
+open('../docs/index.html','w').write(r(o.replace('__M__','m/'),A,f"const LINK=location.origin+location.pathname.replace(/\\/$/,''),ONLINE=true,API=location.hostname==='localhost'?'':'{API}';"))
