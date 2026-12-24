@@ -159,7 +159,7 @@ const des=y=>y<=0?0:y<1930?32:y<1950?33:y<2000?34+((y-1950)/10|0):39,ima=(p,c)=>
 for(const p of PL){p[1]??=0;p[3]??=12;p[4]??=0;p[5]??=0} // na internetu stranica ne zna tko gdje pripada, to javlja server
 const GR=/*GRIDS*/{d:[],p:[]},DAY0='2026-12-24';
 const plain=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const IX=PL.map(p=>' '+plain(p[0]+(p[1]?' '+p[1]:'')));
+const IX=PL.map(p=>' '+plain(p[0]+(p[1]?' '+p[1]:'')).replace(/[-–|/]+/g,' '));
 // prezimena: sve osim prve riječi (jednočlano ime vrijedi cijelo); nudimo tek cijelo prezime, a jedno krivo slovo opraštamo
 const PZ=PL.map(p=>[p[0],...(p[1]?String(p[1]).split('|'):[])].flatMap(n=>{const w=plain(n).split(/[^\p{L}]+/u).filter(Boolean);return w.length>1?w.slice(1).filter((x,i,a)=>x.length>2||i===a.length-1):w}));
 const slicno=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x===y.slice(1)||x.slice(1)===y||x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)};
@@ -313,7 +313,7 @@ function album(){const a=ALB(),n=a.length,s=TIT.findLast(t=>t[0]<=n),x=TIT.find(
 /* pretraga */
 function open(i){cur=i;const k=G().f[i],p=k&&find(k);$('ask').textContent=label(i);$('cilj').textContent=p?`Prelijepi: treba ti ${tier(p)===1?'rijetka ili zlatna':'zlatna'} sličica, dakle manje poznat igrač.`:'';$('cilj').hidden=!p;$('q').value='';$('hits').replaceChildren();$('sat2').hidden=daily();otkucaj();$('dlg').showModal();$('q').focus()}
 function search(){
- const t=plain($('q').value).trim().split(/\s+/).filter(Boolean),h=$('hits');h.replaceChildren();if(t.join('').length<2)return;
+ const t=plain($('q').value).split(/[\s–-]+/).filter(Boolean),h=$('hits');h.replaceChildren();if(t.join('').length<2)return;
  let a=[];for(const f of[(x,y)=>x===y,slicno]){for(let i=0;i<PL.length;i++){const k=t.findIndex(w=>PZ[i].some(z=>f(w,z)));if(k>=0&&t.every((w,j)=>j===k||IX[i].includes(' '+w)))a.push(PL[i])}if(a.length)break}
  a.sort((x,y)=>x[0].localeCompare(y[0],'hr')||x[2]-y[2]);
  if(!a.length){h.append(el('p','',t.length>1||t[0].length>9?'Nema takvog igrača u bazi. Provjeri prezime.':'Upiši cijelo prezime.'));
