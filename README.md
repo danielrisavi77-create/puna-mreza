@@ -12,7 +12,7 @@ Rijetkost dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična, 4 do
 
 ## Pokretanje
 
-`index.html` je prototip bez servera, otvara se izravno u pregledniku. `docs/index.html` je prava igra i traži server. U nju ne idu odgovori, samo imena i godine.
+`index.html` je prototip bez servera: pokreni `python3 -m http.server` u ovoj mapi i otvori stranicu. `docs/index.html` je prava igra i traži server. U nju ne idu odgovori, samo imena i godine.
 
 ```bash
 npm install
@@ -61,6 +61,18 @@ Naredbe se pokreću iz mape `alati/`.
 
 Prije objave: ponovno pokretanje `data.py` s novim podacima mijenja raspored, pa i današnju mrežu.
 
+## Slike
+
+Sve slike u `docs/m/` su vlastiti renderi iz Blendera (`pip install bpy opencv-python-headless`), skripte su u `maketa/`. Nema fotografija, stvarnih osoba ni grbova.
+
+| Skripta | Što radi |
+|---|---|
+| `tribina.py` | noćna utakmica za naslovnicu (`m` mobitel, `s` široko) i protivnička tribina (`t`) |
+| `ljudi.py` | navijači i igrači: slobodna (CC0) mreža tijela iz projekta MakeHuman (`MH` je put do `mpfb2/src/mpfb/data`), poze, odjeća, šalovi |
+| `dresovi.py`, `oboji.py` | platneni dresovi iz simulacije tkanine u tri razdoblja, pa boje svih klubova iz `alati/klubovi.json` |
+| `scena.py`, `znacke.py` | trava, beton, folije, polica, značke |
+| `zavrsi.py`, `slozi.py` | završna obrada i pakiranje u webp |
+
 ## Podaci
 
 Klubovi su u `alati/klubovi.json`: šifra, ime, razina (1 velika četiri, 2 dugogodišnji prvoligaši, 3 ostali) i boje dresa. Iz njega se pune redovi mreža, album, dresovi i tablica `klubovi`. Šifre od 64 naviše su manji klubovi i u masci igrača stoje na bitu (šifra - 32). Raspored dnevnih mreža mijenja `python3 raspored.py <dan>`, a već odigrani dani se ne diraju.
@@ -74,8 +86,9 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 - `dopuna4.json`: igrači svih ostalih hrvatskih klubova, s popisom klubova.
 - `dopuna5.json`: RSSSF, strijelci i sastavi prvaka od 1992. (slobodno uz navođenje autora: Brunislav Matasović, Igor Kramaršić, Bojan Purić, Misha Miladinovich).
 - `dopuna6.json`: naknadno nađene godine rođenja i igrači upisani pod dva imena. Seed prebacuje već osvojene sličice na novi zapis.
+- `dopuna7.json`: karijere 16 poznatijih igrača dopunjene nakon provjere 200 imena prema Wikipediji.
 - Izgled „Kvartovski teren”: tribina, limeni semafor, reklame uz aut i razglas. Reklame na početnoj su izmišljene šale, mjesto za buduće sponzore. Bez grbova i znakova klubova i lige.
-- `docs/slika.png` je slika za podijeljeni link, radi je `alati/slika.py`.
+- `docs/slika.jpg` je slika za podijeljeni link, radi je `alati/slika.py`.
 - Portreti su izmišljeni i crtaju se u pregledniku (`lik` u `alati/src.html`). Fotografije igrača se ne koriste.
 - Prijave igrača koji fale: tablica `missing_players`, zbroj po imenu daje `select name, count(*) from missing_players group by key, name order by 2 desc`.
 - Oznaka 22: karijera nije potpuna. Kod takvog igrača promašaj ne troši pokušaj.

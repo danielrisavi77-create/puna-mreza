@@ -121,6 +121,13 @@ if os.path.exists('dopuna6.json'):
         else: print('dopuna6: nema para',n)
     for p in out:
         if not p[2] and p[0] in D6['godine']: p[2]=D6['godine'][p[0]]
+# --- dopuna 7: provjera prema karijerama na Wikipediji
+if os.path.exists('dopuna7.json'):
+    T={f'{p[0]}|{p[2]}':p for p in out}
+    for k,b in json.load(open('dopuna7.json'))['dodaj'].items():
+        if k in T:
+            for x in b: T[k][4]|=1<<x
+        else: print('dopuna7: nema',k)
 out.sort(key=lambda x:-x[3]);json.dump(out,open('players.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out))
 

@@ -8,13 +8,17 @@ jed=lambda p:sum(q[0]==p[0] for q in PL)==1
 T=lambda p:1 if p[3]>=12 else 2 if p[3]>=4 else 3
 def nadi(g,i,u,t=None):
     a,b=g[0][i//3],g[1][i%3];p=next(p for p in PL if ima(p,a) and ima(p,b) and p[0] not in u and (not t or T(p)==t) and jed(p));u.add(p[0]);return p[0]
+import threading,functools,http.server as H
+class Tiho(H.SimpleHTTPRequestHandler):
+    log_message=lambda *a:None
+SRV=H.ThreadingHTTPServer(('localhost',0),functools.partial(Tiho,directory=str(K)));PORT=SRV.server_port;threading.Thread(target=SRV.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     b=p.chromium.launch();er=[]
     def nova(**k):
         c=b.new_context(viewport={'width':375,'height':780},**k);g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)));return g
     def slika(g,n):
         if SL: g.wait_for_timeout(450);g.screenshot(path=str(SL/f'{n}.png'))
-    U=(K/'index.html').as_uri();pg=nova(timezone_id='America/New_York');M=lambda g=None:(g or pg).inner_text('#msg')
+    U=f'http://localhost:{PORT}/index.html';pg=nova(timezone_id='America/New_York');M=lambda g=None:(g or pg).inner_text('#msg')
     def upisi(g,i,n): g.click(f'button.cell[data-i="{i}"]');g.fill('#q',n);g.locator('#hits button:not([disabled])').filter(has=g.locator(f'span:text-is({json.dumps(n,ensure_ascii=False)})')).first.click()
     pg.clock.install(time=datetime.datetime(2026,12,24,20,0,tzinfo=datetime.timezone.utc));pg.goto(U,wait_until='domcontentloaded')
     pg.evaluate("""localStorage.setItem('mreza-1',JSON.stringify({m:0,g:[{f:['Marko Livaja|1993',...Array(8).fill(null)],n:1,quit:false}]}));localStorage.removeItem('mreza-2')""")
@@ -35,7 +39,7 @@ with sync_playwright() as p:
     from sys import path;path.insert(0,str(K/'alati'));import os;os.chdir(K/'alati');from parovi import ima
     e=nova();e.clock.install();e.goto(U,wait_until='domcontentloaded');e.click('nav [data-m="s"]');slika2=lambda n:SL and (e.clock.run_for(400),e.screenshot(path=str(SL/f'{n}.png')));slika2('serija0');e.click('#s-go')
     import subprocess
-    IME=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync('src.html','utf8'),a=s.indexOf('const shirt='),b=s.indexOf('for(const p of PL){');const KD=JSON.parse(require('fs').readFileSync('klubovi.json')),KL=Object.keys(KD).map(Number);console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))"]))
+    IME=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync('src.html','utf8'),a=s.indexOf('const KRED='),b=s.indexOf('for(const p of PL){');const KD=JSON.parse(require('fs').readFileSync('klubovi.json')),KL=Object.keys(KD).map(Number);console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))"]))
     us=set()
     def uvjeti(): h=[IME.index(x.strip()) for x in e.locator('.hd span').all_inner_texts()];return h[:3],h[3:]
     for k in range(20):

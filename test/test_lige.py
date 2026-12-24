@@ -54,7 +54,7 @@ try:
         p.click('nav [data-m="x"]');p.fill('#ime','Mate');p.click('#d-link');p.wait_for_selector('text=Čekamo protivnika');p.click('text=Kopiraj link');link=p.evaluate('navigator.clipboard.readText()');print(link)
         z=igrac(link);z.wait_for_selector('text=Mate te izaziva!');z.screenshot(path=str(K/'a4.png'));z.fill('#ime2','Ana');z.click('text=Prihvati izazov');z.wait_for_selector('.igr.red1');p.wait_for_selector('.igr.red1',timeout=5000)
         pr,dr=(p,z) if 'Ti počinješ' in p.inner_text('#msg') else (z,p);assert dr.locator('button.cell').count()==0
-        IM=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync(process.argv[1],'utf8'),a=s.indexOf('const shirt='),b=s.indexOf('for(const p of PL){');const KD=JSON.parse(require('fs').readFileSync('klubovi.json')),KL=Object.keys(KD).map(Number);console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))",str(K/'alati/src.html')]));N={n:i for i,n in enumerate(IM) if n}
+        IM=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync(process.argv[1],'utf8'),a=s.indexOf('const KRED='),b=s.indexOf('for(const p of PL){');const KD=JSON.parse(require('fs').readFileSync('klubovi.json')),KL=Object.keys(KD).map(Number);console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))",str(K/'alati/src.html')]));N={n:i for i,n in enumerate(IM) if n}
         h=[N[t.strip()] for t in p.locator('.hd span').all_inner_texts()];C=h[:3];R=h[3:];us=set()
         for k in range(3):
             n=next(x[0] for x in PL if ima(x,R[1]) and ima(x,C[k]) and x[0] not in us and sum(y[0]==x[0] for y in PL)==1);us.add(n)
