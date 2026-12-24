@@ -22,13 +22,17 @@ used=[]
 for k in range(30):
     i=k%9;p=nadi(R,i,used);stari(u);R=rpc(x,'run_guess',i,p);used.append(p);assert R['result']==('puna' if i==8 else 'gol'),R
 ok(R['hits']==30 and R['lvl']==4 and 20<R['left']<=25,'30 pogodaka kroz četiri mreže');stari(u);ok(err(x,'run_guess',5,used[0])=='vec_u_seriji','isti igrač dvaput u seriji');ok(err(x,'run_guess',0,nadi(R,0,used))=='polje_puno','puno polje')
-m=nadi(R,5,used,False);R=rpc(x,'run_guess',5,m);ok(R['result']=='promasaj' and R['why']=='promasaj' and R['lack'] and len(R['sol']['names'])==3,'promašaj završava seriju');ok(err(x,'run_guess',5,used[0])=='nema_serije','poslije kraja nema dalje')
-al=rpc(x,'my_album');ok([a[0] for a in al]==used,'album je na serveru');U=rpc(x,'utrka');ok(U['me']['s']==30 and U['me']['t']==31 and U['me']['best']==30 and U['top']==[],'bez nadimka nema na ljestvici')
+for z in (2,1): R=rpc(x,'run_guess',5,nadi(R,5,used,False));ok(R['result']=='promasaj' and R['why'] is None and R['zivoti']==z and R['sol'] is None and 20<R['left']<=25,f'promašaj, ostaje {z}, bez rješenja');ok(err(x,'run_guess',5,used[0])=='prebrzo','odmah nakon promašaja je prebrzo');stari(u)
+m=nadi(R,5,used,False);R=rpc(x,'run_guess',5,m);ok(R['result']=='promasaj' and R['why']=='promasaj' and R['lack'] and len(R['sol']['names'])==3,'treći promašaj završava seriju');ok(err(x,'run_guess',5,used[0])=='nema_serije','poslije kraja nema dalje')
+al=rpc(x,'my_album');ok([a[0] for a in al]==used,'album je na serveru');U=rpc(x,'utrka');ok(U['me']['s']==30 and U['me']['t']==33 and U['me']['best']==30 and U['top']==[],'bez nadimka nema na ljestvici')
 rpc(x,'save_profile','Mate','hajduk');U=rpc(x,'utrka');ok(U['top'][0]['nick']=='Mate' and U['week'][0]['best']==30 and U['total']==len(dohvatljivi()),'utrka i serija tjedna')
-R=rpc(x,'run_start');A.execute("update runs set until=now()-interval '3 seconds' where user_id=%s and why is null",(u,));stari(u);R=rpc(x,'run_guess',0,nadi(R,0,[]));ok(R['result']=='vrijeme' and R['why']=='vrijeme','istek vremena završava seriju')
+R=rpc(x,'run_start');istek=lambda s:(A.execute("update runs set until=clock_timestamp()-%s*interval '1 second' where user_id=%s and why is null",(s,u)),stari(u));istek(3);R=rpc(x,'run_guess',0,nadi(R,0,[]));ok(R['result']=='vrijeme' and R['why'] is None and R['zivoti']==2 and R['f'][0] is None,'istek uzima jedan život');istek(3);R=rpc(x,'run_get');ok(R['zivoti']==1,'istek bez odgovora')
+used2=[]
+for i in range(9): p=nadi(R,i,used2);stari(u);R=rpc(x,'run_guess',i,p);used2.append(p)
+ok(R['result']=='puna' and R['zivoti']==2,'puna mreža vraća život');istek(3);R=rpc(x,'run_guess',0,nadi(R,0,used2));istek(3);R=rpc(x,'run_guess',0,nadi(R,0,used2));ok(R['result']=='vrijeme' and R['why']=='vrijeme','zadnji istek završava seriju');R=rpc(x,'run_start');istek(3600);R=rpc(x,'run_get');ok(R['why']=='vrijeme','napuštena serija je gotova')
 a=rpc(x,'run_start');rpc(x,'run_start');A.execute('select count(*) from runs where user_id=%s and why is null',(u,));ok(A.fetchone()[0]==1,'samo jedna serija odjednom')
 # manje pokušaja pobjeđuje kod istog broja sličica
-y,v=user();rpc(y,'save_profile','Ana','dinamo');A.execute("insert into race(user_id,stickers,tries,last_at) values(%s,30,30,now()) on conflict(user_id) do update set stickers=30,tries=30,last_at=now()",(v,));ok([t['nick'] for t in rpc(x,'utrka')['top']]==['Ana','Mate'],'isto sličica, manje pokušaja je bolje')
+y,v=user();rpc(y,'save_profile','Ana','dinamo');A.execute("insert into race(user_id,stickers,tries,last_at) select %s,stickers,tries-1,now() from race where user_id=%s on conflict(user_id) do update set stickers=excluded.stickers,tries=excluded.tries,last_at=now()",(v,u));ok([t['nick'] for t in rpc(x,'utrka')['top']]==['Ana','Mate'],'isto sličica, manje pokušaja je bolje')
 A.execute("update race set t_n=60,t_sum=66 where user_id=%s",(v,));R=rpc(y,'run_start');stari(v,1.1);rpc(y,'run_guess',0,nadi(R,0,[]));U=rpc(x,'utrka');ok([t['nick'] for t in U['top']]==['Mate'] and rpc(y,'utrka')['me']['provjera'],'prebrzi igrač ide na provjeru')
 for n in ['Kurv4','UstasA88','4dmin']: ok(err(y,'save_profile',n,'rijeka')=='los_nadimak','nadimak '+n)
 # mreže na svim težinama

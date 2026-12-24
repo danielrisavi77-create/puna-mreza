@@ -3,7 +3,7 @@
 <title>Puna mreža</title>
 <meta name="description" content="Pogađaj igrače iz svih hrvatskih klubova, skupljaj sličice i izazovi prijatelja na dvoboj.">
 <meta name="claude:search" content="Nogometna igra na hrvatskom sa sličicama igrača svih hrvatskih klubova. Serija na vrijeme, dvoboj za tri u nizu, dnevna mreža 3×3 i album. Noćna utakmica na punom stadionu, dresovi klubova na zidu svlačionice; football grid, tic-tac-toe, sticker album, HNL kviz.">
-<meta property="og:title" content="Puna mreža"><meta property="og:description" content="Koliko igrača možeš pogoditi bez greške? Svi hrvatski klubovi, 25 sekundi po igraču."><meta property="og:image" content="https://puna-mreza.vercel.app/slika.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:locale" content="hr_HR"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Puna mreža"><meta property="og:description" content="Koliko igrača možeš pogoditi u jednoj seriji? Svi hrvatski klubovi, 25 sekundi po igraču."><meta property="og:image" content="https://puna-mreza.vercel.app/slika.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:locale" content="hr_HR"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1424">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233E7D46' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' d='M5 28V7h22v21M12 7v21M20 7v21M5 14h22M5 21h22'/%3E%3C/svg%3E">
@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .sem.tri{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:center;padding:10px 12px}.sem .na{font:800 21px/1.05 var(--nat);display:block;margin-bottom:4px;overflow-wrap:anywhere}.sem p{font-size:16px}.sem h2+p{margin:5px 0 8px}
 .pl{display:inline-flex;gap:3px}.pl i{font:900 70px/.8 var(--nat);font-variant-numeric:tabular-nums;width:.47em;text-align:center;padding:.06em 0 .04em;color:#ffb11f;text-shadow:0 0 14px #ff8a0080;background:#14100a}.pl.mal i{font-size:44px}
 .sat .pl i{color:#f3f6f8;text-shadow:0 0 12px #bfe0ff70;background:#101418}.sat.hitno .pl i{color:#ff3b2b;text-shadow:0 0 14px #ff2a1a99;background:#1a0908}.pl i.okret{animation:okret .3s steps(3)}@keyframes okret{from{opacity:.1}}
+.ziv{display:inline-flex;gap:7px;margin-top:6px}.ziv i{width:17px;height:17px;border-radius:50%;background:#3ddc58;box-shadow:0 0 11px #3ddc5899}.ziv i.nema{background:#2a1212;box-shadow:inset 0 0 0 2px #7a1f1a}
 .igr{min-width:84px;padding:4px 6px 8px;border-bottom:7px solid #2f6bff;opacity:.6}.igr.b2{border-color:#ff3b2b}.igr.red1{opacity:1;background:#ffffff1f}.gotovo .igr{opacity:1}
 .stog{display:grid;gap:15px}.b{display:block;width:100%;min-height:84px;padding:13px 18px 14px;text-align:left;font:900 34px/.95 var(--nat);color:#fff;background:#1d2329;--sj:#8fa3b500;transition:transform .12s}
 .b small{display:block;font:700 16px/1.25 "Sofia Sans",sans-serif;margin-top:5px}
@@ -84,7 +85,7 @@ dialog{border:0;border-radius:4px;box-shadow:0 18px 50px #000b;padding:0 14px 14
 <main>
 
 <section id="v-h"><div class="sem" id="h-sem"><div class="red"><div><h2>Moj album</h2><p style="margin:4px 0 0">od <span id="h-uk"></span> sličica</p></div><span class="pl" id="h-pl" aria-hidden="true"></span></div><p id="h-txt" style="margin-top:9px;border-top:2px solid #f4f1e433;padding-top:8px"></p></div>
- <div class="stog"><button class="b z" data-m="s">Igraj seriju<small>25 sekundi po sličici, dok ne fulaš</small></button><button class="b c" data-m="x">Dvoboj<small>Tko prvi složi tri u nizu</small></button><button class="karta" data-m="d" id="h-dan"></button><div class="b sala" id="h-sala"></div></div></section>
+ <div class="stog"><button class="b z" data-m="s">Igraj seriju<small>25 sekundi po sličici, tri života</small></button><button class="b c" data-m="x">Dvoboj<small>Tko prvi složi tri u nizu</small></button><button class="karta" data-m="d" id="h-dan"></button><div class="b sala" id="h-sala"></div></div></section>
 
 <section id="v-g" hidden><h2 class="skriveno" id="g-n"></h2>
  <div class="sem tri" id="dan"><div><span class="na" id="l-na"></span><span class="pl" id="l-pl" aria-hidden="true"></span></div><div><p id="left" style="font-weight:700"></p><p id="sub"></p></div><div class="sat" id="sat" role="timer" aria-label="Preostalo vrijeme"><span class="na">Sat</span><span class="pl"><i></i><i></i></span></div></div>
@@ -95,7 +96,7 @@ dialog{border:0;border-radius:4px;box-shadow:0 18px 50px #000b;padding:0 14px 14
  <div class="red"><button class="link" id="quit">Predajem se</button><button class="link" id="mod"></button></div>
  <p id="note" class="sitno"></p></section>
 
-<section id="v-s" hidden><h2 class="naslov">Serija</h2><div class="box"><ol class="pravila"><li>Pogađaš igrače jednog za drugim. Za svakog imaš 25 sekundi.</li><li>Prva greška je kraj. Istek vremena također.</li><li>Kad popuniš mrežu, stiže teža.</li><li>Igraš koliko puta dnevno želiš.</li></ol><p id="s-r" style="font-weight:700;margin-top:10px"></p></div><div class="stog"><button class="b z" id="s-go">Kreni</button></div><p id="smsg" class="poruka" role="status"></p></section>
+<section id="v-s" hidden><h2 class="naslov">Serija</h2><div class="box"><ol class="pravila"><li>Pogađaš igrače jednog za drugim. Za svakog imaš 25 sekundi.</li><li>Imaš tri života. Promašaj ili istek vremena uzima jedan.</li><li>Kad pogodiš svih devet, vraća se jedan život i stiže teža mreža.</li><li>Igraš koliko puta dnevno želiš.</li></ol><p id="s-r" style="font-weight:700;margin-top:10px"></p></div><div class="stog"><button class="b z" id="s-go">Kreni</button></div><p id="smsg" class="poruka" role="status"></p></section>
 
 <section id="v-x" hidden><h2 class="naslov">Dvoboj</h2><div class="box"><ul class="upute" id="upute"></ul>
  <label style="margin-top:16px">Tvoje ime<input id="ime" maxlength="18" autocomplete="nickname"></label></div>
@@ -188,15 +189,15 @@ function draw(){
  const m=S.mode,c=m==='x'&&D?.state==='ceka',g=m==='d'||ser()||m==='x'&&D&&!c;
  $('v-h').hidden=m!=='h';$('v-g').hidden=!g;$('v-s').hidden=m!=='s'||!!R;$('v-x').hidden=m!=='x'||!!D;$('v-c').hidden=!c;$('v-a').hidden=m!=='a';$('lige').hidden=m!=='l';$('hero').hidden=m!=='h';$('ograda').hidden=m==='h';document.body.classList.toggle('pocetna',m==='h');
  $('tabs').innerHTML=[['h','Teren'],['s','Serija'],['x','Dvoboj'],['a','Album'],...(ONLINE?[['l','Ljestvica']]:[])].map(([k,t])=>`<button data-m="${k}"${m===k||k==='h'&&m==='d'?' aria-current="page"':''}>${t}</button>`).join('');
- if(m==='h')home();if(m==='a')album();if(m==='x'&&!D)setup();if(m==='s'&&!R)$('s-r').textContent=S.best?`Tvoj rekord: ${S.best} u nizu`:'';if(c)cekaj();if(g)mreza();save()}
+ if(m==='h')home();if(m==='a')album();if(m==='x'&&!D)setup();if(m==='s'&&!R)$('s-r').textContent=S.best?`Tvoj rekord: ${S.best} u jednoj seriji`:'';if(c)cekaj();if(g)mreza();save()}
 function home(){const a=ALB(),n=a.length;brojke($('h-pl'),n,4);$('h-uk').textContent=UK;
  const s=TIT.find(t=>t[0]>n);$('h-txt').textContent=n?`${n===1?'Prva sličica je tu. ':''}Još ${s?s[0]-n:0} do titule „${s?.[1]||'Puni album'}”.${U?.me?.m?` U utrci si ${U.me.m}.`:''}`:'Album je prazan. Prvu sličicu dobiješ za prvog pogođenog igrača.';
  const g=S.d[day],k=g?.f.filter(Boolean).length||0,b=$('h-dan'),x=g&&(isFull(g)||g.n>=MAX||g.quit),l=el('span','','Današnja mreža'),d=el('span','','Kolo');l.append(el('small','',x?`Gotovo, ${k} od 9. Nova u ponoć.`:g?.n?`Imaš ${k} od 9, nastavi`:'Devet polja, ista za sve'));d.append(el('i','',day+1));b.replaceChildren(l,d);
  const z=RAZGOVOR[day%RAZGOVOR.length];$('h-sala').replaceChildren(z[0],el('small','',z[1]))}
 function mreza(){
  const g=G(),dv=duel(),se=ser(),o=dv?D.state==='gotovo':se?!!R.why:done(),c=cfg();$('dan').hidden=dv;$('dv').hidden=!dv;$('sat').hidden=o||!se;$('rep').hidden=!last||dv;
- if(dv)ploca();else{const st=streak();$('g-n').textContent=se?`${R.hits} u nizu`:`Mreža #${day+1}`;$('l-na').textContent=se?'U nizu':'Pogođeno';brojke($('l-pl'),se?R.hits:g.f.filter(Boolean).length,se?2:1);$('left').textContent=se?`${R.lvl}. mreža`:`${day+1}. kolo${o?'':`, još ${mn(MAX-g.n,'pokušaj','pokušaja','pokušaja')}`}`;
-  $('sub').textContent=se?S.best?`Rekord: ${S.best}`:'Biraj polje koje sigurno znaš.':st?`Niz punih mreža: ${st}.`:'Popuni svih devet i započni niz.'}
+ if(dv)ploca();else{const st=streak();$('g-n').textContent=se?`Pogođeno: ${R.hits}`:`Mreža #${day+1}`;$('l-na').textContent='Pogođeno';brojke($('l-pl'),se?R.hits:g.f.filter(Boolean).length,se?2:1);$('left').textContent=se?`${R.lvl}. mreža`:`${day+1}. kolo${o?'':`, još ${mn(MAX-g.n,'pokušaj','pokušaja','pokušaja')}`}`;
+  if(se){const z=el('span','ziv');z.setAttribute('role','img');z.setAttribute('aria-label',`Životi: ${R.ziv} od 3`);for(let i=0;i<3;i++)z.append(el('i',i<R.ziv?'':'nema'));$('sub').replaceChildren(z)}else $('sub').textContent=st?`Niz punih mreža: ${st}.`:'Popuni svih devet i započni niz.'}
  const q=$('grid');q.replaceChildren(el('div'));const head=k=>{const h=el('div','hd');h.innerHTML=F[k].s;h.append(el('span','',F[k].n));return h};c[1].forEach(k=>q.append(head(k)));
  const L=dv&&o&&D.win?crta3(D.o,D.win):[];
  for(let i=0;i<9;i++){if(i%3===0)q.append(head(c[0][i/3]));const k=g.f[i],p=k&&find(k),w=dv?D.o[i]:0;
@@ -212,7 +213,7 @@ function kraj(o){
  if(duel()){const me=D.me||1,r=D.type==='duo'||D.kind==='duo'?D.win?`${D.names[D.win-1]} pobjeđuje!`:'Neriješeno':D.win===0?'Neriješeno':D.win===me?'Pobjeda!':D.me===0?`${D.names[D.win-1]} pobjeđuje!`:'Poraz';
   e.append(el('h2','',r),el('p','',crta3(D.o,D.win).length?'Tri sličice u nizu.':D.win?'Više polja na kraju.':'Jednak broj polja.'));const s=el('div','stog');s.style.marginTop='14px';
   if(D.me!==0){const a=el('button','b z','Revanš');a.id='revans';a.onclick=revans;s.append(a)}const b=el('button','b','Podijeli rezultat');b.onclick=()=>dijeli('dvoboj');s.append(b);e.append(s);return}
- if(ser()){const x=el('p');x.append(el('span','broj',R.hits),`${R.hits===1?'pogodak':'pogodaka'} u nizu${R.rek?', novi rekord!':'.'} Novih sličica: ${R.novih}.`);e.append(x);
+ if(ser()){const x=el('p');x.append(el('span','broj',R.hits),`${mn(R.hits,'pogodak','pogotka','pogodaka').replace(/^\d+ /,'')}${R.rek?', novi rekord!':'.'} Novih sličica: ${R.novih}.`);e.append(x);
   if(R.sol)e.append(el('p','',`Moglo je: ${R.sol.names.join(', ')}${R.sol.n>3?` i još ${R.sol.n-3}`:''}.`));e.lastChild.style.marginTop='8px';
   const s=el('div','stog');s.style.marginTop='14px';const a=el('button','b z','Igraj ponovno');a.id='opet';a.onclick=kreniS;const b=el('button','b','Podijeli seriju');b.onclick=()=>dijeli('serija');s.append(a,b);
   if(ONLINE&&!NET.profile&&R.hits){const c=el('button','b','Upiši se u utrku');c.append(el('small','','Treba ti samo nadimak'));c.onclick=()=>idi('l');s.append(c)}e.append(s);return}
@@ -265,17 +266,21 @@ const rnd=a=>a[Math.random()*a.length|0],mijesaj=a=>a.map(x=>[Math.random(),x]).
 const vrsta=c=>KD[c]?'v':c===4?'h':c>31?'d':c===10||c===12?'r':'z';
 function mrezaS(l){for(let t=0;;t++){const k=Math.min(4,l+(t/60|0)),z=l===1?2:1,sr=l===2?2:1,uz=(f,n)=>mijesaj(KL.filter(f)).slice(0,n),r=[...new Set([...uz(k=>KD[k][1]===1,z),...uz(k=>KD[k][1]===2,sr),...uz(k=>KD[k][1]>1,3-z-sr)])];if(r.length<3)continue;
  const E=[0,8,4,1,0][k],M={v:2,z:2,h:1,r:1,d:k<3?1:2},b={},c=[];for(const x of mijesaj(Object.keys(PAR[r[0]]||{}).map(Number))){const v=vrsta(x);if(c.length<3&&!r.includes(x)&&(v!=='v'||KD[x][1]<(k<4?3:4))&&r.every(a=>PAR[a]?.[x]?.[1]>=E)&&(b[v]=(b[v]||0)+1)<=M[v])c.push(x)}if(c.length===3)return[r,c]}}
-const uzmiS=r=>{const st=R;R={cfg:[r.r,r.c],f:r.f,lvl:r.lvl,hits:r.hits,used:r.used,why:r.why,until:Date.now()+r.left*1e3,novih:st?.novih||0,rek:st?.rek};if(R.hits>S.best){S.best=R.hits;R.rek=1}};
-async function kreniS(){if(busy)return;busy=true;$('smsg').textContent='';try{const x=ONLINE&&await api('run_start');R=null;if(x)uzmiS(x);else R={cfg:mrezaS(1),f:Array(9).fill(null),lvl:1,hits:0,used:[],why:null,until:Date.now()+3e4,novih:0};$('msg').textContent='Kreni! Dodirni polje.';S.mode='s';draw();scrollTo(0,0)}catch(e){$(R?'msg':'smsg').textContent=say(e)}busy=false}
+const uzmiS=r=>{const st=R;R={cfg:[r.r,r.c],f:r.f,lvl:r.lvl,hits:r.hits,used:r.used,why:r.why,ziv:r.zivoti??(r.why?0:3),until:Date.now()+r.left*1e3,novih:st?.novih||0,rek:st?.rek};if(R.hits>S.best){S.best=R.hits;R.rek=1}};
+async function kreniS(){if(busy)return;busy=true;$('smsg').textContent='';try{const x=ONLINE&&await api('run_start');R=null;if(x)uzmiS(x);else R={cfg:mrezaS(1),f:Array(9).fill(null),lvl:1,hits:0,used:[],why:null,ziv:3,until:Date.now()+3e4,novih:0};$('msg').textContent='Kreni! Dodirni polje.';S.mode='s';draw();scrollTo(0,0)}catch(e){$(R?'msg':'smsg').textContent=say(e)}busy=false}
+const jos=n=>n===1?'Ostao ti je zadnji život.':`Ostala su ti ${n} života.`;
+async function istekS(){$('dlg').close();if(ONLINE){busy=true;try{const x=await api('run_get');if(x)uzmiS(x);else R.why='vrijeme'}catch(e){busy=false;R.why='vrijeme';return krajS('vrijeme',say(e))}busy=false}else{R.ziv--;R.until=Date.now()+25e3}
+ if(R.ziv<1||R.why)return krajS('vrijeme','Isteklo je vrijeme.');$('msg').textContent=`Isteklo je vrijeme. ${jos(R.ziv)}`;draw()}
 const krajS=(w,t)=>{R.why=w;$('dlg').close();$('msg').textContent=t;draw();$('end').scrollIntoView({block:'nearest',behavior:'smooth'})};
+const PUNA=z=>`Puna mreža${z?', vraća ti se život':''}! Idemo na težu.`;
 async function pogodiS(p){const c=cur;if(busy||R.why)return;
- if(ONLINE){busy=true;try{const x=await api('run_guess',{p_cell:c,p_player:id(p)});$('dlg').close();uzmiS(x);
-   if(x.result==='gol'||x.result==='puna'){const t=osv(p);if(x.result==='gol')nova=c;$('msg').textContent=`${p[0]}. ${x.result==='puna'?'Puna mreža, idemo na sljedeću!':t}`;draw()}
-   else if(x.result==='vrijeme')krajS('vrijeme','Isteklo je vrijeme.');else{R.sol=x.sol;krajS('promasaj',`${p[0]}: promašaj. U bazi nema: ${manjka(x.lack)}.`)}}
+ if(ONLINE){busy=true;try{const x=await api('run_guess',{p_cell:c,p_player:id(p)}),pun=x.result==='puna'&&R.ziv<3;$('dlg').close();uzmiS(x);
+   if(x.result==='gol'||x.result==='puna'){const t=osv(p);if(x.result==='gol')nova=c;$('msg').textContent=`${p[0]}. ${x.result==='puna'?PUNA(pun):t}`;draw()}
+   else if(!x.why){$('msg').textContent=x.result==='vrijeme'?`Isteklo je vrijeme. ${jos(R.ziv)}`:`${p[0]}: promašaj. U bazi nema: ${manjka(x.lack)}. ${jos(R.ziv)}`;draw()}else if(x.result==='vrijeme')krajS('vrijeme','Isteklo je vrijeme.');else{R.sol=x.sol;krajS('promasaj',`${p[0]}: promašaj. U bazi nema: ${manjka(x.lack)}.`)}}
   catch(e){if($('dlg').open){$('cilj').hidden=false;$('cilj').textContent=say(e)}else $('msg').textContent=say(e);if(e.message==='nema_serije')krajS('vrijeme','Isteklo je vrijeme.')}busy=false;return}
- if(!ok(p,c)){if(unsure(p,c)){$('cilj').hidden=false;$('cilj').textContent=OP.nesigurno;return}R.sol=sol(c);return krajS('promasaj',`${p[0]}: promašaj. U bazi nema: ${lack(p,c)}.`)}
+ if(!ok(p,c)){if(unsure(p,c)){$('cilj').hidden=false;$('cilj').textContent=OP.nesigurno;return}if(--R.ziv>0){R.until=Date.now()+25e3;$('dlg').close();$('msg').textContent=`${p[0]}: promašaj. U bazi nema: ${lack(p,c)}. ${jos(R.ziv)}`;return draw()}R.sol=sol(c);return krajS('promasaj',`${p[0]}: promašaj. U bazi nema: ${lack(p,c)}.`)}
  $('dlg').close();R.f[c]=id(p);R.used.push(id(p));R.hits++;nova=c;let t=osv(p);if(R.hits>S.best){S.best=R.hits;R.rek=1}R.until=Date.now()+25e3;
- if(isFull(R)){R.lvl++;R.cfg=mrezaS(R.lvl);R.f=Array(9).fill(null);nova=null;t='Puna mreža, idemo na sljedeću!';R.until+=5e3}$('msg').textContent=`${p[0]}. ${t}`;draw()}
+ if(isFull(R)){R.lvl++;R.cfg=mrezaS(R.lvl);R.f=Array(9).fill(null);nova=null;t=PUNA(R.ziv<3);R.ziv=Math.min(3,R.ziv+1);R.until+=5e3}$('msg').textContent=`${p[0]}. ${t}`;draw()}
 $('s-go').onclick=kreniS;
 function otkucaj(){const x=duel()?D:R;if(!x)return;const l=Math.max(0,x.until-Date.now()),t=Math.ceil(l/1e3);for(const s of[duel()?$('dv').children[1]:$('sat'),$('sat2')]){if(!s)continue;brojke(s.querySelector('.pl'),t,2);s.classList.toggle('hitno',l<8e3)}return l}
 /* ---------- dvoboj ---------- */
@@ -333,7 +338,7 @@ function cekaj(){const c=$('c-b'),u=`${LINK}/?dvoboj=${D.code}`;if(c.dataset.k==
   a.onclick=async()=>{S.ime=i.value.trim();if(S.ime.length<2){m.textContent='Prvo upiši svoje ime.';i.focus();return}try{uzmi(await api('duel_join',{p_code:D.code,p_name:S.ime}));draw()}catch(e){m.textContent=say(e)}};const bx=el('div','box');bx.append(l);c.append(bx,a,m)}}
 async function revans(){if(D.type!=='net')return kreni(D.type,D.win?3-D.win:3-D.turn);try{const e=await api('duel_rematch',{p_code:D.code});uzmi(e);if(e.kind==='link')naLink(e.code);draw()}catch(e){$('msg').textContent=say(e)}}
 function izadi(){D=null;$('c-b').dataset.k='';naLink();$('msg').textContent='';draw()}
-setInterval(()=>{if(ser()&&!R.why){if(!otkucaj()&&!busy){if(!ONLINE)krajS('vrijeme','Isteklo je vrijeme.');else if(Date.now()>R.until+2300)krajS('vrijeme','Isteklo je vrijeme.')}return}
+setInterval(()=>{if(ser()&&!R.why){if(!otkucaj()&&!busy){if(!ONLINE||Date.now()>R.until+2300)istekS()}return}
  if(!duel())return;
  if(D.type==='net'&&!document.hidden){poll++;const t=D.state==='ceka'||D.state==='igra'&&D.turn!==D.me?8:D.state==='gotovo'&&D.kind==='link'?14:0;if(t&&poll%t===0&&(D.state!=='gotovo'||Date.now()-D.until<9e4))netGet();if(D.state==='igra'&&D.turn===D.me&&Date.now()>D.until+3e3&&poll%8===0)netGet()}
  if(D.state==='igra'&&!otkucaj()&&D.type!=='net')preskoci('isteklo vrijeme')},250);
@@ -343,7 +348,7 @@ async function dijeli(v){const c=el('canvas');c.width=1080;c.height=1350;const x
  x.fillStyle='#4a7a2c';x.fillRect(0,0,1080,1350);const tl=await new Promise(z=>{const m=new Image;m.onload=()=>z(m);m.onerror=()=>z(null);m.src='__M__trava.webp'});if(tl)for(let a=0;a<2;a++)for(let b=0;b<2;b++)x.drawImage(tl,a*720,b*720);for(let i=0;i<9;i+=2){x.fillStyle='#ffffff10';x.fillRect(0,i*150,1080,150)}x.fillStyle='#04100e8c';x.fillRect(0,0,1080,1350);x.shadowColor='#000a';x.shadowBlur=10;x.fillStyle='#fff';const t=(s,y,z,f=dis,w='')=>{let q=z;do{x.font=`${w} ${q}px ${f}, sans-serif`;q-=2}while(x.measureText(s).width>940);x.fillText(s,70,y)};
  const n=g?g.f.filter(Boolean).length:0,U=LINK.replace(/^https?:\/\//,'').split('/')[0];let H,sub;
  if(v==='album'){H=`${mn(A.length,'sličica','sličice','sličica')} u albumu`;sub='Koliko ih ti možeš skupiti?';TXT=`Imam ${H} u igri Puna mreža. ${sub} ${LINK}`}
- else if(v==='serija'){H=`${R.hits} u nizu`;sub='Koliko ih ti možeš bez greške?';TXT=`Pogodio sam ${mn(R.hits,'nogometaša','nogometaša','nogometaša')} zaredom u igri Puna mreža. ${sub} ${LINK}`}
+ else if(v==='serija'){H=mn(R.hits,'pogodak','pogotka','pogodaka');sub='Tri života. Koliko ih ti možeš?';TXT=`Pogodio sam ${mn(R.hits,'nogometaša','nogometaša','nogometaša')} u jednoj seriji igre Puna mreža. ${sub} ${LINK}`}
  else if(v==='mreza'){H=isFull(g)?'Puna mreža!':`${n} od 9`;sub=`Mreža #${day+1}, ${mn(g.n,'pokušaj','pokušaja','pokušaja')}. Možeš li bolje?`;TXT=`Puna mreža #${day+1}\n${g.f.map((k,i)=>(k?['','🟦','🟪','🟨'][tier(find(k))]:'⬜')+(i%3===2?'\n':'')).join('')}${n}/9 u ${g.n} pokušaja\n${LINK}`}
  else{H=D.win?`${D.names[D.win-1]} pobjeđuje`:'Neriješeno';sub=`${D.names[0]} protiv: ${D.names[1]}. Tko je sljedeći?`;TXT=`${H}! ${D.names.join(' – ')}\n${D.o.map((w,i)=>['⬜','🟦','🟥'][w]+(i%3===2?'\n':'')).join('')}Izazovi me: ${LINK}`}
  t(H,165,130,dis,'900');t(sub,215,42,'"Sofia Sans"','700');

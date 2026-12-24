@@ -3,7 +3,7 @@
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
 - Album i utrka (krajnji cilj): tko će prvi skupiti svih 4131 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
-- Serija (glavni mod): 25 sekundi po sličici, igraš dok ne pogriješiš, koliko puta dnevno želiš. Popunjena mreža donosi novu i težu, kasnije i s desetljećima rođenja.
+- Serija (glavni mod): 25 sekundi po sličici i tri života, koliko puta dnevno želiš. Promašaj ili istek vremena uzima život, a popunjena mreža vraća jedan i donosi novu, težu, kasnije i s desetljećima rođenja.
 - Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
 - Dijeljenje: slika mreže, dvoboja ili albuma i link s izazovom.

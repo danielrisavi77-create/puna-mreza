@@ -42,9 +42,12 @@ try:
         q.click('nav [data-m="s"]');q.click('#s-go');q.wait_for_selector('button.cell');us=set()
         for k in range(11):
             A_.execute('select r,c from runs where why is null');rr,cc=A_.fetchone();z=k%9;n=next(x[0] for x in PL if ima(x,rr[z//3]) and ima(x,cc[z%3]) and x[0] not in us and sum(y[0]==x[0] for y in PL)==1);us.add(n);q.wait_for_timeout(1100)
-            q.click(f'button.cell[data-i="{z}"]');q.fill('#q',n);q.click('#hits button:not([disabled]) >> nth=0');q.wait_for_function(f"document.querySelector('#g-n').textContent=='{k+1} u nizu'")
+            q.click(f'button.cell[data-i="{z}"]');q.fill('#q',n);q.click('#hits button:not([disabled]) >> nth=0');q.wait_for_function(f"document.querySelector('#g-n').textContent=='Pogođeno: {k+1}'")
         q.screenshot(path=str(K/'a5.png'));q.wait_for_timeout(1100);A_.execute('select r from runs where why is null');rr=A_.fetchone()[0]
-        n=next(x[0] for x in PL if not ima(x,rr[2]) and x[0] not in us and sifre(x) and not x[4]>>11&1 and sum(y[0]==x[0] for y in PL)==1);q.click('button.cell[data-i="8"]');q.fill('#q',n);q.click('#hits button:not([disabled]) >> nth=0');q.wait_for_selector('.broj');print(q.inner_text('#msg'),'|',q.inner_text('#end p >> nth=1'))
+        krivi=[x[0] for x in PL if not ima(x,rr[2]) and x[0] not in us and sifre(x) and not x[4]>>11&1 and sum(y[0]==x[0] for y in PL)==1][:3]
+        for z,n in enumerate(krivi):
+            q.wait_for_timeout(1100);q.click('button.cell[data-i="8"]');q.fill('#q',n);q.click('#hits button:not([disabled]) >> nth=0');q.wait_for_selector('.broj' if z==2 else f'.ziv[aria-label="Životi: {2-z} od 3"]')
+        print(q.inner_text('#msg'),'|',q.inner_text('#end p >> nth=1'))
         q.click('nav [data-m="l"]');q.wait_for_selector('text=Utrka za puni album');q.wait_for_selector('text=Najduža serija');print(q.inner_text('.box >> nth=0').replace('\n',' '));q.screenshot(path=str(K/'a6.png'))
         # album na drugi mobitel
         q.click('nav [data-m="a"]');sl=q.inner_text('#a-t');q.click('#a-p');q.wait_for_timeout(100);L_=q.evaluate('navigator.clipboard.readText()');w=b.new_context().new_page();w.on('dialog',lambda x:x.accept());w.goto(L_);w.wait_for_timeout(600);w.click('nav [data-m="a"]');assert w.inner_text('#a-t')==sl and 'prijenos' not in w.url;print('prijenos:',sl)
