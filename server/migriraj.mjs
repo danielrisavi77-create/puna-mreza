@@ -1,4 +1,4 @@
-// DATABASE_URL=... node api/migriraj.mjs   (primjenjuje nove migracije i osvježava igrače)
+// DATABASE_URL=... node server/migriraj.mjs   (primjenjuje nove migracije i osvježava igrače)
 import pg from 'pg';
 import { readdir, readFile } from 'node:fs/promises';
 const D = new URL('../db/', import.meta.url), c = new pg.Client({ connectionString: process.env.DATABASE_URL }); await c.connect();

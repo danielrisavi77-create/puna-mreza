@@ -109,6 +109,16 @@ for p in out:
 out=list(Z.values())
 for dup,pravi in {'Josip Španjić|1966':'Josip "Joško" Španjić|1966'}.items():  # ista osoba upisana dvaput
     if dup in Z and pravi in Z: Z[pravi][4]|=Z[dup][4];out.remove(Z[dup])
+if os.path.exists('dopuna6.json'):
+    D6=json.load(open('dopuna6.json'));out=[p for p in out if p[0] not in D6['izbaci']]
+    for n,(m,g) in D6['spoji'].items():
+        x,y=Z.get(f'{n}|0'),Z.get(f'{m}|{g}')
+        if x and y:
+            y[4]|=x[4];out.remove(x)
+            if n!=m and n not in str(y[1]): y[1]=f'{y[1]}|{n}' if y[1] else n
+        else: print('dopuna6: nema para',n)
+    for p in out:
+        if not p[2] and p[0] in D6['godine']: p[2]=D6['godine'][p[0]]
 out.sort(key=lambda x:-x[3]);json.dump(out,open('players.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out))
 

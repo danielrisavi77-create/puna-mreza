@@ -13,7 +13,7 @@ def err(c,f,*a):
     try: rpc(c,f,*a);return None
     except psycopg2.Error as e: return e.diag.message_primary
 x,y,z=user(),user(),user()
-ok(err(x,'duel_new','<b>')=='los_nadimak','HTML u imenu');D=rpc(x,'duel_new','Mate');k=D['code'];ok(D['state']=='ceka' and D['me']==1,'čeka protivnika')
+ok(err(x,'duel_new','<b>','link')=='los_nadimak','HTML u imenu');D=rpc(x,'duel_new','Mate','link');k=D['code'];ok(D['state']=='ceka' and D['me']==1,'čeka protivnika')
 ok(err(x,'duel_move',k,0,'Luka Modrić|1985')=='igra_gotova','nema poteza prije početka');ok(err(y,'duel_join','XXXXXX','Ana')=='nema_dvoboja','krivi kod')
 D=rpc(y,'duel_join',k.lower(),'Ana');ok(D['state']=='igra' and D['me']==2 and D['names']==['Mate','Ana'],'drugi igrač ušao');ok(err(z,'duel_join',k,'Uljez')=='dvoboj_pun','treći ne može')
 C={1:x,2:y}

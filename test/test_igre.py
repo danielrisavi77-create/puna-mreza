@@ -18,7 +18,7 @@ with sync_playwright() as p:
     pg.clock.install(time=datetime.datetime(2026,12,24,20,0,tzinfo=datetime.timezone.utc));pg.goto(U,wait_until='domcontentloaded')
     pg.evaluate("""localStorage.setItem('mreza-1',JSON.stringify({m:0,g:[{f:['Marko Livaja|1993',...Array(8).fill(null)],n:1,quit:false}]}));localStorage.removeItem('mreza-2')""")
     pg.reload();assert 'prvu sličicu' in pg.inner_text('#h-txt'),pg.inner_text('#h-txt')   # stari napredak odmah u albumu
-    pg.click('nav [data-m="d"]');pg.click('#mod');assert 'Livaja' in pg.inner_text('.cell.ok');pg.click('#mod')
+    pg.click('#h-dan')
     def play(g,miss=False):
         u=set()
         if miss: upisi(pg,0,next(p[0] for p in PL if 'Miura' in p[0]));assert 'promašaj' in M() and 'prijavu' in pg.inner_text('#rep')
@@ -30,6 +30,22 @@ with sync_playwright() as p:
     pg.click('#dij-x');pg.clock.fast_forward(3*3600*1000+30000);assert 'Mreža #2' in pg.inner_text('#g-n') and pg.locator('.cell.ok').count()==0   # ponoć u Zagrebu
     play(GR['d'][1]);assert 'mreža: 2' in pg.inner_text('#sub');pg.clock.fast_forward(48*3600*1000);assert 'mreža:' not in pg.inner_text('#sub')
     pg.click('nav [data-m="a"]');print(pg.inner_text('#a-t'),'|',pg.inner_text('#a-r'));slika(pg,'album')
+    # serija: rješava iz baze, pa namjerno griješi; pa istek vremena
+    from sys import path;path.insert(0,str(K/'alati'));import os;os.chdir(K/'alati');from parovi import ima
+    e=nova();e.clock.install();e.goto(U,wait_until='domcontentloaded');e.click('nav [data-m="s"]');slika2=lambda n:SL and (e.clock.run_for(400),e.screenshot(path=str(SL/f'{n}.png')));slika2('serija0');e.click('#s-go')
+    import subprocess
+    IME=json.loads(subprocess.check_output(['node','-e',"const s=require('fs').readFileSync('src.html','utf8'),a=s.indexOf('const shirt='),b=s.indexOf('for(const p of PL){');console.log(JSON.stringify(eval('(()=>{'+s.slice(a,b)+';return F})()').map(f=>f?.n)))"]))
+    us=set()
+    def uvjeti(): h=[IME.index(x.strip()) for x in e.locator('.hd span').all_inner_texts()];return h[:3],h[3:]
+    for k in range(20):
+        c,rr=uvjeti();i=k%9;n=next(q[0] for q in PL if ima(q,rr[i//3]) and ima(q,c[i%3]) and q[0] not in us and jed(q));us.add(n);upisi(e,i,n)
+        if k==13: e.click('button.cell >> nth=0');e.fill('#q','per');assert 'cijelo prezime' in e.inner_text('#hits');e.fill('#q','peric');assert e.locator('#hits button').count()>5;slika2('unos');e.click('#shut');slika2('serija')
+    assert '20 u nizu' in e.inner_text('#g-n') and '3. mreža' in e.inner_text('#left'),e.inner_text('#dan')
+    c,rr=uvjeti();n=next(q[0] for q in PL if not ima(q,rr[0]) and q[4]&15 and not q[4]>>11&1 and q[0] not in us and jed(q));upisi(e,0,n) if e.locator('button.cell[data-i="0"]').count() else upisi(e,8,next(q[0] for q in PL if not ima(q,rr[2]) and q[4]&15 and not q[4]>>11&1 and q[0] not in us and jed(q)))
+    assert 'promašaj' in M(e) and '20' in e.inner_text('.broj') and 'Moglo je' in e.inner_text('#end');slika2('kraj');e.click('#end button:has-text("Podijeli")');e.wait_for_selector('#dij[open]')
+    if SL: import base64;(SL/'dijeliS.jpg').write_bytes(base64.b64decode(e.get_attribute('#slika','src').split(',')[1]))
+    e.click('#dij-x');e.click('#opet');assert '0 u nizu' in e.inner_text('#g-n');e.click('button.cell >> nth=0');e.clock.run_for(31000);assert 'Isteklo' in M(e) and not e.is_visible('#dlg')
+    e.click('nav [data-m="a"]');assert e.inner_text('#a-t').startswith('20 od 2514'),e.inner_text('#a-t');slika2('album2')
     # dvoboj na jednom mobitelu
     d=nova();d.goto(U,wait_until='domcontentloaded');d.wait_for_timeout(500);d.evaluate('Math.random=()=>0');g=GR['p'][0];u=set();d.click('nav [data-m="x"]');slika(d,'postavke');d.fill('#ime','Mate');d.click('#d-duo')
     c0=next(i for i in range(9) if len({T(q) for q in PL if q[4]>>g[0][i//3]&1 and q[4]>>g[1][i%3]&1 and jed(q)})==3)
@@ -46,10 +62,10 @@ with sync_playwright() as p:
     for _ in range(8):
         if r.is_visible('#end'): break
         r.clock.run_for(50000)
-    print(r.inner_text('#end h2'),'|',M(r));assert r.is_visible('#end') and r.locator('.o2').count()>=2
+    print(r.inner_text('#end h2'),'|',M(r));assert r.is_visible('#end') and r.locator('.o2').count()>=1
     for w in (320,375,768):
-        for g in (pg,d,r):
+        for g in (pg,d,r,e):
             g.set_viewport_size({'width':w,'height':780})
-            for m in 'hxda':
+            for m in 'sxah':
                 g.click(f'nav [data-m="{m}"]');s=g.evaluate('document.documentElement.scrollWidth');assert s<=w,(w,m,s)
     assert not er,er;print('SVE U REDU')

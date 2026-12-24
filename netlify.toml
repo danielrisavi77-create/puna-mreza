@@ -1,5 +1,5 @@
 [build]
-  publish = "javno"
+  publish = "docs"
 
 [functions]
   node_bundler = "esbuild"

@@ -1,0 +1,57 @@
+# Serija, album, utrka i zaštite: db/tests/postavi.sh pa python3 db/tests/test_serija.py
+import psycopg2,json,pathlib,sys,os
+K=pathlib.Path(__file__).resolve().parents[2];os.chdir(K/'alati');sys.path.insert(0,'.')
+from parovi import PL,ima,parovi,dohvatljivi
+from collections import Counter
+C=Counter(f'{p[0]}|{p[2]}' for p in PL);PL=[p for p in PL if C[f'{p[0]}|{p[2]}']==1];ID=lambda p:f'{p[0]}|{p[2]}'
+DSN='host=/tmp/pg port=5433 user=postgres dbname=mreza';A=psycopg2.connect(DSN);A.autocommit=True;A=A.cursor();bad=[]
+def ok(x,t):
+    print('OK  ' if x else 'LOŠE',t)
+    if not x: bad.append(t)
+def user():
+    A.execute('insert into auth.users default values returning id');u=A.fetchone()[0];c=psycopg2.connect(DSN);c.autocommit=True;c=c.cursor();c.execute("select set_config('request.jwt.claim.sub',%s,false)",(u,));c.execute('set role authenticated');return c,u
+def rpc(c,f,*a): c.execute(f"select public.{f}({','.join(['%s']*len(a))})",a);return c.fetchone()[0]
+def err(c,f,*a):
+    try: rpc(c,f,*a);return None
+    except psycopg2.Error as e: return e.diag.message_primary
+def nadi(R,i,no,da=True): return next(ID(p) for p in PL if ima(p,R['r'][i//3]) and bool(ima(p,R['c'][i%3]))==da and ID(p) not in no and (da or not(p[4]>>22&1 or p[4]>>11&1 or not p[2])))
+stari=lambda u,s=4:A.execute("update runs set at=at-%s*interval '1 second' where user_id=%s and why is null",(s,u))
+x,u=user();ok(rpc(x,'run_get') is None,'nema serije');ok(err(x,'run_guess',0,'Luka Modrić|1985')=='nema_serije','pogađanje bez serije')
+R=rpc(x,'run_start');ok(25<R['left']<=30,'sat kreće');P=nadi(R,0,[]);ok(err(x,'run_guess',0,P)=='prebrzo','prebrz odgovor (skripta)')
+used=[]
+for k in range(30):
+    i=k%9;p=nadi(R,i,used);stari(u);R=rpc(x,'run_guess',i,p);used.append(p);assert R['result']==('puna' if i==8 else 'gol'),R
+ok(R['hits']==30 and R['lvl']==4 and 20<R['left']<=25,'30 pogodaka kroz četiri mreže');stari(u);ok(err(x,'run_guess',5,used[0])=='vec_u_seriji','isti igrač dvaput u seriji');ok(err(x,'run_guess',0,nadi(R,0,used))=='polje_puno','puno polje')
+m=nadi(R,5,used,False);R=rpc(x,'run_guess',5,m);ok(R['result']=='promasaj' and R['why']=='promasaj' and R['lack'] and len(R['sol']['names'])==3,'promašaj završava seriju');ok(err(x,'run_guess',5,used[0])=='nema_serije','poslije kraja nema dalje')
+al=rpc(x,'my_album');ok([a[0] for a in al]==used,'album je na serveru');U=rpc(x,'utrka');ok(U['me']['s']==30 and U['me']['t']==31 and U['me']['best']==30 and U['top']==[],'bez nadimka nema na ljestvici')
+rpc(x,'save_profile','Mate','hajduk');U=rpc(x,'utrka');ok(U['top'][0]['nick']=='Mate' and U['week'][0]['best']==30 and U['total']==len(dohvatljivi()),'utrka i serija tjedna')
+R=rpc(x,'run_start');A.execute("update runs set until=now()-interval '3 seconds' where user_id=%s and why is null",(u,));stari(u);R=rpc(x,'run_guess',0,nadi(R,0,[]));ok(R['result']=='vrijeme' and R['why']=='vrijeme','istek vremena završava seriju')
+a=rpc(x,'run_start');rpc(x,'run_start');A.execute('select count(*) from runs where user_id=%s and why is null',(u,));ok(A.fetchone()[0]==1,'samo jedna serija odjednom')
+# manje pokušaja pobjeđuje kod istog broja sličica
+y,v=user();rpc(y,'save_profile','Ana','dinamo');A.execute("insert into race(user_id,stickers,tries,last_at) values(%s,30,30,now()) on conflict(user_id) do update set stickers=30,tries=30,last_at=now()",(v,));ok([t['nick'] for t in rpc(x,'utrka')['top']]==['Ana','Mate'],'isto sličica, manje pokušaja je bolje')
+A.execute("update race set t_n=60,t_sum=66 where user_id=%s",(v,));R=rpc(y,'run_start');stari(v,1.1);rpc(y,'run_guess',0,nadi(R,0,[]));U=rpc(x,'utrka');ok([t['nick'] for t in U['top']]==['Mate'] and rpc(y,'utrka')['me']['provjera'],'prebrzi igrač ide na provjeru')
+for n in ['Kurv4','UstasA88','4dmin']: ok(err(y,'save_profile',n,'rijeka')=='los_nadimak','nadimak '+n)
+# mreže na svim težinama
+for l in range(1,9):
+    A.execute('select (g).r,(g).c from (select run_grid(%s) g from generate_series(1,150)) q',(l,));Q=A.fetchall();pr=parovi();z=[(r,c) for r,c in Q if not c or len(set(c))!=3 or len(r)!=3 or any((a,b) not in pr for a in r for b in c)]
+    ok(not z,f'150 mreža, težina {l}, s desetljećem {sum(any(b>=32 for b in c) for r,c in Q)}')
+# današnja mreža puni album
+d=user();day=rpc(d[0],'my_state')['game']['day'];g=json.load(open('grids.json'))['d'][day%120];G=dict(r=g[0],c=g[1]);p=nadi(G,0,[]);r=rpc(d[0],'guess',day,0,p);ok(rpc(d[0],'my_album')[0][0]==p and p in r['info'],'današnja mreža daje sličicu')
+ok(rpc(d[0],'guess',day,1,nadi(G,1,[p],False))['lack']==[G['c'][1]],'što fali');ok(err(d[0],'solutions',day)=='igra_traje','rješenja tek na kraju');rpc(d[0],'give_up',day);ok(len(rpc(d[0],'solutions',day))==9,'rješenja')
+# računalo i isti mobitel
+for kind in ('bot1','bot2','bot3'):
+    W=Counter()
+    for _ in range(12):
+        D=rpc(x,'duel_new','Mate',kind);k=D['code'];n=0
+        while D['state']=='igra':
+            n+=1
+            if D['turn']==1: D=rpc(x,'duel_move',k,None,None)
+            else: A.execute("update duels set until=now()+interval '20 seconds' where code=%s",(k,));D=rpc(x,'duel_get',k)
+        W[D['win']]+=1
+    ok(W[2]==12,f'{kind} pobjeđuje onoga tko samo preskače')
+D=rpc(x,'duel_new','Mate','duo');n0=len(rpc(x,'my_album'));ok(D['me']==1 and D['names'][1]=='Crveni','isti mobitel');D=rpc(x,'duel_move',D['code'],0,nadi(D,0,[]));ok(D['me']==2 and D['turn']==2 and len(rpc(x,'my_album'))==n0,'potez prelazi, bez sličica');ok(err(y,'duel_join',D['code'],'Ana')=='dvoboj_pun','nitko se ne može uvaliti')
+for t in ('race','runs','album','pairs'):
+    try: x.execute(f'select * from {t}');ok(False,t+' zatvorena')
+    except psycopg2.Error: ok(True,t+' zatvorena')
+for f in ('stick','tried','run_over'): ok(err(x,f,u,'x','y') is not None,f+' nedostupna')
+rpc(x,'delete_me');A.execute('select count(*) from album where user_id=%s',(u,));ok(A.fetchone()[0]==0,'brisanje podataka');print('GREŠKE:',bad)
