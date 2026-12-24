@@ -2,16 +2,17 @@
 // Stranica i API su na različitim adresama, a preglednici tada blokiraju kolačiće.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { placanje } from './stripe.mjs';
+import { racun } from './prijava.mjs';
 
 const FN = { my_state: [], guess: ['p_day', 'p_cell', 'p_player'], give_up: ['p_day'], save_profile: ['p_nick', 'p_klub'],
   create_league: ['p_name'], join_league: ['p_code'], leave_league: ['p_code'], my_leagues: [], club_board: [],
   report: ['p_day', 'p_cell', 'p_player'], report_missing: ['p_day', 'p_cell', 'p_name'], delete_me: [],
   run_lov: ['p_kod'], nagrade: [], nagrada_uzmi: ['p_kod'],
   run_start: [], run_get: [], run_guess: ['p_cell', 'p_player'], my_album: [], utrka: [], solutions: ['p_day'],
-  statistika: [], serija_stat: [], dan_stat: ['p_day'], plus_stanje: [], arhiva: ['p_day', 'p_cell', 'p_player'], arhiva_popis: [],
+  statistika: [], serija_stat: [], dan_stat: ['p_day'], plus_stanje: [], arhiva: ['p_day', 'p_cell', 'p_player'], arhiva_popis: [], prijavljen: [],
   duel_new: ['p_name', 'p_kind'], duel_join: ['p_code', 'p_name'], duel_get: ['p_code'], duel_move: ['p_code', 'p_cell', 'p_player'], duel_rematch: ['p_code'] };
 const NEW = new Set(['guess', 'give_up', 'save_profile', 'report_missing', 'run_start', 'run_lov', 'duel_new', 'duel_join', 'duel_get']); // samo one smiju otvoriti novog igrača
-const OPEN = { my_state: null, my_album: [], run_get: null, statistika: null, serija_stat: null, arhiva_popis: {}, nagrade: null, my_leagues: [], club_board: { players_today: 0, clubs: [] } };
+const OPEN = { my_state: null, my_album: [], run_get: null, statistika: null, serija_stat: null, arhiva_popis: {}, nagrade: null, prijavljen: false, my_leagues: [], club_board: { players_today: 0, clubs: [] } };
 const SVI = new Set(['utrka', 'plus_stanje']); // vidi i tko još nije igrao
 const STRANICE = (process.env.STRANICE || 'https://puna-mreza.vercel.app').split(','); // odakle se smije zvati
 
@@ -39,6 +40,7 @@ async function rijesi(upit, req, ip) {
   const fn = new URL(req.url).pathname.split('/').pop();
   if (req.method !== 'POST') return json({ error: 'samo_post' }, 405);
   const pl = await placanje(fn, req, upit, () => read(req)); if (pl) return json(pl.b, pl.s);
+  const rc = await racun(fn, req, upit, () => read(req), sign, ip); if (rc) return json(rc.b, rc.s);
   if (!Object.hasOwn(FN, fn)) return json({ error: 'nepoznato' }, 404);
   if (!(req.headers.get('content-type') || '').startsWith('application/json')) return json({ error: 'los_zahtjev' }, 415);
   let body; try { const t = await req.text(); if (t.length > 2000) throw 0; body = JSON.parse(t || '{}'); } catch { return json({ error: 'los_zahtjev' }, 400); }

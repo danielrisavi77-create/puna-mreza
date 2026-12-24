@@ -7,6 +7,7 @@ const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL }), obradi
 const page = new URL('../docs/index.html', import.meta.url), port = process.env.PORT || 8788;
 http.createServer(async (q, s) => {
   const m = q.url.match(/^\/m\/([\w-]+\.webp)$/); if (m) { s.writeHead(200, { 'content-type': 'image/webp' }); return s.end(await readFile(new URL('../docs/m/' + m[1], import.meta.url))); }
+  if (q.url.startsWith('/pregled')) { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return s.end(await readFile(new URL('../docs/pregled.html', import.meta.url))); }
   if (!q.url.startsWith('/api/')) { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return s.end(await readFile(page)); }
   const b = []; for await (const x of q) b.push(x);
   const r = await obradi(new Request(`http://${q.headers.host}${q.url}`, { method: q.method, headers: q.headers, body: q.method === 'POST' ? Buffer.concat(b) : undefined }), q.socket.remoteAddress);
