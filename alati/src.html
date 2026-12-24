@@ -21,7 +21,7 @@ header{display:flex;justify-content:space-between;align-items:end;gap:12px;margi
 <p>U svako polje upiši nogometaša koji spaja klub iz retka i uvjet iz stupca. Ispuni svih devet polja u 12 pokušaja.</p>
 <div class="tabs" id="tabs" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div><p id="sub" style="margin:-2px 0 10px;font-weight:700"></p>
 
-<style>
+<div id="play"><style>
 .grid{display:grid;grid-template-columns:minmax(0,.86fr) repeat(3,minmax(0,1fr));border:3px solid #fff}
 .grid>*{border:1.5px solid #fff}
 .hd{display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:6px 3px;font:600 17px/1.05 "Barlow Condensed",sans-serif;background:var(--deep)}
@@ -41,7 +41,17 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;margin-top:8px}
 <p id="msg" role="status"></p><button class="link" id="rep" hidden>Mislim da je točno: kopiraj prijavu</button>
 <div id="end" class="box" hidden></div>
 <div style="display:flex;justify-content:space-between;gap:12px"><button class="link" id="quit">Predajem se</button><button class="link" id="reset">Nova vježba</button></div>
-<p style="font-size:15px;margin-top:14px">Vrijede svi nastupi u karijeri, i nakon odlaska iz kluba. Isti igrač može u mrežu samo jednom. Originalnost (najviše 100 po polju) zasad je procjena prema tome koliko je igrač poznat. Niz se pamti samo na ovom uređaju. Podaci: Wikidata, uz ručne dopune, pa nešto može i nedostajati.</p>
+<p id="note" style="font-size:15px;margin-top:14px">Vrijede svi nastupi u karijeri, i nakon odlaska iz kluba. Isti igrač može u mrežu samo jednom. Originalnost (najviše 100 po polju) zasad je procjena prema tome koliko je igrač poznat. Niz se pamti samo na ovom uređaju. Podaci: Wikidata, uz ručne dopune, pa nešto može i nedostajati.</p>
+
+</div>
+<style>
+.box form{display:grid;gap:10px}.box label{display:block;font-weight:700;font-size:15px}
+.box input,.box select{width:100%;min-height:48px;border:2px solid var(--g1);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink);font:inherit;margin-top:4px}
+.box :focus-visible{outline-color:var(--ball)}
+.lr{display:grid;grid-template-columns:24px 26px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid #d5e3d9;padding:8px 0}.lr svg{width:26px;display:block}.lr small{display:block;font-size:14px}.lr.me{font-weight:700}.lr span{overflow-wrap:anywhere}
+.box .link{color:var(--ink)}.acts{display:flex;flex-wrap:wrap;gap:4px 18px}
+</style>
+<div id="lige" hidden><p id="lmsg" role="status" style="font-weight:700;margin-bottom:10px"></p><div id="lbody"></div></div>
 
 <style>
 dialog{border:0;border-radius:18px;padding:16px;width:min(560px,calc(100vw - 20px));margin:10px auto auto;color:var(--ink);background:#fff;max-height:calc(100dvh - 20px);overflow:auto}
@@ -55,7 +65,7 @@ dialog :focus-visible{outline-color:var(--ball);outline-offset:1px}
 </main>
 <script>
 {
-const LINK='';
+const LINK='',ONLINE=false;
 const PL=/*PLAYERS*/[]; // [ime, drugi zapis, godina, poznatost, oznake]
 const $=i=>document.getElementById(i),KEY='mreza-1',MAX=12;
 const shirt=(a,b,p='')=>`<svg viewBox="0 0 48 44" aria-hidden="true"><path fill="${a}" stroke="#0c2415" stroke-width="1.500" stroke-linejoin="round" d="M16 3 3 10l5 11 6-3v23h20V18l6 3 5-11L32 3q-8 7-16 0z"/>${p}<path fill="none" stroke="${b}" stroke-width="3" d="M16 4q8 8 16 0"/></svg>`;
@@ -90,10 +100,11 @@ const IX=PL.map(p=>' '+plain(p[0]+(p[1]?' '+p[1]:'')));
 const blank=()=>({f:Array(9).fill(null),n:0,quit:false});
 let S={v:2,mode:'d',p:0,d:{},pr:{}},cur=0,last=null;
 const today=()=>{const s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return Math.max(0,Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(DAY0+'T00:00:00Z'))/864e5))};
-let day=today();
+let day=today(),NET={streak:0,profile:null},busy=false;
+const live=()=>ONLINE&&S.mode==='d';
 const daily=()=>S.mode==='d',cfg=()=>daily()?GR.d[day%GR.d.length]:GR.p[S.p],title=()=>daily()?`Mreža #${day+1}`:`Vježba ${S.p+1}`;
 const isFull=g=>!!g&&g.f.every(Boolean);
-const streak=()=>{let n=0,i=isFull(S.d[day])?day:day-1;while(isFull(S.d[i])){n++;i--}return n};
+const streak=()=>{if(ONLINE)return NET.streak;let n=0,i=isFull(S.d[day])?day:day-1;while(isFull(S.d[i])){n++;i--}return n};
 const id=p=>p[0]+'|'+p[2],find=k=>PL.find(p=>id(p)===k);
 const save=()=>{try{localStorage.setItem('mreza-2',JSON.stringify(S))}catch{}};
 const G=()=>daily()?S.d[day]??=blank():S.pr[S.p]??=blank(),full=()=>isFull(G()),done=()=>full()||G().n>=MAX||G().quit;
@@ -101,27 +112,36 @@ const pair=i=>[cfg()[0][i/3|0],cfg()[1][i%3]],need=i=>{const[a,b]=pair(i);return
 const good=i=>PL.filter(p=>(p[4]&need(i))===need(i));
 const orig=(i,p)=>{const g=good(i),r=g.findIndex(x=>x[3]<=p[3]);return g.length<2?100:Math.max(1,Math.round(r/(g.length-1)*100))};
 const label=i=>{const[a,b]=pair(i);return`${F[a].n} + ${F[b].a||F[b].n}`};
+const OP={mreza:'Nema veze sa serverom. Pokušaj ponovno.',greska:'Nešto je zapelo kod nas. Pokušaj ponovno.',novi_dan:'Stigla je nova mreža. Osvježavam.',vec_u_mrezi:'Taj je igrač već u mreži.',polje_puno:'To je polje već popunjeno.',igra_gotova:'Današnja mreža je već gotova.',previse_zahtjeva:'Previše novih igrača s ove mreže. Pokušaj za sat vremena.',treba_profil:'Prvo upiši nadimak i klub.',nadimak_zauzet:'Nadimak je zauzet, probaj drugi.',los_nadimak:'Nadimak ima 2 do 18 znakova, bez navodnika i znakova < i >.',los_naziv:'Naziv lige ima 2 do 40 znakova.',nema_lige:'Nema lige s tim kodom.',liga_puna:'Liga je puna, prima najviše 50 igrača.',previse_liga:'Možeš biti u najviše deset liga.',previse_prijava:'Dosta je prijava za danas, hvala.'};
+async function api(fn,a={}){let r;try{r=await fetch('/api/'+fn,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(a)})}catch{throw Error('mreza')}
+ const j=await r.json().catch(()=>({error:'greska'}));if(j.error||!r.ok)throw Error(j.error||'greska');return j.data}
+const say=e=>OP[e.message]||OP.greska;
+const take=g=>{S.d[g.day]={f:g.f.map(x=>x&&find(x)?x:null),n:g.n,quit:g.quit,sh:g.shares,pts:g.score}};
+async function sync(){try{const r=await api('my_state');if(r){take(r.game);NET.streak=r.streak;NET.profile=r.profile}else S.d[day]=blank();draw()}catch(e){$('msg').textContent=say(e)}}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function draw(){
+ $('play').hidden=S.mode==='l';$('lige').hidden=S.mode!=='l';
  const g=G(),o=done();$('left').textContent=MAX-g.n;$('rep').hidden=!last;
- $('tabs').innerHTML=[['d','Današnja mreža'],['p','Vježba']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${t}</button>`).join('');
+ $('tabs').innerHTML=[['d',ONLINE?'Danas':'Današnja mreža'],['p','Vježba'],...(ONLINE?[['l','Lige']]:[])].map(([k,t])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${t}</button>`).join('');
+ $('tabs').style.gridTemplateColumns=`repeat(${ONLINE?3:2},minmax(0,1fr))`;document.querySelector('.shots').hidden=S.mode==='l';$('sub').hidden=S.mode==='l';if(S.mode==='l'){save();return}
  const st=streak();$('sub').textContent=daily()?`Mreža #${day+1}. ${st?`Niz punih mreža: ${st}`:'Popuni je i započni niz.'}`:`Vježba ${S.p+1} od ${GR.p.length}, ne utječe na niz`;
  const q=$('grid');q.replaceChildren(el('div','hd'));
  const head=k=>{const h=el('div','hd');h.innerHTML=F[k].s;h.append(el('span','',F[k].n));return h};
  cfg()[1].forEach(k=>q.append(head(k)));
  for(let i=0;i<9;i++){if(i%3===0)q.append(head(cfg()[0][i/3]));
   const b=el('button','cell'+(g.f[i]?' ok':o?' end':''));b.dataset.i=i;
-  if(g.f[i]){const p=find(g.f[i]);b.append(el('span','',p[0]),el('small','',`original. ${orig(i,p)}`));b.disabled=true}
+  if(g.f[i]){const p=find(g.f[i]);b.append(el('span','',p[0]),el('small','',mark(g,i,p)));b.disabled=true}
   else if(o){b.append(el('small','','prazno'));b.disabled=true}else{b.append(el('i','','+'));b.setAttribute('aria-label',label(i))}
   q.append(b)}
  $('quit').hidden=o;$('reset').hidden=daily();end(o);save()}
-const score=()=>G().f.reduce((s,k,i)=>s+(k?orig(i,find(k)):0),0);
+const mark=(g,i,p)=>{const s=live()&&g.sh?.[i];return s?s.n<2?'prvi odgovor':`${s.pct} % igrača`:`original. ${orig(i,p)}`};
+const score=()=>live()?G().pts||0:G().f.reduce((s,k,i)=>s+(k?orig(i,find(k)):0),0);
 function end(o){
  const e=$('end');e.hidden=!o;if(!o)return;const g=G(),n=g.f.filter(Boolean).length;e.replaceChildren();
  e.append(el('h2','',full()?'Puna mreža!':g.quit?'Bijela zastava':'Nema više pokušaja'));
- const b=el('div','big');b.innerHTML=`<div><b>${n}/9</b>polja</div><div><b>${g.n}</b>pokušaja</div><div><b>${score()}</b>originalnost</div>`;
+ const b=el('div','big');b.innerHTML=`<div><b>${n}/9</b>polja</div><div><b>${g.n}</b>pokušaja</div><div><b>${score()}</b>${live()?'bodova':'originalnost'}</div>`;
  const c=el('button','go','Kopiraj rezultat'),r=el('p');r.setAttribute('role','status');
- c.onclick=async()=>{const w=g.f.map((k,i)=>(k?'🟩':'⬜')+(i%3===2?'\n':'')).join(''),m=`Puna mreža, ${title().replace('Mreža ','').toLowerCase()}\n${w}${n}/9 u ${g.n} pokušaja, originalnost ${score()}\n${LINK}`;
+ c.onclick=async()=>{const w=g.f.map((k,i)=>(k?'🟩':'⬜')+(i%3===2?'\n':'')).join(''),m=`Puna mreža, ${title().replace('Mreža ','').toLowerCase()}\n${w}${n}/9 u ${g.n} pokušaja, ${live()?`${score()} bodova`:`originalnost ${score()}`}\n${LINK}`;
   try{await navigator.clipboard.writeText(m);r.textContent='Kopirano.'}catch{const a=el('textarea');a.readOnly=true;a.value=m;a.setAttribute('aria-label','Rezultat za kopiranje');r.replaceChildren(a);a.select()}};
  const h=el('h2','','Moguća rješenja');h.style.marginTop='18px';const all=Object.values(S.d),info=el('p','',daily()?`Niz: ${streak()}. Puno mreža: ${all.filter(isFull).length} od ${all.filter(x=>x.n).length} odigranih. Nova stiže u ponoć.`:'Za novu mrežu odaberi „Nova vježba”.');info.style.marginBottom='12px';
  e.append(b,info,c,r,h);
@@ -132,25 +152,58 @@ function search(){
  const a=[];for(let i=0;i<PL.length&&a.length<8;i++)if(t.every(w=>IX[i].includes(' '+w)))a.push(PL[i]);
  if(!a.length)h.append(el('p','','Nema takvog igrača u bazi. Pokušaj samo s prezimenom.'));
  for(const p of a){const b=el('button');const used=G().f.includes(id(p));b.append(el('span','',p[0]),el('small','',used?'već u mreži':p[2]?`r. ${p[2]}.`:''));b.disabled=used;b.onclick=()=>guess(p);h.append(b)}}
-function guess(p){
+const lack=(p,c)=>pair(c).filter(q=>!(p[4]>>q&1)).map(q=>F[q].a||`klub ${F[q].n}`).join(' ni ');
+async function guess(p){
+ if(live()){if(busy)return;busy=true;$('dlg').close();last=null;$('msg').textContent='Sudac gleda VAR…';const c=cur;
+  try{const r=await api('guess',{p_day:day,p_cell:c,p_player:id(p)}),k=need(c);take(r);NET.streak=r.streak;
+   if(r.result==='gol')$('msg').textContent=full()?'Sudac svira kraj. Mreža je puna!':`${p[0]}: gol!`;
+   else if(r.result==='nesigurno')$('msg').textContent=`${p[0]}: nismo sigurni je li nastupio za reprezentaciju. Pokušaj ti nije oduzet.`;
+   else{last={p_day:day,p_cell:c,p_player:id(p)};$('rep').textContent='Mislim da je točno: prijavi';$('msg').textContent=`${p[0]}: promašaj. U bazi nema: ${lack(p,c)}.`}
+   draw()}catch(e){$('msg').textContent=say(e);if(['novi_dan','igra_gotova','polje_puno','vec_u_mrezi'].includes(e.message)){day=today();const t=$('msg').textContent;await sync();$('msg').textContent=t}}
+  busy=false;return}
  const g=G(),k=need(cur);$('dlg').close();last=null;
  if((p[4]&k)===k){g.f[cur]=id(p);g.n++;$('msg').textContent=full()?'Sudac svira kraj. Mreža je puna!':`${p[0]}: gol!`}
  else if((p[4]|16)&k&&((p[4]|16)&k)===k&&p[4]>>11&1)$('msg').textContent=`${p[0]}: nismo sigurni je li nastupio za reprezentaciju. Pokušaj ti nije oduzet.`;
- else{g.n++;last=`Prijava za Punu mrežu: ${p[0]}${p[2]?` (${p[2]})`:''}, polje ${label(cur)}`;const f=pair(cur).filter(q=>!(p[4]>>q&1)).map(q=>F[q].a||`klub ${F[q].n}`);$('rep').textContent='Mislim da je točno: kopiraj prijavu';$('msg').textContent=`${p[0]}: promašaj. U bazi nema: ${f.join(' ni ')}.`}
+ else{g.n++;last=`Prijava za Punu mrežu: ${p[0]}${p[2]?` (${p[2]})`:''}, polje ${label(cur)}`;$('rep').textContent='Mislim da je točno: kopiraj prijavu';$('msg').textContent=`${p[0]}: promašaj. U bazi nema: ${lack(p,cur)}.`}
  draw()}
-$('rep').onclick=async()=>{try{await navigator.clipboard.writeText(last);$('rep').textContent='Prijava je kopirana.'}catch{$('rep').textContent=last}};
+$('rep').onclick=async()=>{if(typeof last==='object'){const x=last;try{await api('report',x);$('rep').textContent='Hvala, provjerit ćemo.'}catch(e){$('rep').textContent=say(e)}return}try{await navigator.clipboard.writeText(last);$('rep').textContent='Prijava je kopirana.'}catch{$('rep').textContent=last}};
 $('grid').onclick=e=>{const b=e.target.closest('.cell');if(b&&!b.disabled)open(+b.dataset.i)};
 $('q').oninput=search;$('q').onkeydown=e=>{if(e.key==='Enter'){const a=$('hits').querySelectorAll('button');if(a.length===1&&!a[0].disabled)a[0].click()}};
 $('shut').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 const clear=()=>{$('msg').textContent='';last=null;draw()};
-$('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.mode=b.dataset.m;clear()}};
-$('quit').onclick=()=>{G().quit=true;$('msg').textContent='';draw()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.mode=b.dataset.m;clear();if(S.mode==='l')lige()}};
+$('quit').onclick=async()=>{if(live()){try{const r=await api('give_up',{p_day:day});take(r);NET.streak=r.streak;$('msg').textContent='';draw()}catch(e){$('msg').textContent=say(e)}return}G().quit=true;$('msg').textContent='';draw()};
 $('reset').onclick=()=>{S.p=(S.p+1)%GR.p.length;delete S.pr[S.p];clear()};
+/* lige i navijači */
+let inv='';
+const KL={hajduk:['Hajduk',0],dinamo:['Dinamo',1],rijeka:['Rijeka',2],osijek:['Osijek',3],ostali:['Drugi klub',20]};
+const note=t=>$('lmsg').textContent=t;
+const run=async(f,done)=>{try{await f();note('');if(done)done();await lige()}catch(e){note(say(e))}};
+function form(rows,btn,go){const f=el('form');for(const[k,t,attr]of rows){const l=el('label','',t),i=el(attr.opts?'select':'input');i.id=k;if(attr.opts)i.innerHTML=attr.opts.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');else Object.assign(i,{type:'text',autocomplete:'off',required:true},attr);if(attr.value)i.value=attr.value;l.append(i);f.append(l)}
+ const b=el('button','go',btn);b.type='submit';f.append(b);f.onsubmit=e=>{e.preventDefault();b.disabled=true;Promise.resolve(go()).finally(()=>b.disabled=false)};return f}
+const icon=k=>{const s=el('span');s.innerHTML=F[KL[k][1]].s;return s};
+const copy=async(b,t)=>{try{await navigator.clipboard.writeText(t);b.textContent='Kopirano'}catch{b.textContent=t}};
+async function lige(){
+ let L,B;try{[L,B]=await Promise.all([api('my_leagues'),api('club_board')])}catch(e){return note(say(e))}
+ const w=$('lbody'),p=NET.profile;w.replaceChildren();const box=t=>{const b=el('div','box');b.append(el('h2','',t));w.append(b);return b};
+ const prof=t=>box(t).append(form([['nick','Nadimak',{maxLength:18,minLength:2,value:p?.nick}],['klub','Navijam za',{opts:Object.entries(KL).map(([k,v])=>[k,v[0]]),value:p?.klub}]],'Spremi',()=>run(async()=>{const x={p_nick:$('nick').value,p_klub:$('klub').value};NET.profile=await api('save_profile',x);if(inv){await api('join_league',{p_code:inv});inv='';history.replaceState(null,'','/')}})));
+ if(!p)prof(inv?'Pozvan si u ligu. Tko si?':'Tko si?');
+ else if(inv){const c=inv;inv='';history.replaceState(null,'','/');return run(()=>api('join_league',{p_code:c}))}
+ for(const l of L){const b=box(l.name);b.append(el('p','',`Kod: ${l.code}. Bodovi ovaj tjedan:`));
+  l.rows.forEach((r,i)=>{const d=el('div','lr'+(r.me?' me':'')),n=el('span','',r.nick+(r.me?' (ti)':''));n.append(el('small','',r.today==null?'danas još nije završio':`danas ${r.today}/9`));d.append(el('span','',i+1+'.'),icon(r.klub),n,el('b','',r.week));b.append(d)});
+  const a=el('div','acts'),c=el('button','link','Kopiraj pozivnicu'),x=el('button','link','Izađi iz lige');c.onclick=()=>copy(c,`Upadaj u moju ligu „${l.name}” u igri Puna mreža: ${LINK}/?liga=${l.code}`);x.onclick=()=>{if(x.dataset.s)run(()=>api('leave_league',{p_code:l.code}));else{x.dataset.s=1;x.textContent='Sigurno? Dodirni opet'}};a.append(c,x);b.append(a)}
+ if(p){const j=box('Uđi u ligu');j.append(form([['code','Kod od šest znakova',{maxLength:6,minLength:6}]],'Uđi',()=>run(()=>api('join_league',{p_code:$('code').value}))));
+  const n=box('Nova liga');n.append(form([['lname','Naziv lige',{maxLength:40,minLength:2}]],'Napravi ligu',()=>run(()=>api('create_league',{p_name:$('lname').value}))))}
+ const k=box('Čiji navijači znaju više?');k.append(el('p','',B.clubs.length?'Prosjek bodova po mreži ovaj tjedan:':'Klub ulazi na ljestvicu kad ovaj tjedan odigra pet njegovih navijača.'));
+ B.clubs.forEach((r,i)=>{const d=el('div','lr'),n=el('span','',KL[r.klub][0]);n.append(el('small','',`navijača: ${r.players}`));d.append(el('span','',i+1+'.'),icon(r.klub),n,el('b','',String(r.avg).replace('.',',')));k.append(d)});
+ if(p){prof('Tvoj profil');const q=box('Privatnost');q.append(el('p','','Spremamo nadimak, klub, tvoje odgovore i lige te šifrirani sažetak IP adrese protiv zlouporabe. Nadimak vide članovi tvojih liga.'));
+  const x=el('button','link','Obriši moje podatke');x.onclick=()=>{if(!x.dataset.s){x.dataset.s=1;x.textContent='Briše se zauvijek. Dodirni opet';return}run(async()=>{await api('delete_me');NET={streak:0,profile:null};S.d={};draw()})};q.append(x)}}
 const fix=o=>Object.fromEntries(Object.entries(o||{}).map(([k,g])=>[k,{...g,f:g.f.map(x=>x&&find(x)?x:null)}]));
 function boot(d){let s=d&&(d.v||d.g)?d:null;try{s??=JSON.parse(localStorage.getItem('mreza-2'))??JSON.parse(localStorage.getItem(KEY))}catch{}
  if(s&&s.v===2)S={...S,...s,d:fix(s.d),pr:fix(s.pr)};else if(s&&s.g)S.pr=fix(Object.assign({},s.g)); // stari spremljeni napredak
- draw()}
-setInterval(()=>{const t=today();if(t!==day){day=t;$('dlg').close();clear()}},20000);
+ if(!ONLINE&&S.mode==='l')S.mode='d';if(ONLINE){inv=(new URLSearchParams(location.search).get('liga')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(inv)S.mode='l'}
+ draw();if(ONLINE)sync().then(()=>{if(S.mode==='l')lige()})}
+setInterval(()=>{const t=today();if(t!==day){day=t;$('dlg').close();clear();if(ONLINE)sync()}},20000);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
