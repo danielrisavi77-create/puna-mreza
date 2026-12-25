@@ -32,7 +32,7 @@ try:
         p.click('#p-b .b.z');p.wait_for_timeout(1500);assert TR[-1][0]=='/v1/checkout/sessions' and TR[-1][1]['subscription_data[metadata][uid]']==u and TR[-1][1]['managed_payments[enabled]']=='true' and TR[-1][2]=='Bearer sk_test_x'
         SUB['metadata']={'uid':u};S={'object':'checkout.session','subscription':'sub_1'}
         assert kuka('checkout.session.completed',S,'krivo')==400 and kuka('checkout.session.completed',S,t=int(time.time())-900)==400 and q('select count(*) from plus')[0]==0;print('lažne i stare poruke odbijene')
-        assert kuka('checkout.session.completed',S)==200;p.wait_for_selector('text=Plus je uključen',timeout=15000);print('kupnja se sama prikaže');p.wait_for_function("document.querySelectorAll('.stare button').length===3");slika('stare')
+        assert kuka('checkout.session.completed',S)==200;p.wait_for_selector('text=Plus je uključen',timeout=15000);print('kupnja se sama prikaže');p.wait_for_function("document.querySelectorAll('.stare button').length>=3");slika('stare')
         p.click('.stare button >> nth=1');p.wait_for_selector('button.cell');assert '2. kolo' in p.inner_text('#left') and 'Stara mreža' in p.inner_text('#sub')
         g=json.load(open('grids.json'))['d'][1];us=set()
         for i in range(9):
