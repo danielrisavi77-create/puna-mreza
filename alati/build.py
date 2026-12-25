@@ -1,6 +1,6 @@
-import json,os
+import json,os,pravno
 from parovi import PL,parovi,dohvatljivi,KLUBOVI,ima,sifre,des
-D=dohvatljivi().values();s=open('src.html').read();J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+D=dohvatljivi().values();s=open('src.html').read().replace('__SLOVA__',pravno.SLOVA).replace('__PRAVNO__',str(pravno.GOTOVO).lower());J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 def r(t,a,b): assert t.count(a)==1,a;return t.replace(a,b)
 T=lambda p:1 if p[3]>=12 else 2 if p[3]>=4 else 3
 PRIMJER=['Dejan Lovren|1989','Bledi Shkëmbi|1979','Branko Kraljević|1949']  # sličice u uputama
@@ -16,4 +16,6 @@ API=open('api.txt').read().strip() if os.path.exists('api.txt') else '';GID=open
 o=r(r(r(s,'/*PLAYERS*/[]',J([[p[0],p[1],p[2]] for p in PL])),'/*GRIDS*/{d:[],p:[]}',J({'d':G['d'],'p':[]})),'/*PAR*/{}','{}')
 os.makedirs('../docs',exist_ok=True)
 open('../docs/index.html','w').write(r(o.replace('__M__','m/'),A,f"const LINK=location.origin+location.pathname.replace(/\\/$/,''),ONLINE=true,API=location.hostname==='localhost'?'':'{API}',GID='{GID}';"))
-open('../docs/pregled.html','w').write(open('pregled.html').read().replace('__API__',API))
+open('../docs/pregled.html','w').write(open('pregled.html').read().replace('__SLOVA__',pravno.SLOVA).replace('__M__','m/').replace('__API__',API))
+
+pravno.stranice('../docs')
