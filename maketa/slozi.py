@@ -14,9 +14,9 @@ i=o(SC,'polica');a=i.split()[3].getbbox();spremi(i.crop((0,a[1],1200,a[3])),'pol
 spremi(o(SC,'medalje').resize((960,240),Image.LANCZOS),'medalje',86);pk=o(SC,'paketic');spremi(pk.crop(pk.split()[3].getbbox()),'paketic',84)
 z=o(SC,'znacke');spremi(z.resize((z.width*3//5,z.height*3//5),Image.LANCZOS),'znacke',86)
 for n in('folija-z','folija-s'): spremi(o(SC,n).convert('RGB').resize((250,326),Image.LANCZOS),n,80)
-for n,w,q in(('noc-m',1080,74),('noc-s',1920,76),('noc-t',1800,72)):   # noćna utakmica, uz završnu obradu
-    if not os.path.exists(f'{SC}/{n}.png'): print('nema',n);continue
-    os.system(f'{sys.executable} {D}/zavrsi.py {SC}/{n}.png /tmp/{n}.png');i=Image.open(f'/tmp/{n}.png').convert('RGB');spremi(i.resize((w,round(i.height*w/i.width)),Image.LANCZOS),'tribina' if n=='noc-t' else n,q)
+for n,w,q in(('noc-m',1080,74),('noc-s',1920,76),('noc-t',1800,72)):   # noćna utakmica, uz završnu obradu; m i s su prvi kadar petlje iz film.py
+    if not os.path.exists(f'{SC}/{n}.png') and not os.path.isdir(f'{SC}/{n}'): print('nema',n);continue
+    os.system(f'{sys.executable} {D}/film.py {SC}/{n} {n[-1]} x 0 0 /tmp/{n}.png' if n!='noc-t' else f'{sys.executable} {D}/zavrsi.py {SC}/{n}.png /tmp/{n}.png');i=Image.open(f'/tmp/{n}.png').convert('RGB');spremi(i.resize((w,round(i.height*w/i.width)),Image.LANCZOS),'tribina' if n=='noc-t' else n,q)
 def plocica(i,m):   # pretapanje rubova da se slika može ponavljati
     a=np.asarray(i.convert('RGB')).astype('f4');h,w=a.shape[:2];r=np.roll(a,(h//2,w//2),(0,1));y=np.abs(np.linspace(-1,1,h))[:,None];x=np.abs(np.linspace(-1,1,w))[None];k=np.clip((np.maximum(x,y)-(1-m))/m,0,1);k=(k*k*(3-2*k))[...,None];b=a*(1-k)+r*k;return b
 def poravnaj(b,s=90):  # makni velike svjetlosne razlike
