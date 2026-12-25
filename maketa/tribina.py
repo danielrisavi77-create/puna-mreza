@@ -1,12 +1,13 @@
 # Početna slika: noćna utakmica gledana s tribine iza gola. python3 tribina.py <izlaz.png> <s|m> [uzorci] [mjerilo]
 from ljudi import *
 IZ,VR=sys.argv[1:3];UZ=int(sys.argv[3]) if len(sys.argv)>3 else 48;MJ=float(sys.argv[4]) if len(sys.argv)>4 else 1
-W,H={'s':(1920,1000),'m':(1080,1300),'t':(1800,300)}[VR]
+W,H={'s':(1920,1000),'m':(1080,1300),'t':(1800,300),'r':(1080,1920)}[VR]
 s=scena(int(W*MJ),int(H*MJ),UZ,False,.6);R=random.Random(11)
 bg=s.world.node_tree;b=bg.nodes['Background'];b.inputs[0].default_value=lin('#16243f');b.inputs[1].default_value=.55
 kol=bpy.data.collections.new('izvor');sc=bpy.context.collection
 def sakrij(o): o.location=(0,-500,0);return o
-def kopija(o,poz,rz=0,sk=1): c=bpy.data.objects.new('k',o.data);c.location=poz;c.rotation_euler=(R.uniform(-.05,.05),R.uniform(-.05,.05),rz);c.scale=(sk,)*3;sc.objects.link(c);return c
+SVI=[]
+def kopija(o,poz,rz=0,sk=1): c=bpy.data.objects.new('k',o.data);c.location=poz;c.rotation_euler=(R.uniform(-.05,.05),R.uniform(-.05,.05),rz);c.scale=(sk,)*3;sc.objects.link(c);SVI.append(c);return c
 # teren: x lijevo-desno, y dubina; gol-crta y=0
 g=Mat('trava',hrap=1,Specular_IOR_Level=0);k=g.n('ShaderNodeNewGeometry').outputs['Position']   # stvarne mjere u metrima: pokošene pruge po 5,5 m
 sx=g.n('ShaderNodeSeparateXYZ');g.v(k,sx.inputs[0]);w=g.n('ShaderNodeMath',operation='SINE');u=g.n('ShaderNodeMath',operation='MULTIPLY');u.inputs[1].default_value=math.pi/5.5;g.v(sx.outputs[1],u.inputs[0]);g.v(u.outputs[0],w.inputs[0]);o_=g.n('ShaderNodeMath',operation='MULTIPLY_ADD');o_.inputs[1].default_value=.5;o_.inputs[2].default_value=.5;g.v(w.outputs[0],o_.inputs[0])
@@ -62,7 +63,7 @@ for r in range(RD):
             pros=i;kopija(var[i],(x,y+R.uniform(-.1,.1),z),math.pi+R.uniform(-.3,.3),R.uniform(.94,1.05))
         x+=R.uniform(.56,.70)
 # protivnička i bočne tribine s tisućama ljudi
-mali=[]
+NAS=len(SVI);mali=[]
 for i in range(10):
     A,B=BO[i%7];o=covjek(f'm{i}',tijelo(1,.3,.6,.5),**POZE[['mirno','gol','mirno','saka','pljesak','mirno','sal','mirno','gol','mirno'][i]],jakna=(JK+['#e9e9e6','#1746a0','#c5201d'])[(i*4+1)%15],glava='kosa' if i%2 else 'kapa',A=A,B=B,sal='gore' if i==6 else None,sj=i+40,grubo=.3 if VR=='t' else .09);mali.append(sakrij(o))
 kro=Mat('krov',lin('#1a1d22'),.5,.6);bij=Mat('rubkrova',lin('#c9ccd0'),.4)
@@ -97,7 +98,22 @@ for x,y,z,j in((-47,-2,31,1),(47,-2,31,1),(-50,118,33,1.0),(50,118,33,1.0)):
             for c in range(4): kugla(.44,(x-3.2+a*1.28,y+.15,z-1.9+c*1.25),led('#fff6e0',38),(1,.4,1),16)
 # svjetlo s krova odostraga da se vide boje jakni
 l=bpy.data.lights.new('k','AREA');l.energy=330 if VR=='s' else 360;l.size=14;l.color=(1,.86,.68);o=bpy.data.objects.new('k',l);sc.objects.link(o);o.location=(-5,KY-6,11);o.rotation_mode='QUATERNION';o.rotation_quaternion=(Vector((0,-8,2))-o.location).to_track_quat('-Z','Y')
-c=kamera((.4,KY,KZ),((.4,0,3.1) if VR=='s' else (.55,0,4.6)),fov=66 if VR=='s' else 58);c.data.dof.use_dof=VR!='t';c.data.dof.focus_distance=abs(KY)+4;c.data.dof.aperture_fstop=.7;c.data.lens;c.data.sensor_fit='AUTO'
+for x,e in((-16,1.0),(16,.8)):
+    l=bpy.data.lights.new('rub','AREA');l.energy=5200*e*float(os.environ.get('RUB','2.2'));l.size=5;l.color=(.86,.93,1);o=bpy.data.objects.new('rub',l);sc.objects.link(o);o.location=(x,16,15);o.rotation_mode='QUATERNION';o.rotation_quaternion=(Vector((0,-9,2.4))-o.location).to_track_quat('-Z','Y');o.visible_camera=False
+c=kamera((.4,KY,KZ),{'s':(.4,0,3.1),'m':(.55,0,4.6),'r':(.55,0,5.1),'t':(0,0,0)}[VR],fov={'s':66,'m':58,'r':68,'t':58}[VR]);c.data.dof.use_dof=VR!='t';c.data.dof.focus_distance=abs(KY)+4;c.data.dof.aperture_fstop=.7;c.data.lens;c.data.sensor_fit='AUTO'
 s.view_settings.exposure=.15
 if VR=='t': s.camera=kamera((0,40,9),(0,113,7.6),fov=38)
-rendaj(IZ)
+def lampe():
+    from bpy_extras.object_utils import world_to_camera_view as w
+    bpy.context.view_layer.update();return [tuple(w(s,s.camera,Vector(p))) for p in((-50,118,33),(50,118,33))]
+def dubina(put,uz=1):
+    """udaljenost svakog piksela od kamere, za maglu"""
+    v=bpy.context.view_layer;v.use_pass_z=True;r=s.render;st=(s.cycles.samples,s.cycles.use_denoising,s.camera.data.dof.use_dof);s.cycles.samples=uz;s.cycles.use_denoising=False;s.camera.data.dof.use_dof=False
+    try: r.image_settings.media_type='MULTI_LAYER_IMAGE'
+    except Exception: pass
+    r.image_settings.file_format='OPEN_EXR_MULTILAYER';r.image_settings.color_depth='32';r.filepath=put;bpy.ops.render.render(write_still=True)
+    try: r.image_settings.media_type='IMAGE'
+    except Exception: pass
+    r.image_settings.file_format='PNG';r.image_settings.color_mode='RGB';r.image_settings.color_depth='8';s.cycles.samples,s.cycles.use_denoising,s.camera.data.dof.use_dof=st;v.use_pass_z=False
+if __name__=='__main__' and not os.environ.get('SAMO_SCENA'):
+    rendaj(IZ);dubina(IZ[:-4]+'.exr');json.dump(lampe(),open(IZ[:-4]+'.json','w'))

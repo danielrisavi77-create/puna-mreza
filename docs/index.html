@@ -19,13 +19,13 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 :focus-visible{outline:4px solid var(--zuta);outline-offset:2px}.skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* tribina */
 #tribina{position:relative;background:#0a1424}
-#hero{display:block;position:relative;height:min(118vw,64svh);min-height:400px;overflow:hidden}#hero img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
-#hero::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#0d1c1100,#0d1c11d9 82%,#0d1c11)}
+#hero{display:block;position:relative;height:min(118vw,64svh);min-height:400px;overflow:hidden}#hero img,#hero video{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}#hero video{position:absolute;inset:0;opacity:0;transition:opacity .9s}#hero video.ide{opacity:1}
+#hero::before{content:"";position:absolute;inset:0 0 58%;z-index:1;background:linear-gradient(#04102ab0,#04102a00)}#hero::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#0d1c1100,#0d1c11d9 82%,#0d1c11)}
 #hero div{position:absolute;inset:calc(18px + env(safe-area-inset-top)) 0 auto;text-align:center;color:#fff;z-index:1;text-shadow:0 2px 18px #04102acc}#hero b{display:block;font:900 clamp(66px,21.500vw,118px)/.84 var(--nat);letter-spacing:-.015em}#hero span{display:block;font-size:17px;font-weight:700;margin-top:8px}
-@media(min-width:700px){#hero{height:min(52vw,72svh)}#hero img{object-position:50% 45%}#hero b{font-size:clamp(90px,10vw,150px)}#hero span{font-size:23px}}
+@media(min-width:700px){#hero{height:min(52vw,72svh)}#hero img,#hero video{object-position:50% 45%}#hero b{font-size:clamp(90px,10vw,150px)}#hero span{font-size:23px}}
 .pocetna main{margin-top:-34px;position:relative}
 #ograda{height:118px;background:linear-gradient(#0a142400 55%,#0d1c11),url(m/tribina.webp) 50% 40%/cover;padding-top:env(safe-area-inset-top);box-sizing:content-box}
-.skok #ograda,.skok #hero img{animation:skok .36s 3 cubic-bezier(.3,.1,.4,1)}@keyframes skok{45%{transform:translateY(-6px)}}
+.skok #ograda,.skok #hero img,.skok #hero video{animation:skok .36s 3 cubic-bezier(.3,.1,.4,1)}@keyframes skok{45%{transform:translateY(-6px)}}
 .naslov{font:900 58px/.9 var(--nat);color:#fff;margin:-34px 0 18px;position:relative;text-shadow:0 2px 14px #000c}
 /* LED semafor i LED reklame: mreža dioda je preko svega, pa i preko slova */
 .sem,.b{position:relative;border:5px solid #15181b;border-radius:4px;box-shadow:inset 0 0 0 1px #000,0 -1px 0 1px #3b4146,0 10px 18px #000a}
@@ -526,4 +526,9 @@ function boot(d){let s=d&&(d.v||d.g)?d:null,pz='';try{s??=JSON.parse(localStorag
 setInterval(()=>{const t=today();if(t!==day){day=t;if(!duel()&&!ser()){$('dlg').close();clear()}if(ONLINE)sync()}},20000);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 }
+// živa tribina: slika se odmah vidi, petlja se učita tek kad je stranica gotova; stane kad se ne gleda
+addEventListener('load',()=>{const h=document.getElementById('hero'),n=navigator.connection;if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches||n&&(n.saveData||/2g/.test(n.effectiveType)))return;
+const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.disablePictureInPicture=true;v.src='m/noc-'+(innerWidth<700?'m':'s')+'.mp4';
+v.addEventListener('playing',()=>v.classList.add('ide'),{once:true});v.addEventListener('error',()=>v.remove(),{once:true});let vid=false;const k=()=>vid&&!document.hidden?v.play().catch(()=>{}):v.pause();
+h.querySelector('picture').after(v);new IntersectionObserver(e=>{vid=e[0].isIntersecting;k()}).observe(h);document.addEventListener('visibilitychange',k)});
 </script></body></html>

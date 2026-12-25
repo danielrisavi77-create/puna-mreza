@@ -93,7 +93,11 @@ Sve slike u `docs/m/` su vlastiti renderi iz Blendera (`pip install bpy opencv-p
 | `dresovi.py`, `oboji.py` | platneni dresovi iz simulacije tkanine u tri razdoblja, pa boje svih klubova iz `alati/klubovi.json` |
 | `nagrade.py` | medalje i paketić |
 | `scena.py`, `znacke.py` | trava, beton, folije, polica, značke |
-| `zavrsi.py`, `slozi.py` | završna obrada i pakiranje u webp |
+| `pokret.py`, `film.py` | živa naslovnica: 16 kadrova navijača koji skaču, pa petlja od 4 s s maglom, dimom i bljeskovima (`noc-m.mp4`, `noc-s.mp4`) |
+| `najava.py` | video 1080x1920 za društvene mreže: stadion sloj po sloj |
+| `zavrsi.py`, `slozi.py` | magla po dubini, snopovi reflektora, završna obrada i pakiranje u webp |
+
+Video naslovnice učita se tek nakon stranice, stane kad se ne gleda, a ne učitava se uz štednju podataka ni kad je na uređaju uključeno smanjeno kretanje.
 
 ## Podaci
 
