@@ -33,7 +33,7 @@ try:
         SUB['metadata']={'uid':u};S={'object':'checkout.session','subscription':'sub_1'}
         assert kuka('checkout.session.completed',S,'krivo')==400 and kuka('checkout.session.completed',S,t=int(time.time())-900)==400 and q('select count(*) from plus')[0]==0;print('lažne i stare poruke odbijene')
         assert kuka('checkout.session.completed',S)==200;p.wait_for_selector('text=Plus je uključen',timeout=15000);print('kupnja se sama prikaže');p.wait_for_function("document.querySelectorAll('.stare button').length>=3");slika('stare')
-        p.click('.stare button >> nth=1');p.wait_for_selector('button.cell');assert '2. kolo' in p.inner_text('#left') and 'Stara mreža' in p.inner_text('#sub')
+        p.click('.stare button >> nth=-2');p.wait_for_selector('button.cell');assert '2. kolo' in p.inner_text('#left') and 'Stara mreža' in p.inner_text('#sub')
         g=json.load(open('grids.json'))['d'][1];us=set()
         for i in range(9):
             n=next(x[0] for x in PL if ima(x,g[0][i//3]) and ima(x,g[1][i%3]) and x[0] not in us and sum(y[0]==x[0] for y in PL)==1);us.add(n);p.click(f'button.cell[data-i="{i}"]');p.fill('#q',n);p.click('#hits button:not([disabled]) >> nth=0');p.wait_for_function(f"document.querySelectorAll('.cell.ok').length=={i+1}")
