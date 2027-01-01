@@ -121,6 +121,10 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 - Prijave igrača koji fale: tablica `missing_players`, zbroj po imenu daje `select name, count(*) from missing_players group by key, name order by 2 desc`.
 - Oznaka 22: karijera nije potpuna. Kod takvog igrača promašaj ne troši pokušaj.
 
+### Ova sezona
+
+Podaci za `alati/sezona.json` (igrači HNL-a 2026/27 s barem jednim nastupom). Osvježavanje poslije kola: obriši predmemoriju `/tmp/sez`, pa u `alati/izvori` redom `sezona.py`, `sezona2.py` (Sportnet: nastupi, golovi, rođenje, karijera), `sezona3.py` (Wikipedija: državljanstvo), `sezona5.py` (dopune u `sezona_dopuna.json`), `sezona4.py` (slaže `sezona.json`), datum `stanje` u `sezona4.py` i `python3 alati/build.py`. Igra se cijela na uređaju i ne ulazi u utrku. Kad podatak fali, igra to kaže i ne oduzima život. Provjera: `test/test_sezona.py`.
+
 ### Pokrivenost po sezonama
 
 Provjera: `alati/izvori/sastavi.py` uspoređuje bazu sa sastavima svih utakmica, a `momcadi2.py` zbraja nastupe (zbroj / 11 mora dati broj utakmica).

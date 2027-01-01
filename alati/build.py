@@ -7,6 +7,7 @@ PRIMJER=['Dejan Lovren|1989','Bledi Shkëmbi|1979','Branko Kraljević|1949']  # 
 I={f'{p[0]}|{p[2]}':[sifre(p),T(p)] for p in D if sifre(p)};PRIMJER=[k if k in I and I[k][1]==t else next(q for q in I if I[q][1]==t) for t,k in enumerate(PRIMJER,1)]
 s=r(s,'/*TOT*/[0,{},{},{}]',J([len(D),{k:sum(bool(ima(p,k)) for p in D) for k in KLUBOVI},{k:sum(des(p[2])==k for p in D) for k in range(32,40)},{t:sum(T(p)==t for p in D) for t in(1,2,3)}]));s=r(s,'/*INFO0*/{}',J({k:I[k] for k in PRIMJER}))
 s=r(s,'/*KLUBOVI*/{}',J({k:v[:6] for k,v in KLUBOVI.items()}))
+s=r(s,"/*SEZONA*/{ime:'',stanje:'',igraci:[]}",J(json.load(open('sezona.json'))))
 G=json.load(open('grids.json'));P={};A="const LINK='',ONLINE=false,API='',GID='';"
 for (a,b),v in parovi().items(): P.setdefault(a,{})[b]=v
 # prototip bez servera zna sve odgovore; javna stranica dobiva samo imena i godine
