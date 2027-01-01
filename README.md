@@ -45,10 +45,12 @@ Uključivanje:
 
 1. Stripe: uključi Managed Payments, napravi proizvod s mjesečnom cijenom 2,99 € i odgovarajućom poreznom oznakom.
 2. Webhook na `<API>/api/stripe` za `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted` i `invoice.paid`.
-3. Tajne funkcije `igra`: `STRIPE_KEY`, `STRIPE_CIJENA`, `STRIPE_WEBHOOK`. Ne idu u repozitorij ni u razgovor.
+3. Tajne funkcije `igra`: `STRIPE_KEY`, `STRIPE_CIJENA`, `STRIPE_WEBHOOK`, te `RESEND_KEY` i `POSTA_OD` (pošiljatelj s vlastite domene) za potvrdu raskida. Bez njih se ne može kupiti. Ne idu u repozitorij ni u razgovor.
 4. Probna kupnja u Stripeovu testnom načinu, pa `update public.postavke set plus = true`.
 
-Prije naplate fale: uključena prijava Googleom, uvjeti korištenja, privatnost i povrat.
+Raskid ugovora u prvih 14 dana: gumb na ekranu Plus upiše izjavu, odmah otkaže pretplatu i šalje potvrdu. Povrat novca radi vlasnik u Stripeu, popis je u pregledu pod „Vrati novac”. Nakon povrata: `update public.raskidi set vraceno = now() where pretplata = 'sub_...'`.
+
+Prije naplate fale: uključena prijava Googleom, podaci u `alati/voditelj.json` i domena za e-mail.
 
 ## Zaštita od varanja
 
