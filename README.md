@@ -125,6 +125,10 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 
 Podaci za `alati/sezona.json` (igrači HNL-a 2026/27 s barem jednim nastupom). Osvježavanje poslije kola: obriši predmemoriju `/tmp/sez`, pa u `alati/izvori` redom `sezona.py`, `sezona2.py` (Sportnet: nastupi, golovi, rođenje, karijera), `sezona3.py` (Wikipedija: državljanstvo), `sezona5.py` (dopune u `sezona_dopuna.json`), `sezona4.py` (slaže `sezona.json`), datum `stanje` u `sezona4.py` i `python3 alati/build.py`. Igra se cijela na uređaju i ne ulazi u utrku. Kad podatak fali, igra to kaže i ne oduzima život. Provjera: `test/test_sezona.py`.
 
+### Ljestvica navijača
+
+Tjedna (od ponedjeljka): zbroj najboljih 11 sezonskih serija po klubu. Seriju sudi baza (`017_navijaci.sql`), a poziva se kroz postojeći API: `run_lov` s kodom 900, pa `run_guess` i `run_get`; tablica stiže u `utrka` pod `sez`. Odgovori sezone javni su na stranici, zato prosjek ispod 3 s (od 30 pogodaka) i serije od 200 naviše čekaju ručnu provjeru: `select * from sez_naj where sumnja is not null`, a odobrava se s `update sez_naj set sumnja = null where user_id = ... and tj = ...`. Poslije osvježavanja sezone treba i `python3 alati/seed.py` pa učitavanje baze. Testovi: `db/tests/test_navijaci.py`, `test/test_navijaci.py`.
+
 ### Pokrivenost po sezonama
 
 Provjera: `alati/izvori/sastavi.py` uspoređuje bazu sa sastavima svih utakmica, a `momcadi2.py` zbraja nastupe (zbroj / 11 mora dati broj utakmica).
