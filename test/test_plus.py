@@ -6,14 +6,17 @@ A=psycopg2.connect('host=/tmp/pg port=5433 user=postgres dbname=mreza');A.autoco
 def q(s,*a): A.execute(s,a);return A.fetchone() if A.description else None
 q("create or replace function public.zg_today() returns date language sql stable as $$ select (now() at time zone 'Europe/Zagreb')::date + 3 $$")
 q("alter table runs alter created_at set default now()+interval '3 days'")
-SUB={'object':'subscription','id':'sub_1','customer':'cus_1','status':'active','cancel_at_period_end':False,'metadata':{},'items':{'data':[{'current_period_end':int(time.time())+30*86400}]}};TR=[]
+SUB={'object':'subscription','id':'sub_1','customer':'cus_1','status':'active','start_date':int(time.time())-86400,'cancel_at_period_end':False,'metadata':{},'items':{'data':[{'current_period_end':int(time.time())+30*86400}]}};TR=[]
 class St(H.BaseHTTPRequestHandler):
     log_message=lambda *a:None
     def odg(s,o): b=json.dumps(o).encode();s.send_response(200);s.end_headers();s.wfile.write(b)
     def do_GET(s): TR.append((s.path,None));s.odg(SUB)
-    def do_POST(s): t=dict(urllib.parse.parse_qsl(s.rfile.read(int(s.headers['content-length'])).decode()));TR.append((s.path,t,s.headers['authorization']));s.odg({'url':U+('/?plus=hvala' if 'checkout' in s.path else '/?plus=1')})
-U='http://localhost:8788';st=H.ThreadingHTTPServer(('localhost',0),St);threading.Thread(target=st.serve_forever,daemon=True).start()
-sv=subprocess.Popen(['node',str(K/'server/lokalno.mjs')],env={**os.environ,'DATABASE_URL':'postgresql://postgres@localhost/mreza?host=/tmp/pg&port=5433','SESSION_SECRET':'x'*40,'STRIPE_API':f'http://localhost:{st.server_port}','STRIPE_KEY':'sk_test_x','STRIPE_CIJENA':'price_x','STRIPE_WEBHOOK':'whsec_x','STRANICE':U});time.sleep(1.5)
+    def do_DELETE(s): TR.append((s.path,'DELETE'));SUB.update(status='canceled',ended_at=int(time.time())-5);s.odg(SUB)
+    def do_POST(s):
+        if s.path=='/emails': MAIL.append(json.loads(s.rfile.read(int(s.headers['content-length']))));s.send_response(500 if PADA else 200);s.end_headers();s.wfile.write(b'{}');return
+        t=dict(urllib.parse.parse_qsl(s.rfile.read(int(s.headers['content-length'])).decode()));TR.append((s.path,t,s.headers['authorization']));s.odg({'url':U+('/?plus=hvala' if 'checkout' in s.path else '/?plus=1')})
+MAIL=[];PADA=[];U='http://localhost:8788';st=H.ThreadingHTTPServer(('localhost',0),St);threading.Thread(target=st.serve_forever,daemon=True).start()
+sv=subprocess.Popen(['node',str(K/'server/lokalno.mjs')],env={**os.environ,'DATABASE_URL':'postgresql://postgres@localhost/mreza?host=/tmp/pg&port=5433','SESSION_SECRET':'x'*40,'STRIPE_API':f'http://localhost:{st.server_port}','STRIPE_KEY':'sk_test_x','RESEND_API':f'http://localhost:{st.server_port}','RESEND_KEY':'re_x','POSTA_OD':'igra@primjer.hr','STRIPE_CIJENA':'price_x','STRIPE_WEBHOOK':'whsec_x','STRANICE':U});time.sleep(1.5)
 def kuka(tip,obj,tajna='whsec_x',t=None):
     b=json.dumps({'type':tip,'data':{'object':obj}});t=t or int(time.time());v=hmac.new(tajna.encode(),f'{t}.{b}'.encode(),hashlib.sha256).hexdigest()
     try: return urllib.request.urlopen(urllib.request.Request(U+'/api/stripe',b.encode(),{'content-type':'application/json','stripe-signature':f't={t},v1={v}'})).status
@@ -46,7 +49,19 @@ try:
         q("select stick(%s,(select player from album where user_id=%s limit 1),'serija')",u,u);assert q('select stickers from race where user_id=%s',u)[0]==1
         SUB['cancel_at_period_end']=True;assert kuka('customer.subscription.updated',SUB)==200 and q('select otkazan from plus')[0]
         SUB['status']='canceled';SUB['ended_at']=int(time.time())-5;assert kuka('customer.subscription.deleted',SUB)==200;otvori();p.click('#h-plus');p.wait_for_selector('.uspo');print('nakon isteka opet besplatno')
-        for f in ('plus_upisi','plus_kupac','ima_plus'):
+        # raskid: nova pretplata, dva koraka, potvrda, pa ponovljena izjava i istekli rok
+        SUB.update(id='sub_2',status='active',cancel_at_period_end=False,ended_at=None);S['subscription']='sub_2';assert kuka('checkout.session.completed',S)==200
+        otvori();p.click('#h-plus');p.wait_for_selector('#raskid');assert 'Raskid ugovora' in p.inner_text('#raskid');slika('raskid1');p.click('#raskid');p.fill('#ras [name=ime]','Ana Anić');p.fill('#ras [name=email]','krivo');p.click('#ras button');p.wait_for_function("document.querySelector('#ras [role=status]').textContent.includes('ispravan')");assert not MAIL and q('select count(*) from raskidi')[0]==0
+        slika('raskid2');assert 'Potvrditi raskid ugovora' in p.inner_text('#ras button');PADA.append(1);p.fill('#ras [name=email]','ana@primjer.hr');p.click('#ras button');p.wait_for_selector('#ras-ok');assert 'nije otišao' in p.inner_text('#ras-ok') and q('select otkazano,poslano from raskidi')==(True,False);PADA.clear()
+        assert ('/v1/subscriptions/sub_2','DELETE') in TR and not q('select vrijedi>now() from plus where user_id=%s',u)[0]
+        pm=p.evaluate("localStorage.getItem('mreza-pm')")
+        def ras(d):
+            try: return 200,json.load(urllib.request.urlopen(urllib.request.Request(U+'/api/plus_raskid',json.dumps(d).encode(),{'content-type':'application/json','x-pm':pm})))
+            except urllib.error.HTTPError as e: return e.code,json.load(e)
+        at=q('select at from raskidi');k,o=ras({'ime':'Ana Anić','kupnja':'Plus','email':'druga@primjer.hr'});assert k==200 and o['data']['poslano'] and MAIL[-1]['to']==['ana@primjer.hr'] and 'Izjava primljena' in MAIL[-1]['text'] and q('select at from raskidi')==at and sum(x[1]=='DELETE' for x in TR)==1
+        assert json.loads(q('select raskidi_popis()')[0])[0][0]=='Ana Anić';slika('raskid3');print('raskid: izjava, otkaz, potvrda, ponavljanje')
+        SUB.update(id='sub_3',status='active',ended_at=None,start_date=int(time.time())-20*86400);S['subscription']='sub_3';assert kuka('checkout.session.completed',S)==200;otvori();p.click('#h-plus');p.wait_for_selector('text=Plus je uključen');assert not p.query_selector('#raskid');assert ras({'ime':'Ana Anić','kupnja':'Plus','email':'a@b.hr'})==(400,{'error':'rok_raskida'});print('nakon roka nema raskida')
+        for f in ('raskid_upisi','raskid_stanje','raskidi_popis','plus_od','plus_upisi','plus_kupac','ima_plus'):
             r=urllib.request.Request(U+'/api/'+f,b'{}',{'content-type':'application/json'})
             try: urllib.request.urlopen(r);assert 0,f
             except urllib.error.HTTPError as e: assert e.code==404

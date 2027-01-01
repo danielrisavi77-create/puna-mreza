@@ -26,7 +26,8 @@ export async function racun(fn, req, upit, tko, sign, ip) {
     if (fn === 'pregled') {
       const a = createHash('sha256').update(String(b.kljuc || '')).digest(), c = Buffer.from(E.PREGLED || '', 'hex');
       if (c.length !== 32 || !timingSafeEqual(a, c)) return { b: { error: 'krivi_kljuc' }, s: 403 };
-      return { b: { data: JSON.parse(await upit('select public.pregled()', [])) }, s: 200 };
+      const d = JSON.parse(await upit('select public.pregled()', [])); d.raskidi = JSON.parse(await upit('select public.raskidi_popis()', []).catch(() => '[]'));
+      return { b: { data: d }, s: 200 };
     }
     const ua = req.headers.get('user-agent') || ''; if (!ua || BOT.test(ua) && !E.POSJET_TEST) return { b: { data: null }, s: 200 };
     const dan = new Date().toISOString().slice(0, 10); let iz = ''; try { iz = typeof b.izvor === 'string' ? b.izvor.toLowerCase().replace(/[^a-z0-9.čćđšž_-]/g, '').slice(0, 60) : ''; } catch {}
