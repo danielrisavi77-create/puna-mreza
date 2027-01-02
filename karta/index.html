@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><title>Osvoji Hrvatsku</title>
+<meta name="claude:search" content="Proba navijačke igre na 3D karti Hrvatske. Odabereš klub, napadneš županiju i brzim odgovorima o igračima HNL-a pomičeš granicu, a županija oblači dres kluba koji je drži. Noćni travnjak, dresovi i dim. Navijači u probi su izmišljeni.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1410">
+<style>
+@font-face{font-family:SS;src:url(ss.woff2);font-weight:1 1000;unicode-range:U+0-FF,U+2000-206F,U+20AC}@font-face{font-family:SS;src:url(ss-x.woff2);font-weight:1 1000;unicode-range:U+100-2BA}
+@font-face{font-family:SC;src:url(sc.woff2);font-weight:1 1000;unicode-range:U+0-FF,U+2000-206F,U+20AC}@font-face{font-family:SC;src:url(sc-x.woff2);font-weight:1 1000;unicode-range:U+100-2BA}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}body{margin:0;background:#0a1410;color:#fff;font:600 16px/1.35 SS,system-ui,sans-serif;overflow:hidden;color-scheme:dark;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:3px solid #ffc414;outline-offset:2px}h1,h2,p{margin:0}h1,h2,.v{font-family:SC,"Arial Narrow",sans-serif;font-weight:900;line-height:.92}
+#scena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#gore{position:fixed;inset:0 0 auto;padding:calc(12px + env(safe-area-inset-top)) 10px 34px;background:linear-gradient(#050b08f2 55%,#050b0800);pointer-events:none;text-align:center}#gore h1{font-size:clamp(38px,11vw,60px)}#gore p{font-size:14px;color:#dfe8e0;margin-top:3px}
+#stanje{display:flex;justify-content:center;gap:0 clamp(3px,1.6vw,12px);margin-top:7px}#stanje span{display:flex;align-items:center;gap:1px;font:900 22px/1 SC}#stanje .dre{width:clamp(22px,7vw,36px)}[data-m=igra] #stanje,[data-m=igra] #pod{display:none}[data-m=igra] #gore h1{font-size:26px}#stanje .ja{color:#ffc414}
+.dre{display:inline-block;width:34px;aspect-ratio:264/290;background:url(dres-n.webp) calc(var(--x)*16.6667%) calc(var(--y)*20%)/700% 600%}
+#dolje{position:fixed;inset:auto 0 0;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}#dolje>*{pointer-events:auto;max-width:540px;margin:auto}
+#javi{font:800 15px/1.2 SS;text-align:center;min-height:22px;margin-bottom:7px;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none!important}
+.pl{background:#f4efe0;color:#14201a;border-radius:10px;padding:14px 16px 16px;box-shadow:0 -6px 30px #0009}.pl h2{font-size:35px}.pl p{margin-top:5px}
+.b{display:block;width:100%;min-height:58px;border-radius:7px;padding:9px 16px 13px;font:900 29px/.95 SC;text-align:left;background:#232b33;color:#fff;box-shadow:inset 0 -5px 0 #0000004d}.b small{display:block;font:700 15px/1.2 SS;margin-top:4px}.b:active{transform:translateY(2px)}.b.z{background:#ffc414;color:#120d00}.red{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.red .b{font-size:24px}.jed{margin-top:12px}
+#klubovi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;margin-top:10px}#klubovi button{display:grid;justify-items:center;font:800 15px/1 SC;min-height:78px;align-content:start;gap:3px}#klubovi .dre{width:54px}
+.omj{display:grid;gap:7px;margin-top:10px}.omj div{display:grid;grid-template-columns:36px 1fr 52px;gap:8px;align-items:center}.omj .dre{width:36px;margin:-3px 0}.omj i.tr{height:14px;border-radius:3px;background:#14201a1c;overflow:hidden}.omj i.tr::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);box-shadow:inset 0 0 0 1px #0003}.omj b{font:900 25px/1 SC;text-align:right}
+.iks{position:absolute;right:8px;top:6px;width:44px;height:44px;font:700 32px/1 system-ui,sans-serif}.pl{position:relative}
+/* napad */
+#igra .gl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}#igra .gl b{font:900 50px/.8 SC}#igra .gl .hitno{color:#c3161b}#uze{height:20px;border-radius:4px;overflow:hidden;display:flex;box-shadow:inset 0 0 0 2px #14201a}#uze i{transition:width .3s}#uzet{display:flex;justify-content:space-between;font:800 14px/1.1 SS;margin-top:4px}
+#pit{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;margin:10px 0 12px;min-height:96px}#pit .dre{width:86px}#pit b{display:block;font:900 clamp(30px,9vw,40px)/.9 SC}#pit span{font-size:17px}#igra .red{margin:0}#igra .red .b{text-align:center;font-size:40px;min-height:74px}.je{background:#157a3c}.ne{background:#b3161a}#igra.dobro{box-shadow:0 0 0 5px #3fbf67,0 -6px 30px #0009}#igra.krivo{box-shadow:0 0 0 5px #e0332c,0 -6px 30px #0009}
+#naslov{position:fixed;inset:27% 10px auto;text-align:center;font:900 clamp(60px,19vw,120px)/.82 SC;text-shadow:0 4px 30px #000,0 0 3px #000;pointer-events:none;opacity:0;text-wrap:balance}#naslov.ide{animation:na 2.3s both}@keyframes na{0%{opacity:0;transform:scale(1.9) rotate(-5deg)}12%{opacity:1;transform:scale(1) rotate(-3deg)}80%{opacity:1;transform:scale(1.03) rotate(-3deg)}100%{opacity:0;transform:scale(1.03) translateY(-20px) rotate(-3deg)}}
+.plus{position:fixed;font:900 44px/1 SC;color:#ffc414;text-shadow:0 2px 10px #000;pointer-events:none;animation:pl .9s both}@keyframes pl{from{transform:translate(-50%,0) scale(.6)}25%{transform:translate(-50%,-22px) scale(1.15)}to{transform:translate(-50%,-80px);opacity:0}}
+#datum{position:fixed;inset:auto 0 24%;text-align:center;font:900 54px/1 SC;text-shadow:0 2px 20px #000;pointer-events:none}
+dialog{border:0;border-radius:10px;background:#f4efe0;color:#14201a;padding:14px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}dialog::backdrop{background:#030806d9}dialog img{width:100%;display:block;border-radius:5px}dialog .b{margin-top:10px}
+@media(min-width:900px){#dolje{inset:auto 0 0 auto;width:470px;padding:0 24px 24px}#dolje>*{margin:0 0 0}}
+@media(prefers-reduced-motion:reduce){#naslov.ide,.plus{animation-duration:1.2s;animation-timing-function:steps(1)}}
+</style></head><body>
+<canvas id="scena" aria-label="Karta Hrvatske s 21 županijom"></canvas>
+<div id="gore"><h1>Osvoji Hrvatsku</h1><p id="pod">Proba. Navijači su izmišljeni.</p><div id="stanje"></div></div>
+<div id="naslov" role="status"></div><div id="datum" hidden></div>
+<div id="dolje"><div id="javi">Učitavam kartu…</div>
+<div class="pl" id="odabir" hidden><h2>Za koga navijaš?</h2><div id="klubovi"></div></div>
+<div class="pl" id="dom" hidden><h2 id="d-n"></h2><p id="d-t"></p><button class="b z jed" id="bitka"></button><div class="red"><button class="b" id="film">Zadnjih 14 dana</button><button class="b" id="zovi">Pozovi navijače</button></div></div>
+<div class="pl" id="zup" hidden><button class="iks" id="zatvori" aria-label="Zatvori">×</button><h2 id="z-n"></h2><p id="z-t"></p><div class="omj" id="z-o"></div><button class="b z jed" id="napad"></button></div>
+<div class="pl" id="igra" hidden><div class="gl"><b id="sat" role="timer">45</b><div><div id="uze"><i></i><i></i></div><div id="uzet"><span></span><span></span></div></div><b id="bod">0</b></div><div id="pit"><i class="dre"></i><div><b></b><span></span></div></div><div class="red"><button class="b ne" id="ne">Nije</button><button class="b je" id="je">Je</button></div></div>
+<div class="pl" id="kraj" hidden><h2 id="k-n"></h2><p id="k-t"></p><button class="b z jed" id="k-z">Pozovi navijače</button><div class="red"><button class="b" id="k-j">Napadni opet</button><button class="b" id="k-k">Na kartu</button></div></div></div>
+<dialog id="dij"><img id="slika" alt="Karta za dijeljenje"><p id="tekst" style="margin-top:10px"></p><button class="b z" id="kop">Kopiraj poruku</button><button class="b" id="dij-x">Zatvori</button></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="karta.js"></script></body></html>
