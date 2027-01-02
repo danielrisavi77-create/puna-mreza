@@ -78,7 +78,7 @@ function board(type,date=zagreb()){
 }
 function kartica(c,p,hit){
  const k=el('div',p.name);k.className='kar'
- k.style.setProperty('--n',Math.max(...p.name.split(/[ -]/).map(w=>w.length)))
+ k.style.setProperty('--n',Math.max(p.name.length/1.8,...p.name.split(/[ -]/).map(w=>w.length)))
  if(hit){const [a,b]=c.col.id in dresovi?({447:['#c8102e','#1b3f94'],419:['#1450c8','#fff'],144:['#58b4e8','#fff'],327:['#2456b8','#fff'],11194:['#1f4fb0','#fff'],2362:['#2a62c9','#fff'],999:['#f2c51d','#12743a'],599:['#1d56b5','#fff'],24575:['#d92027','#111'],11083:['#2247c9','#d92027']})[c.col.id]:c.col.id?boje(c.col):['#157a3c','#ffc414'];k.style.setProperty('--a',a);k.style.setProperty('--b',b===a?'#fff':b);k.append(el('small',p.year))}
  return k
 }
