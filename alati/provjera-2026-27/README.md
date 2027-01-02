@@ -1,6 +1,6 @@
 # Sezona 2026/27 • 20. prosinca 2026.
 
-Ugrađena je proširena inačica s 300 igrača. Tablice dopune.csv i klubovi.csv dokumentiraju pregled prije tri dodatna ispravka. Strojno čitljivi izvori su u `test/dopune_2026_27.json`. [Izvorna revizija](https://github.com/danielrisavi77-create/puna-mreza/commit/0a3b6a6d002f4d105dd0dcc7dac902af1c23b6fb).
+Album sada sadrži 301 igrača. Tablice dopune.csv i klubovi.csv dokumentiraju pregled prije tri dodatna ispravka. Strojno čitljivi izvori su u `test/dopune_2026_27.json`. [Izvorna revizija](https://github.com/danielrisavi77-create/puna-mreza/commit/0a3b6a6d002f4d105dd0dcc7dac902af1c23b6fb).
 
 Iz korijena pokreni `python3 alati/izvori/sezona4.py`, zatim `python3 test/test_sezona_dopune.py`. Test se odnosi na ovaj presjek i pri promjeni kola treba osvježiti očekivane vrijednosti. Prije objave pripremi obje stranice i SQL prema uputama u korijenu. Ključevi lokalnih sličica sele se pri pokretanju igre.
 
@@ -25,7 +25,7 @@ Uspoređeni su ime, broj dresa, nastupi, golovi, asistencije, kartoni i minute z
 - Kompaktna povijest zadržava svih 12 veza kod kojih Sportnet prikazuje samo nula nastupa. Sve su označene u tablici. Izvorni uvjet glasi „prije je bio u klubu”. Članstvo se iz tih redaka ne može tumačiti kao dokaz da je igrač odigrao utakmicu.
 - [Karlo Sentić](https://semafor.hns.family/igraci/196594/karlo-sentic/) igrao je za Varaždin u drugom rangu. To je zabilježeno u pregledu. Opseg povijesti iz postojećeg generatora nije proširen na sve niže lige. Posudbe, juniori, druge momčadi i kasnije objave o transferima sami po sebi ne daju dodatni klub u polju 13.
 - Tri profila pokazuju drukčiju minutažu od popisa momčadi. Duje Reić ima 69 prema 65 minuta, Marko Vešović 591 prema 557, Ljuban Crepulja 1.187 prema 1.185. Zadržane su vrijednosti popisa momčadi, kao u izvornom uvozu.
-- **Filip Kutleša** je dodatni kandidat izvan 300 igrača. Na [popisu Slaven Belupa](https://sportnet.hr/nogomet/klubovi/slavenbelupo/?p=igraci&sID=37) nalazi se pod općim naslovom „Igrači” koji izvorna skripta preskače. [Sportnetov profil](https://sportnet.hr/nogomet/klubovi/slavenbelupo/?igracID=83018&sID=37) daje dva nastupa, 20 minuta i crveni karton. [Klub](https://nk-slaven-belupo.hr/novosti/vito-papac-18-i-filip-kutlesa-17-mladi-hrvatski-reprezentativci-potpisali-nove-ugovore-sa-slaven-belupom) ga opisuje kao obrambenog igrača. Nije dodan ni u jednu inačicu jer bi promijenio veličinu albuma.
+- **Filip Kutleša** je bio izostavljen iz prethodnog popisa od 300 igrača. Na [popisu Slaven Belupa](https://sportnet.hr/nogomet/klubovi/slavenbelupo/?p=igraci&sID=37) nalazi se pod općim naslovom „Igrači” koji izvorna skripta preskače. [Sportnetov profil](https://sportnet.hr/nogomet/klubovi/slavenbelupo/?igracID=83018&sID=37) daje dva nastupa, 20 minuta i crveni karton. [Klub](https://nk-slaven-belupo.hr/novosti/vito-papac-18-i-filip-kutlesa-17-mladi-hrvatski-reprezentativci-potpisali-nove-ugovore-sa-slaven-belupom) ga opisuje kao obrambenog igrača. Uključen je kao 301. igrač nakon provjere. Ovaj dodatak nije u izvornom CSV presjeku. Uvoz sada obrađuje i opću rubriku. Ako igrač s nastupom nema poznatu poziciju, uvoz se prekida prije upisa i prijavljuje klub, ID i ime za provjeru.
 
 ## Dvije dodatne godine u proširenoj inačici
 

@@ -4,7 +4,7 @@
 
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
-- Album i utrka (krajnji cilj): tko će prvi skupiti svih 4131 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
+- Album i utrka (krajnji cilj): tko će prvi skupiti svih 4166 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
 - Serija (glavni mod): 25 sekundi po sličici i tri života, koliko puta dnevno želiš. Promašaj ili istek vremena uzima život, a popunjena mreža vraća jedan i donosi novu, težu, kasnije i s desetljećima rođenja.
 - Dvoboj: tri sličice u nizu, 30 sekundi po potezu. Rjeđa sličica prelijepi protivnikovu, zlatna je zaštićena. Preko linka, na jednom mobitelu ili protiv računala.
 - Današnja mreža: ista za sve, 12 pokušaja, niz, lige i ljestvica navijača.
@@ -13,7 +13,13 @@ Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koj
 - Statistika: točnost, forma, brzina, znanje po klubovima, album po razdobljima, kalendar i dvoboji. Nakon serije i današnje mreže usporedba sa svim igračima (otvara se od pet drugih igrača). Zbrojevi su u `dnevno`, `znanje` i `dvoboji`, slike s izmišljenim igračima radi `test/slike_statistike.py`.
 - Dijeljenje: slika mreže, dvoboja ili albuma i link s izazovom.
 
-Rijetkost dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična, 4 do 11 rijetka, manje od 4 zlatna. Prag je na dva mjesta: `tier` u `alati/src.html` i `public.tier` u bazi.
+Razred sličice dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična, 4 do 11 rijetka, manje od 4 zlatna. Prag je na dva mjesta: `tier` u `alati/src.html` i `public.tier` u bazi.
+
+## Svjetska mreža
+
+[Trening 3 × 3](docs/svijet.html) s 53.016 igrača ima dva načina. Spoji poziciju s godištem ili s klubom za koji postoje potvrđene minute. Pokreni ga preko HTTP poslužitelja. Ovaj način ne mijenja album ni ligu. [Plan i izvori](PLAN.md) objašnjavaju ograničenja podataka.
+
+U dnevnoj mreži stvarna se učestalost vidi tek nakon završetka i uz najmanje 20 drugih završenih točnih odgovora na polju. Navijački derbi uspoređuje tjedne bodove.
 
 ## Pokretanje
 
