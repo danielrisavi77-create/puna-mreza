@@ -13,7 +13,7 @@ Igrač se računa jednom prema QID-u. Mora biti pretraživ i prihvaćen na barem
 | 3. Zajednički registar | [Javni presjek](docs/svijet.json) s brojem QID-a, imenom, godinom, pozicijom i Transfermarkt ID-jem. Lokalni adapter za Jedanaest povezuje 2.791 ID s izvornim grafom. | Ugraditi adapter u privatnu aplikaciju i provjeriti sporne veze prije objave. Izvorni graf ostaje privatan. |
 | 4. Stvarna rijetkost | Migracija 018 prikazuje udio istog odgovora među drugim završenim točnim odgovorima za to dnevno polje. Prag je 20 drugih odgovora. | Pokrenuti pilot na stvarnim partijama i mjeriti koliko polja prelazi prag. Trening ne šalje odgovore. |
 | 5. Navijački ratovi | Stalni parovi Dinamo – Hajduk i Rijeka – Osijek uz izbor protivnika, poziv i postojeći tjedni zbroj najboljih 11. | Provjeriti promjenu tjedna te dogovoriti sezonski poredak. |
-| 6. Održavanje | Provjera presjeka, pretraživosti, susreta, migracije ključeva i ponovne izgradnje. Uvoz odbija uklonjene i promijenjene identitete do pregleda. | Uvesti odobrenje novih snimki te automatsku obradu prigovora. Provjera postojećeg presjeka ne preuzima nove transfere. |
+| 6. Održavanje | Provjera presjeka, pretraživosti, susreta, migracije ključeva i ponovne izgradnje. Uvoz odbija uklonjene i promijenjene identitete do pregleda. | Uvesti odobrenje novih snimki te automatsku obradu prigovora. Ponedjeljkom se provjeravaju i godišta te pozicije u javnim profilima. Izvještaj ne mijenja podatke. |
 
 ### Izvori i rad s podacima
 

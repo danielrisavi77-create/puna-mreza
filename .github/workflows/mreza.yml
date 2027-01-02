@@ -19,3 +19,10 @@ jobs:
           node-version: 22
       - name: Registar, igrivost, godišta i sezona
         run: bash alati/provjeri.sh
+      - name: Lokalni poslužitelj i statičke datoteke
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node test/test_svijet_server.mjs
+      - name: Usporedi javni izvor i pripremi izvještaj
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 alati/prati.py >> "$GITHUB_STEP_SUMMARY"
