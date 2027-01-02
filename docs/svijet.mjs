@@ -5,9 +5,17 @@ export function index(data){
  return data.map(([id,name,year,pos,tm])=>({id,name,year,pos,tm,key:clean(name)}))
 }
 export function lookup(players,s){
+ if(/^Q[1-9]\d*$/i.test(s.trim()))return players.filter(p=>p.id===Number(s.trim().slice(1)))
  const key=clean(s)
  if(!key)return []
- return players.filter(p=>p.key.includes(key)).sort((a,b)=>Number(b.key===key)-Number(a.key===key)||Number(b.key.startsWith(key))-Number(a.key.startsWith(key))||a.id-b.id)
+ // Prvo točna imena, zatim prefiksi. Za prikaz je dovoljno 40 i signal za nastavak.
+ const exact=[],prefix=[],part=[]
+ for(const p of players){
+  if(p.key===key)exact.push(p)
+  else if(prefix.length<41&&p.key.startsWith(key))prefix.push(p)
+  else if(part.length<41&&p.key.includes(key))part.push(p)
+ }
+ return exact.concat(prefix,part).slice(0,41)
 }
 export function columns(clubs){
  return [...bands.map(([lo,hi],i)=>({label:i?lo+'–'+hi:'Do 1979.',test:p=>p.year>=lo&&p.year<=hi})),...clubs.map(([id,label,ids])=>{
