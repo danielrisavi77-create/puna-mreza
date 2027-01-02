@@ -43,6 +43,10 @@ dialog::backdrop{background:#000a}
 #list button{text-align:left}
 footer{font-size:.88rem;color:var(--muted)}
 @media(max-width:390px){main{padding:10px 9px 28px}section{padding:10px}#grid{gap:4px}#grid button{font-size:.74rem}}
+#choose{width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px}
+#chooseLabel{font-size:.87rem;color:var(--muted)}
+#meta{font-size:.85rem;color:var(--muted)}
+#score{display:flex;justify-content:space-between}
 </style>
 <script type="module" src="igra-svijet.mjs"></script>
 </head>
@@ -53,9 +57,11 @@ footer{font-size:.88rem;color:var(--muted)}
 <div class="eyebrow">Puna mreža · trening</div>
 <h1>Svjetska mreža</h1>
 
-<div id="score" aria-live="polite"></div>
+<div id="meta"></div><div id="score" aria-live="polite"></div>
 </header>
 <div class="actions"><button id="years" disabled>Godišta</button><button id="clubs" disabled>Klubovi</button></div>
+<label id="chooseLabel" hidden>Uključi klub u mrežu
+<select id="choose"><option value="">Nasumični klubovi</option></select></label>
 <p id="intro">Učitavam igrače…</p>
 <section aria-label="Igraća mreža">
 <h2>Odaberi polje</h2>
@@ -80,7 +86,7 @@ footer{font-size:.88rem;color:var(--muted)}
 </main>
 <dialog id="picker" aria-labelledby="question">
 <div class="dialog-head"><h2 id="question">Odaberi igrača</h2><button id="close" type="button" aria-label="Zatvori">Zatvori</button></div>
-<input id="query" type="search" placeholder="Pretraži igrače" aria-label="Ime igrača" autocomplete="off">
+<input id="query" type="search" placeholder="Ime, prezime ili QID" aria-label="Ime igrača" autocomplete="off">
 <div id="list"></div>
 </dialog>
 </body>

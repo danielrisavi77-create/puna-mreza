@@ -18,6 +18,9 @@ with sync_playwright() as pw:
         page.wait_for_selector('#grid button')
         for mode in ['years','clubs']:
             page.click('#'+mode)
+            if mode=='clubs':
+                page.select_option('#choose','419')
+                assert 'Dinamo Zagreb' in page.inner_text('#grid')
             assert page.locator('#grid button').count()==9
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             used=set()

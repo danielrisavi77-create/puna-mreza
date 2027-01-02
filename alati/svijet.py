@@ -17,7 +17,7 @@ def build(path):
     con.close()
     return [[q,n,y,next(iter(p)),t] for (q,n,y,t),p in sorted(records.items()) if len(p)==1]
 def audit(data):
-    if len(data)<50000:raise ValueError('Manje od 50.000 igrivih identiteta')
+    if len(data)<100000:raise ValueError('Manje od 100.000 igrivih identiteta')
     for idx in (0,4):
         if len(set(r[idx] for r in data))!=len(data):raise ValueError('Dvostruki identifikator')
     for q,n,y,p,t in data:
