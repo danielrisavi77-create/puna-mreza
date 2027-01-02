@@ -35,4 +35,18 @@ kind=lambda c:'b' if c>239 else 'p' if c<204 else 'g' if c<207 else 's' if c<209
 SK=sorted({k for x in SZ for k in x[2]})
 o+=['truncate public.sez_igraci, public.sez_par;','insert into public.sez_igraci (id, name, klubovi, ozn, nes) values',',\n'.join(f'({q(i)},{q(n)},{a_(k)},{a_(z)},{a_(w)})' for i,n,k,z,w in SZ)+';',
  'insert into public.sez_par (r, c, kind, n) values '+', '.join(f"({r},{c},'{kind(c)}',{n})" for r in SK for c in [*range(200,212),*(240+k for k in SK if k!=r)] for n in [sum(r in x[2] and c in x[3] for x in SZ)] if n)+';']
+# Dopune velikog albuma. Izvršiti nakon upisa novih igrača i prije brisanja starih.
+# Sačuvaj raniji datum i izvor koji ulazi u utrku ako postoje obje sličice.
+M=json.load(open('godine2026.json'))
+assert all(a not in P and b in P for a,b in M.items())
+v=','.join(f'({q(a)},{q(b)})' for a,b in M.items())
+o[5]=o[5][:-1]+' and id not in ('+','.join(q(a) for a in M)+');'
+o[4:4]=[
+ "insert into public.album as a (user_id, player, at, src) select s.user_id, m.novi, s.at, s.src from public.album s join (values "+v+") m(stari,novi) on s.player=m.stari join public.players p on p.id=m.novi on conflict (user_id,player) do update set at=least(a.at,excluded.at), src=case when a.src in ('plus','paket') and excluded.src not in ('plus','paket') then excluded.src else a.src end;",
+ "delete from public.album a using (values "+v+") m(stari,novi) where a.player=m.stari and exists (select 1 from public.players p where p.id=m.novi);",
+ "update public.players p set alb=false where p.id in (select stari from (values "+v+") m(stari,novi));"
+]
+# Ponovni izračun uključuje i korisnike kojima je nakon spajanja ostalo nula sličica.
+o += ["update public.players set alb=false where id in ("+','.join(q(a) for a in M)+");",
+      "update public.race r set stickers=0 where stickers<>0 and not exists(select 1 from public.album a where a.user_id=r.user_id and a.src not in ('plus','paket'));"]
 open('../db/seed.sql','w').write('\n'.join(o)+'\n');print(len(P),'igrača',len(G),'mreža')

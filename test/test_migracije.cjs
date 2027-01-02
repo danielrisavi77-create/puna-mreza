@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const path=require('node:path');
+const base=path.join(__dirname,'..','alati');
+const map=JSON.parse(fs.readFileSync(path.join(base,'godine2026.json'),'utf8'));
+const src=fs.readFileSync(path.join(base,'src.html'),'utf8');
+const block=src.slice(src.indexOf(' // Dopune godina velikog albuma.'),src.indexOf(' if(s&&s.v===2)S='));
+const [a,b]=Object.entries(map)[0];
+const s={al:{[a]:1,[b]:2},d:{a:{f:[a]}},pr:{},g:{}};
+vm.runInNewContext(block,{s,godineAlbuma:map,find:k=>k===b,MAPA:new Map()});
+assert.equal(s.al[b],2);assert.equal(a in s.al,false);assert.equal(s.d.a.f[0],b);
+vm.runInNewContext(block,{s,godineAlbuma:map,find:k=>k===b,MAPA:new Map()});
+assert.equal(s.al[b],2);console.log('Lokalna migracija i sudar OK');

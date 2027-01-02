@@ -2,12 +2,32 @@
 
 Stanje 2. siječnja 2027. Plan je podijeljen na izdanja koja se mogu provjeriti zasebno. Prvo izdanje povezuje pouzdane podatke, usporedbu odgovora nakon igre i poziv na tjedni derbi. Preporučeni slijed je 1, 2 i 4 usporedno, 3 prije javnog pilota, zatim 5–10 prema rezultatima pilota.
 
-## Što već postoji
+## Izdanje Svjetska mreža • šest prioriteta
+
+Igrač se računa jednom prema QID-u. Mora biti pretraživ i prihvaćen na barem jednom polju mreže koju generator može ponuditi. Za svaki presjek postoje najmanje petorica kandidata. [Test igrivosti](test/test_svijet.mjs) koristi isti odabir polja i provjeru odgovora kao [igra](docs/svijet.html). Trening je odvojen od natjecateljskog albuma.
+
+| Prioritet | Isporučeno u kodu | Sljedeća provjera |
+|---|---|---|
+| 1. Karijere | Od 53.645 uspoređenih identiteta njih 53.016 ima jednoznačnu glavnu poziciju. Godišta pokrivaju svih 53.016. Za 24 kluba potvrđeno je 5.005 veza za 3.655 igrača s minutama. | Pregledati 579 neslaganja pozicija i 50 praznih profila. Uključivati nove klubove tek uz sportsku evidenciju. |
+| 2. Hrvatska povijest | [40 dopuna godina](alati/godine2026.csv) i prijenos sličica. Album raste s 4.131 na 4.166 dostupnih sličica. Sezona ima 301 igrača. | Preostale 1.952 godine provjeravati po klubu i sezoni. Prvo razriješiti imenjake. |
+| 3. Zajednički registar | [Javni presjek](docs/svijet.json) s brojem QID-a, imenom, godinom, pozicijom i Transfermarkt ID-jem. Lokalni adapter za Jedanaest povezuje 2.791 ID s izvornim grafom. | Ugraditi adapter u privatnu aplikaciju i provjeriti sporne veze prije objave. Izvorni graf ostaje privatan. |
+| 4. Stvarna rijetkost | Migracija 018 prikazuje udio istog odgovora među drugim završenim točnim odgovorima za to dnevno polje. Prag je 20 drugih odgovora. | Pokrenuti pilot na stvarnim partijama i mjeriti koliko polja prelazi prag. Trening ne šalje odgovore. |
+| 5. Navijački ratovi | Stalni parovi Dinamo – Hajduk i Rijeka – Osijek uz izbor protivnika, poziv i postojeći tjedni zbroj najboljih 11. | Provjeriti promjenu tjedna te dogovoriti sezonski poredak. |
+| 6. Održavanje | Provjera presjeka, pretraživosti, susreta, migracije ključeva i ponovne izgradnje. Uvoz odbija uklonjene i promijenjene identitete do pregleda. | Uvesti odobrenje novih snimki te automatsku obradu prigovora. Ponedjeljkom se provjeravaju i godišta te pozicije u javnim profilima. Izvještaj ne mijenja podatke. |
+
+### Izvori i rad s podacima
+
+- [Reep v0](https://github.com/withqwerty/reep) daje identitete i poveznice Wikidata. Podudaranje normaliziranog imena, cijelog datuma rođenja i Transfermarkt ID-a provjerava se prema [dcaribou](https://github.com/dcaribou/transfermarkt-datasets) ili [salimt](https://github.com/salimt/football-datasets). Ta dva skupa dijele izvor. Strojna provjera ne jamči potpunost.
+- Za klupske odgovore vrijede odigrane minute iz evidencije nastupa ili sezonskih statistika. Registracija i transfer sami nisu dovoljni. Dodatni izvor obuhvaća i starije sezone, primjerice Modrića u Tottenhamu.
+- Pokrenuti `bash alati/provjeri.sh` iz čistog repozitorija. Za lokalno osvježavanje koristiti `python3 alati/svijet.py --db nogomet.sqlite --write` te `python3 alati/klubovi_svijet.py karijere.sqlite player_performances.csv`. Provjeriti razlike prije predaje. Privatne baze ne spremati u repozitorij.
+- Na poslužitelju prije aktiviranja novih rezultata uskladiti migracije 018 i 019 te seed kroz `server/migriraj.mjs`. Posebno provjeriti aktivne serije, arhivske odgovore i rezervnu kopiju. Spajanje koda samo po sebi ne primjenjuje te migracije.
+
+## Polazište prije izdanja
 
 | Dio | Polazište u repozitoriju | Što zadržati |
 |---|---|---|
 | Podaci | [players.json](alati/players.json), [parovi.py](alati/parovi.py), [seed.py](alati/seed.py) | 6.184 zapisa, 4.131 dostupna sličica, 894 para kluba i uvjeta prema generatoru, 120 dnevnih mreža. Brojevi ovise o presjeku. |
-| Sezona | [pregled izvora](alati/provjera-2026-27/README.md), [generator](alati/izvori/sezona4.py) | 300 igrača na polaznoj reviziji bf0f6ef. Jedna sličica može vrijediti za dva kluba. Lokalni album koristi ime, godinu i klub. |
+| Sezona | [uvoz s Wikipedije](alati/izvori/sezona_wiki.py) | 315 igrača, bez podataka sa Sportneta. Jedna sličica može vrijediti za dva kluba. Lokalni album koristi ime, godinu i klub. |
 | Igra | [predložak](alati/src.html), [izgradnja](alati/build.py) | Serija, dnevna mreža, lov, dvoboj, sezona, album, medalje, statistika, dijeljenje i lokalna igra. HTML se generira iz predloška. |
 | Poslužitelj | [zajednički API](server/jezgra.mjs), [migracije](db/migrations), [poslužiteljski testovi](db/tests) | Anonimna igra, prijava, lige, prijave pogrešaka, nagrade, Plus, arhiva i pravo brisanja. Lokalni, Neon i Netlify ulaz koriste istu jezgru. |
 | Dosadašnja usporedba | [dnevna statistika](db/migrations/010_statistika.sql), [navijači](db/migrations/017_navijaci.sql) | Odgovori u picks, završetak u games, osobni rekordi u sez_naj. Rezultat kluba je zbroj najboljih 11 prihvatljivih osobnih rezultata tjedna. |
@@ -22,7 +42,7 @@ Broj jezičnih izdanja Wikipedije određuje razred povijesne sličice. U sezoni 
 - [ ] Uvesti trajni ID osobe, moguća druga imena i vezu s dosadašnjim ključem. Odvojiti registraciju, seniorski nastup, juniore, drugu momčad i posudbu. Za tvrdnju čuvati natjecanje, sezonu, klub, poveznicu, datum provjere i stupanj potvrde.
 - [ ] Razriješiti 12 veza s nula nastupa. Odvojiti uvjete „bio član” i „igrao za”. Provjeriti tri razlike u minutama iz tablice klubova. Provjeriti dopuštenja izvora prije automatiziranog prikupljanja, posebno nesklad popisa izvora u README-u i sezonskog uvoza.
 - [ ] Nad reports i missing_players dodati „Ospori odluku”, dokaz, status, zaštitu od ponavljanja i jednokratnu nadoknadu nakon odobrenja. Bez automatskog prihvaćanja po broju glasova.
-- [ ] Širiti prvo nedovoljno pokrivene sezone Dinama i Osijeka, zatim manje klubove, niže lige i dijasporu. Cilj od 50.000 identiteta uvjetovati dokazima i igrivošću. Mjeriti koliko novih igrača zaista ima barem jedno polje.
+- [ ] Širiti prvo nedovoljno pokrivene sezone Dinama i Osijeka, zatim manje klubove, niže lige i dijasporu. Zasebno mjeriti pokrivenost hrvatskih klubova i Svjetske mreže.
 
 **Uvjet prolaza.** Prvi presjek ima 301 jedinstvenu sličicu, nula nepoznatih godina i oznaka, Tarabu i Skoku u dva kluba bez dvostrukog brojanja. Sljedeći presjek mora imati objašnjenje svake razlike. Testirati imenjake, ponovni uvoz i povratak starog albuma.
 
