@@ -5,7 +5,7 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 URL='https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/players.csv.gz'
 def compare(stream):
-    players={str(t):(q,y,p) for q,n,y,p,t in json.loads((ROOT/'docs/svijet.json').read_text())}
+    players={str(t):(q,y,p) for q,n,y,p,t in json.loads((ROOT/'docs/svijet.json').read_text()) if t is not None}
     counts=Counter()
     changes=[]
     for r in csv.DictReader(stream):

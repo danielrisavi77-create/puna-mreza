@@ -9,7 +9,13 @@ for k,n,b in(('dinamo',12,9),('rijeka',4,11),('k23',2,14),('osijek',1,6)):
 try:
     with sync_playwright() as pw:
         b=pw.chromium.launch();er=[];c=b.new_context(viewport={'width':390,'height':844},permissions=['clipboard-read','clipboard-write']);p=c.new_page();p.on('pageerror',lambda e:er.append(str(e)));p.goto(U+'/?navijaj=hajduk',wait_until='domcontentloaded')
-        p.wait_for_selector('.nav .lr');assert p.locator('.nav .lr').count()==4 and 'Dinamo' in p.inner_text('.nav .lr >> nth=0');p.click('#z-klub');p.wait_for_selector('#nick');assert p.input_value('#klub')=='hajduk';p.fill('#nick','Mate');p.click('#lbody button:text-is("Spremi")');p.wait_for_selector('#z-go:visible')
+        p.wait_for_selector('.nav .lr');assert p.locator('.nav .lr').count()==4 and 'Dinamo' in p.inner_text('.nav .lr >> nth=0')
+        assert p.locator('.prvenstva summary').count()==2
+        for tab in p.locator('.prvenstva details').all():
+            tab.locator('summary').click()
+            assert 'Dinamo' in tab.locator('.plasman').first.inner_text()
+            tab.locator('summary').click()
+        p.click('#z-klub');p.wait_for_selector('#nick');assert p.input_value('#klub')=='hajduk';p.fill('#nick','Mate');p.click('#lbody button:text-is("Spremi")');p.wait_for_selector('#z-go:visible')
         p.click('#z-go');p.wait_for_selector('.cell');assert 'izvan' not in p.inner_text('#msg')
         for i in range(4):
             A.execute('select r,c,f from sez_runs where why is null');r,q,f=A.fetchone();x=next(x for x in SZ if r[i//3] in x[2] and q[i%3] in x[3] and x[0] not in f and sum(y[1]==x[1] for y in SZ)==1)

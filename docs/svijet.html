@@ -59,7 +59,7 @@ footer{font-size:.88rem;color:var(--muted)}
 
 <div id="meta"></div><div id="score" aria-live="polite"></div>
 </header>
-<div class="actions"><button id="years" disabled>Godišta</button><button id="clubs" disabled>Klubovi</button></div>
+<div class="actions"><button id="years" disabled>Godišta</button><button id="clubs" disabled>Klubovi</button><button id="hnl" disabled>HNL</button><button id="daily" disabled>Dnevni izazov</button></div>
 <label id="chooseLabel" hidden>Uključi klub u mrežu
 <select id="choose"><option value="">Nasumični klubovi</option></select></label>
 <p id="intro">Učitavam igrače…</p>
@@ -67,6 +67,8 @@ footer{font-size:.88rem;color:var(--muted)}
 <h2>Odaberi polje</h2>
 <div id="grid"></div>
 <div id="msg" role="status" aria-live="polite"></div>
+<div id="review"></div>
+<div id="share" hidden><a id="wa" target="_blank" rel="noopener noreferrer">Izazovi prijatelje na WhatsAppu</a> · <button id="copy">Kopiraj izazov</button></div>
 <div class="actions">
 <button id="give" disabled>Predajem se</button>
 <button id="next" disabled>Nova mreža</button>
@@ -78,10 +80,11 @@ footer{font-size:.88rem;color:var(--muted)}
 <div id="answers"></div>
 </section>
 <footer>
-<p>Trening bez ljestvice. Svaki igrač vrijedi jednom. Pozicija je preuzeta iz profila. Za klub se priznaju potvrđene minute u obuhvaćenim natjecanjima. Popis nije potpun.</p>
+<p>Trening bez ljestvice. Svaki igrač vrijedi jednom. Pozicija je preuzeta iz profila. Za klub se priznaju pozitivne minute ili dokumentiran seniorski ligaški nastup u HNL klubovima. Popis nije potpun.</p>
 <a href="https://github.com/withqwerty/reep" target="_blank" rel="noopener noreferrer">Reep</a> ·
 <a href="https://github.com/dcaribou/transfermarkt-datasets" target="_blank" rel="noopener noreferrer">dcaribou</a> ·
 <a href="https://github.com/salimt/football-datasets" target="_blank" rel="noopener noreferrer">salimt</a>
+ · <a href="https://en.wikipedia.org/wiki/Wikipedia:Copyrights">Wikipedija</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Izvori nastupa dostupni su nakon igre.
 </footer>
 </main>
 <dialog id="picker" aria-labelledby="question">

@@ -2,7 +2,34 @@
 
 Stanje 2. siječnja 2027. Plan je podijeljen na izdanja koja se mogu provjeriti zasebno. Prvo izdanje povezuje pouzdane podatke, usporedbu odgovora nakon igre i poziv na tjedni derbi. Preporučeni slijed je 1, 2 i 4 usporedno, 3 prije javnog pilota, zatim 5–10 prema rezultatima pilota.
 
-## Izdanje Svjetska mreža • šest prioriteta
+## HNL i svijet • pet prioriteta
+
+| Prioritet | Rezultat | Sljedeća provjera |
+|---|---|---|
+| 1. HNL | Svih deset klubova iz sezone 2026/27 ima barem pet kandidata na svakoj poziciji. Izbornik HNL dopušta odabir kluba. | Dopunjavati karijere po sezoni i klubu. Igrač iz kadra bez potvrđenog nastupa ne ulazi u odgovor. |
+| 2. Baza | 259.337 jedinstvenih QID-ova u igri po godištu. Klupski način koristi 22.530 igrača, 45.793 veze i 509 klubova. | Povećavati broj kandidata na rijetkim pozicijama. Zadržati test da drugi pogoci ne mogu iscrpiti sva rješenja. |
+| 3. Navijači | [Migracija 020](db/migrations/020_prvenstva.sql) i prikaz trenutačnog i prethodnog mjeseca i sezone. Ponedjeljak određuje razdoblje, prvi ponedjeljak u srpnju otvara sezonu. Zbrajaju se tjedni bodovi jedanaestorice, izjednačeni dijele mjesto. | Nakon primjene migracije provjeriti odgovor utrka na produkciji. Stara baza prikazuje tjedni derbi. |
+| 4. Dnevni izazov | Isti datum u Zagrebu daje istu HNL mrežu. Nakon završetka moguće je kopirati rezultat i podijeliti poveznicu preko WhatsAppa bez imena i rješenja. | Pratiti povratak prijatelja. Izazov je trening, ponavljanje je dopušteno. |
+| 5. Ospori odluku | Za promašaj se uspoređuje pozicija, godište ili zaseban zapis nastupa. Na zahtjev se otvara pripremljeni GitHub obrazac za javnu prijavu. | Ručno pregledati nove izvore prije promjene registra. Bez automatskog slanja i prepisivanja bodova. |
+
+### Obnova izdanja
+
+Polazna je revizija `66f8fe6`. Iz nje izdvojiti `docs/svijet.json` i `docs/klubovi-svijet.json` u direktorij `staro`. Lokalni ulazi uključuju Reep v0, dvije tablice za provjeru datuma, SQLite agregat nastupa i arhivu dokaza prvih 200 klubova. Zadržati ranije igrače i sve njihove veze. Pregledati razlike prije objave.
+
+```sh
+python3 alati/uvoz_reep.py staro/svijet.json people.csv izvoz player_profiles.csv players.csv.gz
+python3 alati/prosiri_klubove.py staro/svijet.json staro/klubovi-svijet.json karijere.sqlite klubovi
+python3 alati/sazmi_dokaze.py klubovi staro/dokazi.csv
+python3 alati/hnl_nastupi.py alati/hnl_clanci.json wiki hnl.json --preuzmi
+python3 alati/spoji_hnl.py klubovi hnl.json izvoz
+bash alati/provjeri.sh
+```
+
+Uvoz iz [Reepa](https://github.com/withqwerty/reep) daje 101.248 novih zapisa s datumom i pozicijom iz jednog registra. Izostavljeni su dvojbeni datumi, 1. siječnja, nejasna imena i podudaranja normaliziranih imena. Za 94.330 igrača bez Transfermarkt ID-a koristi se poveznica na Wikidatu. Točnost svih profila nije ručno potvrđena. Pozicije iz prethodnog izdanja ostaju sačuvane, uključujući 6.585 razlika prema razvrstavanju Reepa koje treba pregledati.
+
+Za HNL su izdvojena 352 zapisa o nastupima iz [182 članka](alati/hnl_clanci.json) engleske Wikipedije. Podaci su sažeti i povezani s QID-ovima. Autori i povijest dostupni su preko revizija u [dokazima](docs/dokazi-svijet.json). Prerađeni zapisi Wikipedije dostupni su pod [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Potrebni su lxml i curl. Za ponavljanje s istim snimkama izostaviti opciju za preuzimanje. Podaci dcaribou i stariji dokazi opisani su niže. Za svaki par čuva se najmanje jedan dokaz, ne nužno čitava karijera.
+
+## Prethodno izdanje Svjetske mreže • šest prioriteta
 
 Igrač se računa jednom prema QID-u. Mora biti pretraživ i prihvaćen na barem jednom polju mreže koju generator može ponuditi. Za svaki presjek postoje najmanje petorica kandidata. [Test igrivosti](test/test_svijet.mjs) koristi isti odabir polja i provjeru odgovora kao [igra](docs/svijet.html). Trening je odvojen od natjecateljskog albuma.
 
