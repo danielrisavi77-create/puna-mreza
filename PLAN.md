@@ -27,7 +27,7 @@ Igrač se računa jednom prema QID-u. Mora biti pretraživ i prihvaćen na barem
 | Dio | Polazište u repozitoriju | Što zadržati |
 |---|---|---|
 | Podaci | [players.json](alati/players.json), [parovi.py](alati/parovi.py), [seed.py](alati/seed.py) | 6.184 zapisa, 4.131 dostupna sličica, 894 para kluba i uvjeta prema generatoru, 120 dnevnih mreža. Brojevi ovise o presjeku. |
-| Sezona | [pregled izvora](alati/provjera-2026-27/README.md), [generator](alati/izvori/sezona4.py) | 300 igrača na polaznoj reviziji bf0f6ef. Jedna sličica može vrijediti za dva kluba. Lokalni album koristi ime, godinu i klub. |
+| Sezona | [uvoz s Wikipedije](alati/izvori/sezona_wiki.py) | 315 igrača, bez podataka sa Sportneta. Jedna sličica može vrijediti za dva kluba. Lokalni album koristi ime, godinu i klub. |
 | Igra | [predložak](alati/src.html), [izgradnja](alati/build.py) | Serija, dnevna mreža, lov, dvoboj, sezona, album, medalje, statistika, dijeljenje i lokalna igra. HTML se generira iz predloška. |
 | Poslužitelj | [zajednički API](server/jezgra.mjs), [migracije](db/migrations), [poslužiteljski testovi](db/tests) | Anonimna igra, prijava, lige, prijave pogrešaka, nagrade, Plus, arhiva i pravo brisanja. Lokalni, Neon i Netlify ulaz koriste istu jezgru. |
 | Dosadašnja usporedba | [dnevna statistika](db/migrations/010_statistika.sql), [navijači](db/migrations/017_navijaci.sql) | Odgovori u picks, završetak u games, osobni rekordi u sez_naj. Rezultat kluba je zbroj najboljih 11 prihvatljivih osobnih rezultata tjedna. |

@@ -1,536 +1,317 @@
 [
 {
-"id": 19680,
-"god": 1992,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.com/diego-zivulic/profil/spieler/148545"
-},
-{
-"id": 22166,
-"god": 1993,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.co.uk/jakov-puljic/profil/spieler/217751"
-},
-{
-"id": 30847,
+"ime": "Fran Brodić",
 "god": 1997,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Fran_Brodić"
 },
 {
-"id": 32155,
+"ime": "Slavko Bralić",
 "god": 1992,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Slavko_Bralić"
 },
 {
-"id": 36634,
+"ime": "Marko Vešović",
 "god": 1991,
-"drz": "MNE",
 "izvor": "https://en.wikipedia.org/wiki/Marko_Vešović"
 },
 {
-"id": 40886,
-"god": 1997,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.com/ivan-mamut/profil/spieler/446996/"
-},
-{
-"id": 47832,
+"ime": "Renato Josipović",
 "god": 2001,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Renato_Josipović"
 },
 {
-"id": 47974,
+"ime": "Karlo Sentić",
 "god": 2001,
-"drz": "CRO",
 "izvor": "https://nk-slaven-belupo.hr/ekipa/slaven-belupo-igraci/333-karlo-sentic"
 },
 {
-"id": 47989,
+"ime": "Itsuki Urata",
 "god": 1997,
-"drz": "JPN",
 "izvor": "https://nk-slaven-belupo.hr/novosti/seniori/itsuki-urata-29-godisnji-lijevi-bek-iz-japana-novi-je-igrac-slaven-belupa"
 },
 {
-"id": 49109,
+"ime": "Lukas Kačavenda",
 "god": 2003,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.com/ivan-saranic/profil/spieler/665274"
-},
-{
-"id": 49716,
-"god": 2001,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.us/roko-jurisic/profil/spieler/570721"
-},
-{
-"id": 50236,
-"god": 2003,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Lukas_Kačavenda"
 },
 {
-"id": 50949,
+"ime": "Ivan Ćubelić",
 "god": 2003,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/203998/ivan-cubelic/"
 },
 {
-"id": 52739,
+"ime": "Ivan Cvijanović",
 "god": 2003,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/177868/ivan-cvijanovic/"
 },
 {
-"id": 52743,
+"ime": "Marin Šotiček",
 "god": 2004,
-"drz": "USA",
-"izvor": "https://www.transfermarkt.co.uk/rokas-pukstas/profil/spieler/887816"
-},
-{
-"id": 54619,
-"god": 2004,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.com/gabriel-rukavina/profil/spieler/743567"
-},
-{
-"id": 54623,
-"god": 2004,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Marin_Šotiček"
 },
 {
-"id": 54626,
+"ime": "Ognjen Bakić",
 "god": 2003,
-"drz": "MNE",
 "izvor": "https://en.wikipedia.org/wiki/Ognjen_Bakić"
 },
 {
-"id": 54910,
+"ime": "Oleksandr Petrusenko",
 "god": 1998,
-"drz": "UKR",
 "izvor": "https://en.wikipedia.org/wiki/Oleksandr_Petrusenko"
 },
 {
-"id": 59421,
+"ime": "Domagoj Bukvić",
 "god": 2002,
-"drz": "BIH",
-"izvor": "https://www.transfermarkt.co.uk/nail-omerovic/profil/spieler/797824"
-},
-{
-"id": 59422,
-"god": 2002,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Domagoj_Bukvić"
 },
 {
-"id": 62884,
+"ime": "Niko Kristian Sigur",
 "god": 2003,
-"drz": "CAN",
 "izvor": "https://hns.team/vijesti/28196/sigur-odlucio-promijeniti-nogometno-drzavljanstvo/"
 },
 {
-"id": 65030,
+"ime": "Lenny Ilečić",
 "god": 2004,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/213162/lenny-ilecic/"
 },
 {
-"id": 65053,
+"ime": "Feta Fetai",
 "god": 2005,
-"drz": "ALB",
 "izvor": "https://semafor.hns.family/igraci/1191578/feta-fetai/"
 },
 {
-"id": 65153,
+"ime": "Šimun Mikolčić",
 "god": 2004,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/212225/simun-mikolcic/"
 },
 {
-"id": 65310,
+"ime": "Toni Kolega",
 "god": 1998,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/178878/toni-kolega/"
 },
 {
-"id": 65312,
+"ime": "Tino Jukić",
 "god": 2001,
-"drz": "CRO",
 "izvor": "https://nklokomotiva.hr/team/tino-jukic/"
 },
 {
-"id": 65937,
-"god": 2003,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.co.uk/gabriel-vidovic/profil/spieler/604327"
-},
-{
-"id": 66519,
+"ime": "Vito Čaić",
 "god": 2005,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/219803/vito-caic/"
 },
 {
-"id": 68292,
+"ime": "Dukan Ahmeti",
 "god": 2007,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Dukan_Ahmeti"
 },
 {
-"id": 68389,
-"god": 0,
-"drz": "CRO",
-"izvor": "https://ca.soccerway.com/player/utrobicic-ante/2amMes6B/"
-},
-{
-"id": 68841,
+"ime": "Hamza Jaganjac",
 "god": 2004,
-"drz": "BIH",
 "izvor": "https://en.wikipedia.org/wiki/Hamza_Jaganjac"
 },
 {
-"id": 69745,
-"god": 2008,
-"drz": "CRO",
-"izvor": "https://sportnet.hr/nogomet/klubovi/istra1961/?igracID=69745&sID=34"
-},
-{
-"id": 70194,
+"ime": "Ante Sušak",
 "god": 2006,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/396993/ante-susak/"
 },
 {
-"id": 70669,
+"ime": "Igor Vekić",
 "god": 1998,
-"drz": "SVN",
 "izvor": "https://en.wikipedia.org/wiki/Igor_Vekić"
 },
 {
-"id": 71008,
+"ime": "Niko Farkaš",
 "god": 2006,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Niko_Farkaš"
 },
 {
-"id": 71009,
+"ime": "Ivano Kolarik",
 "god": 2007,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/365085/ivano-kolarik/"
 },
 {
-"id": 71103,
-"god": 2004,
-"drz": "CRO",
-"izvor": "https://www.transfermarkt.us/mirko-susak/profil/spieler/1045530"
-},
-{
-"id": 71433,
+"ime": "Emin Hasić",
 "god": 2003,
-"drz": "SWE",
 "izvor": "https://en.wikipedia.org/wiki/Emin_Hasić"
 },
 {
-"id": 71660,
-"god": 2007,
-"drz": "",
-"izvor": "https://hr.soccerway.com/igrac/baric-ivan/fw6QkQ23"
-},
-{
-"id": 72098,
+"ime": "Arnel Jakupović",
 "god": 1998,
-"drz": "AUT",
 "izvor": "https://nk-osijek.hr/vijesti/35526/potpisali-smo-i-arnela-jakupovica/"
 },
 {
-"id": 74967,
+"ime": "Stipe Ukich",
 "god": 2007,
-"drz": "NZL",
 "izvor": "https://semafor.hns.family/en/players/1219774/stipe-josip-ukich/"
 },
 {
-"id": 75210,
-"god": 2007,
-"drz": "",
-"izvor": "https://hr.soccerway.com/igrac/subotic-matija/AkE9RxuJ"
-},
-{
-"id": 80314,
+"ime": "Mohamed Nasraoui",
 "god": 2002,
-"drz": "TUN",
 "izvor": "https://en.wikipedia.org/wiki/Mohamed_Nasraoui"
 },
 {
-"id": 80422,
+"ime": "Aleks Stojaković",
 "god": 2004,
-"drz": "SVN",
 "izvor": "https://en.wikipedia.org/wiki/Aleks_Stojaković"
 },
 {
-"id": 80427,
+"ime": "Dominik Celija",
 "god": 2006,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/229885/dominik-celija/"
 },
 {
-"id": 80430,
+"ime": "Stjepan Kučiš",
 "god": 2006,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/233404/stjepan-kucis/"
 },
 {
-"id": 80433,
+"ime": "Miha Zajc",
 "god": 1994,
-"drz": "SVN",
 "izvor": "https://en.wikipedia.org/wiki/Miha_Zajc"
 },
 {
-"id": 80660,
+"ime": "Niko Šepić",
 "god": 2006,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/en/players/380812/niko-sepic/"
 },
 {
-"id": 80702,
+"ime": "Ivan Žutić",
 "god": 2000,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/170230/ivan-zutic/"
 },
 {
-"id": 80704,
+"ime": "Ivan Đorić",
 "god": 1995,
-"drz": "SRB",
 "izvor": "https://en.wikipedia.org/wiki/Ivan_Đorić"
 },
 {
-"id": 80707,
+"ime": "Luka Popović",
 "god": 2005,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/1111182/luka-popovic/"
 },
 {
-"id": 80708,
-"god": 1998,
-"drz": "POR",
-"izvor": "https://fbref.com/en/players/0279f377/matchlogs/2026-2027/summary/Xavier-Fernandes-Match-Logs"
-},
-{
-"id": 81017,
-"god": 2008,
-"drz": "CRO",
-"izvor": "https://fbref.com/en/players/7bb75f2a/Gabriel-Jerecic"
-},
-{
-"id": 82237,
-"god": 2008,
-"drz": "",
-"izvor": "https://hr.soccerway.com/igrac/smiljanic-pavle/hlQ8n8ha"
-},
-{
-"id": 82596,
+"ime": "Gustavo Hidalgo Albarracin",
 "god": 2006,
-"drz": "ARG",
 "izvor": "https://en.wikipedia.org/wiki/Gustavo_Albarracín"
 },
 {
-"id": 82597,
+"ime": "Jona Ježić",
 "god": 2008,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/377335/jona-jezic/"
 },
 {
-"id": 83004,
+"ime": "Adam Huram",
 "god": 2009,
-"drz": "UKR",
 "izvor": "https://en.wikipedia.org/wiki/Adam_Huram"
 },
 {
-"id": 83017,
+"ime": "Losika Ratshkudu",
 "god": 2006,
-"drz": "BOT",
 "izvor": "https://www.nk-slaven-belupo.hr/ekipa/slaven-belupo-igraci/338-losika-ratshukudu"
 },
 {
-"id": 83018,
-"god": 2009,
-"drz": "CRO",
-"izvor": "https://nk-slaven-belupo.hr/novosti/vito-papac-18-i-filip-kutlesa-17-mladi-hrvatski-reprezentativci-potpisali-nove-ugovore-sa-slaven-belupom"
-},
-{
-"id": 83302,
+"ime": "Hadji Issa Moustapha",
 "god": 2003,
-"drz": "CMR",
 "izvor": "https://semafor.hns.family/igraci/1234769/hadji-issa-moustapha/"
 },
 {
-"id": 83305,
+"ime": "Roko Gabrić",
 "god": 2007,
-"drz": "CRO",
 "izvor": "https://hajduk.hr/eng/first-team/roko-gabric/3"
 },
 {
-"id": 83393,
+"ime": "David Kalem",
 "god": 2008,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/388977/david-kalem/"
 },
 {
-"id": 83488,
+"ime": "Ante Pripuz Špekuljuk",
 "god": 2008,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/397515/ante-pripuz-spekuljuk/"
 },
 {
-"id": 83495,
+"ime": "Stipe Duvnjak",
 "god": 2008,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/390336/stipe-duvnjak/"
 },
 {
-"id": 83501,
+"ime": "Vid Seitz",
 "god": 2009,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/en/players/397816/vid-seitz/"
 },
 {
-"id": 85054,
+"ime": "Arnor Gauti Jonsson",
 "god": 2002,
-"drz": "ISL",
 "izvor": "https://www.nk-slaven-belupo.hr/ekipa/slaven-belupo-igraci/342-arnor-gauti-jonsson"
 },
 {
-"id": 85057,
-"god": 2005,
-"drz": "",
-"izvor": "https://www.livesport.com/player/dardan-morina/G0zJI2LQ/"
-},
-{
-"id": 85058,
+"ime": "Rodrigo Souza Kayke",
 "god": 2007,
-"drz": "BRA",
 "izvor": "https://semafor.hns.family/igraci/1233963/kayke-rodrigo-souza-de-abreu/"
 },
 {
-"id": 85060,
+"ime": "Mutari Momoh",
 "god": 2008,
-"drz": "NGA",
 "izvor": "https://semafor.hns.family/en/players/1233364/mutari-momoh/"
 },
 {
-"id": 85061,
+"ime": "Matija Kablar",
 "god": 2008,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/388015/matija-kablar/"
 },
 {
-"id": 85062,
+"ime": "Daouda Doumbia",
 "god": 2002,
-"drz": "MLI",
 "izvor": "https://en.wikipedia.org/wiki/Daouda_Doumbia"
 },
 {
-"id": 85064,
+"ime": "Kevin Čustović",
 "god": 2000,
-"drz": "SWE",
 "izvor": "https://semafor.hns.family/igraci/1236723/kevin-custovic/"
 },
 {
-"id": 85066,
+"ime": "Juraj Frigan",
 "god": 2009,
-"drz": "CRO",
 "izvor": "https://en.wikipedia.org/wiki/Juraj_Frigan"
 },
 {
-"id": 85068,
+"ime": "Patrik Mijić",
 "god": 1998,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/en/players/132268/patrik-mijic/"
 },
 {
-"id": 85069,
-"god": 2004,
-"drz": "FRA",
-"izvor": "https://www.transfermarkt.com/keenan-carole/profil/spieler/805888"
-},
-{
-"id": 85070,
+"ime": "Luka Posavec",
 "god": 2009,
-"drz": "CRO",
 "izvor": "https://nk-osijek.hr/en/players/luka-posavec-425013/"
 },
 {
-"id": 85071,
-"god": 2005,
-"drz": "BIH",
-"izvor": "https://www.sofascore.com/hr/football/player/senad-mustafic/1473107"
-},
-{
-"id": 85072,
+"ime": "Admir Ljatifi",
 "god": 2007,
-"drz": "MKD",
 "izvor": "https://semafor.hns.family/igraci/1223777/admir-ljatifi/"
 },
 {
-"id": 85073,
+"ime": "Balazs Bakti",
 "god": 2004,
-"drz": "HUN",
 "izvor": "https://en.wikipedia.org/wiki/Balázs_Bakti"
 },
 {
-"id": 85074,
+"ime": "Armando Leon",
 "god": 2000,
-"drz": "MEX",
 "izvor": "https://en.wikipedia.org/wiki/Armando_León"
 },
 {
-"id": 85075,
-"god": 2002,
-"drz": "",
-"izvor": "https://www.soccerway.com/player/balelo/8Y3B4FoL/transfers/"
-},
-{
-"id": 85077,
+"ime": "Filip Holjevac",
 "god": 2007,
-"drz": "CRO",
 "izvor": "https://semafor.hns.family/igraci/381417/filip-holjevac/"
 },
 {
-"id": 85079,
+"ime": "Felipe Curcio",
 "god": 1993,
-"drz": "BRA",
 "izvor": "https://en.wikipedia.org/wiki/Felipe_Curcio"
 },
 {
-"id": 85080,
-"god": 2001,
-"drz": "CRO",
-"izvor": "https://fbref.com/en/players/f0be539e/Josip-Pejic"
-},
-{
-"id": 85081,
-"god": 1995,
-"drz": "SRB",
-"izvor": "https://fbref.com/en/players/6c581d16/matchlogs/2026-2027/summary/Stefan-Vukic-Match-Logs"
-},
-{
-"id": 85363,
-"god": 0,
-"drz": "CRO",
-"izvor": "https://www.fotmob.com/players/1838630/silvio-ivanisevic-dvornik"
-},
-{
-"id": 85428,
+"ime": "Kiril Kravcov",
 "god": 2002,
-"drz": "RUS",
 "izvor": "https://gnkdinamo.hr/en/news/kirill-kravtsov-novi-igrac-dinama"
-},
-{
-"id": 86399,
-"god": 0,
-"drz": "KGZ",
-"izvor": "https://www.flashscore.com/player/atabaev-erbol/G42R0c8D/"
 }
 ]

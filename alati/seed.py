@@ -28,8 +28,8 @@ o+=["update public.race r set stickers = x.n from (select user_id, count(*) n fr
  'insert into public.lov (r, c, kind, n) values',',\n'.join(f"({r},{c},'{vrsta(c)}',{n})" for r in KLUBOVI for a in [[p for p in PL if ima(p,r)]] for c in UVJETI if c!=r for n in [sum(1 for p in a if ima(p,c))] if n)+';',
  'update public.players set alb = id <> all (array['+','.join(q(k) for k in P if k not in dohvatljivi_)+']);']
 # ova sezona: uvjeti 200+ moraju biti isti kao popis SU u src.html (provjerava db/tests/test_navijaci.py)
-SU=[lambda x:x[4]==0,lambda x:x[4]==1,lambda x:x[4]==2,lambda x:x[4]==3,lambda x:x[7]>2,lambda x:not x[7],lambda x:x[8]>1,lambda x:x[11]==1,lambda x:x[11]==0,lambda x:x[1]>2004,lambda x:0<x[1]<1997,lambda x:x[9]>=1500]
-SZ=[(f'{x[0]}|{x[1]}|{x[3]}',x[0],[x[3],*x[13]],[200+i for i,g in enumerate(SU) if g(x)]+[240+k for k in x[12]],([207,208] if x[11]<0 else [])+([209,210] if not x[1] else [])) for x in json.load(open('sezona.json'))['igraci']]
+SU=[lambda x:x[4]==0,lambda x:x[4]==1,lambda x:x[4]==2,lambda x:x[4]==3,lambda x:0<x[5]<12,lambda x:x[5]>30,lambda x:x[6]==1,lambda x:x[8]==1,lambda x:x[8]==0,lambda x:x[1]>2004,lambda x:0<x[1]<1997,lambda x:x[7]==1]
+SZ=[(f'{x[0]}|{x[1]}|{x[3]}',x[0],[x[3],*x[10]],[200+i for i,g in enumerate(SU) if g(x)]+[240+k for k in x[9]],([204,205] if not x[5] else [])+([206] if x[6]<0 else [])+([211] if x[7]<0 else [])+([209,210] if not x[1] else [])) for x in json.load(open('sezona.json'))['igraci']]
 a_=lambda l:"'{"+','.join(map(str,l))+"}'"
 kind=lambda c:'b' if c>239 else 'p' if c<204 else 'g' if c<207 else 's' if c<209 else 'd' if c<211 else 'm'
 SK=sorted({k for x in SZ for k in x[2]})

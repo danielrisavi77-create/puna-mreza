@@ -132,7 +132,7 @@ Izvori (uzete su samo činjenice): Wikidata, kategorije engleske (preko DBpedije
 
 ### Ova sezona
 
-Podaci za `alati/sezona.json` (igrači HNL-a 2026/27 s barem jednim nastupom). Osvježavanje poslije kola: obriši predmemoriju `/tmp/sez`, pa u `alati/izvori` redom `sezona.py`, `sezona2.py` (Sportnet: nastupi, golovi, rođenje, karijera), `sezona3.py` (Wikipedija: državljanstvo), `sezona5.py` (dopune u `sezona_dopuna.json`), `sezona4.py` (slaže `sezona.json`), datum `stanje` u `sezona4.py` i `python3 alati/build.py`. Igra se cijela na uređaju i ne ulazi u utrku. Kad podatak fali, igra to kaže i ne oduzima život. Provjera: `test/test_sezona.py`.
+Podaci za `alati/sezona.json` dolaze samo s engleske Wikipedije (CC BY-SA 4.0): momčadi svih deset klubova, a sa stranica igrača godina rođenja, A reprezentacija, mlade momčadi i bivši klubovi. Pojedinačne godine iz objava klubova i HNS-a su u `sezona_dopuna.json`. Osvježavanje: obriši `/tmp/wiki`, pokreni `python3 alati/izvori/sezona_wiki.py`, pa u `alati` `seed.py` i `build.py`, i učitaj bazu. Do 2. siječnja 2027. podaci su bili sa Sportneta, čiji uvjeti to brane, pa su uklonjeni. Kad podatak fali, igra to kaže i ne oduzima život. Provjera: `test/test_sezona.py`.
 
 ### Ljestvica navijača
 
@@ -145,7 +145,7 @@ Provjera: `alati/izvori/sastavi.py` uspoređuje bazu sa sastavima svih utakmica,
 - Potpuno: Hajduk 1946. do danas (osim 1991/92); Dinamo 1946. do 1991.; Rijeka 1946. do danas osim 1948/49 i 1952. do 1955.; Osijek 1948. do 1991. osim 1952., 1952/53, 1975/76 i 1980/81. Vrijedi za prvenstvo, ne i za sve kup utakmice.
 - Djelomično: Dinamo od 1992. (sve sezone do 2008. u kojima je bio prvak potvrđene su sastavima prvaka), Osijek od 1992. do 2007., manji klubovi od 1992., svi klubovi prije 1941.
 
-Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu (calcio.com, worldfootball.net, Sportnet, Transfermarkt, FBref, hnl.hr i službene stranice klubova).
+Ne koriste se stranice čiji uvjeti brane prikupljanje ili komercijalnu uporabu (calcio.com, worldfootball.net, Sportnet, Transfermarkt, FBref, SofaScore, hnl.hr i službene stranice klubova).
 
 ## Sljedeće
 
