@@ -601,6 +601,61 @@ const NAVK=()=>{const k=new URLSearchParams(location.search).get('navijaj');retu
 const fix=o=>Object.fromEntries(Object.entries(o||{}).map(([k,g])=>[k,{...g,f:g.f.map(x=>x&&find(x)?x:null)}]));
 function boot(d){let s=d&&(d.v||d.g)?d:null,pz='';try{s??=JSON.parse(localStorage.getItem('mreza-2'))??JSON.parse(localStorage.getItem(KEY))}catch{}
  if(s&&s.v===2)S={...S,...s,d:fix(s.d),pr:fix(s.pr)};else if(s&&s.g)S.pr=fix(Object.assign({},s.g)); // stari spremljeni napredak
+ // Samo lokalni sezonski album 2026/27. Ne diraj veliki album ni nepoznate ključeve.
+ if(SEZ.ime==='2026/27' && S.sz && typeof S.sz==='object' && !Array.isArray(S.sz)){
+  const promjene={
+   "Ivan Ćubelić|0|2": "Ivan Ćubelić|2003|2",
+   "David Kalem|0|3": "David Kalem|2008|3",
+   "Ivano Kolarik|0|3": "Ivano Kolarik|2007|3",
+   "Luka Posavec|0|3": "Luka Posavec|2009|3",
+   "Nail Omerović|0|3": "Nail Omerović|2002|3",
+   "Roko Jurišić|0|3": "Roko Jurišić|2001|3",
+   "Senad Mustafić|0|3": "Senad Mustafić|2005|3",
+   "Admir Ljatifi|0|3": "Admir Ljatifi|2007|3",
+   "Jona Ježić|0|3": "Jona Ježić|2008|3",
+   "Vito Čaić|0|3": "Vito Čaić|2005|3",
+   "Šimun Mikolčić|0|3": "Šimun Mikolčić|2004|3",
+   "Arnel Jakupović|0|3": "Arnel Jakupović|1998|3",
+   "Feta Fetai|0|16": "Feta Fetai|2005|16",
+   "Rodrigo Souza Kayke|0|16": "Rodrigo Souza Kayke|2007|16",
+   "Arnor Gauti Jonsson|0|17": "Arnor Gauti Jonsson|2002|17",
+   "Dominik Celija|0|18": "Dominik Celija|2006|18",
+   "Mutari Momoh|0|18": "Mutari Momoh|2008|18",
+   "Niko Šepić|0|18": "Niko Šepić|2006|18",
+   "Raul Kumar|0|18": "Raul Kumar|2008|18",
+   "Matija Kablar|0|18": "Matija Kablar|2008|18",
+   "Stipe Ukich|0|18": "Stipe Ukich|2007|18",
+   "Hadji Issa Moustapha|0|28": "Hadji Issa Moustapha|2003|28",
+   "Ivan Cvijanović|0|28": "Ivan Cvijanović|2003|28",
+   "Kevin Čustović|0|28": "Kevin Čustović|2000|28",
+   "Stjepan Kučiš|0|28": "Stjepan Kučiš|2006|28",
+   "Keenan Carole|0|28": "Keenan Carole|2004|28",
+   "Patrik Mijić|0|28": "Patrik Mijić|1998|28",
+   "Filip Holjevac|0|64": "Filip Holjevac|2007|64",
+   "Stipe Duvnjak|0|64": "Stipe Duvnjak|2008|64",
+   "Ante Sušak|0|64": "Ante Sušak|2006|64",
+   "Ivan Žutić|0|64": "Ivan Žutić|2000|64",
+   "Ante Pripuz Špekuljuk|0|64": "Ante Pripuz Špekuljuk|2008|64",
+   "Diego Živulić|0|64": "Diego Živulić|1992|64",
+   "Luka Popović|0|64": "Luka Popović|2005|64",
+   "Toni Kolega|0|64": "Toni Kolega|1998|64",
+   "Vid Seitz|0|64": "Vid Seitz|2009|64",
+   "Xavier Cabrita Fernandez|0|64": "Xavier Cabrita Fernandez|1998|64",
+   "Josip Pejić|0|64": "Josip Pejić|2001|64",
+   "Lenny Ilečić|0|64": "Lenny Ilečić|2004|64",
+   "Stefan Vukić|0|64": "Stefan Vukić|1995|64",
+   "Dušan Vuković|2022|16": "Dušan Vuković|2002|16",
+   "Domagoj Bukvić|2002|3": "Domagoj Bukvić|2004|3"
+};
+  let promijenjeno=false;
+  for(const [stari,novi] of Object.entries(promjene)){
+   if(!Object.prototype.hasOwnProperty.call(S.sz,stari)||!find(novi)||find(stari))continue;
+   if(!Object.prototype.hasOwnProperty.call(S.sz,novi))S.sz[novi]=S.sz[stari];
+   delete S.sz[stari];
+   promijenjeno=true;
+  }
+  if(promijenjeno)save();
+ }
  if(!s?.al)for(const g of[...Object.values(S.d),...Object.values(S.pr)])for(const k of g.f)if(k)S.al[k]=0;
  S.mode='h';S.al=Object.fromEntries(Object.entries(S.al).filter(([k])=>find(k)));if(ONLINE){const h=/^#prijenos=([0-9a-f-]{36}\.[\w-]{43})$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname);if(h[1]!==PM&&confirm('Prebaciti ovaj album na uređaj? Album koji je sad ovdje bit će zamijenjen.'))setPM(h[1])}const q=new URLSearchParams(location.search),k=x=>(q.get(x)||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);inv=k('liga');pz=k('dvoboj');if(inv)S.mode='l';else if(NAVK())S.mode='z'}
  {const j=/^(Z?[a-z0-9]{1,8})\.(\d{1,2})\.(.{2,18})$/.exec(new URLSearchParams(location.search).get('je')||'');if(j&&(!ONLINE||j[1][0]==='Z')){JZ={kod:j[1],n:+j[2],i:j[3]};S.mode='j'}}

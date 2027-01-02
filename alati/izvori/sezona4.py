@@ -4,6 +4,18 @@ D=os.path.dirname(os.path.abspath(__file__))+'/..';P=json.load(open(D+'/sezona_s
 K={'Dinamo':1,'Hajduk':0,'Rijeka':2,'Osijek':3,'Lokomotiva':16,'Slaven Belupo':17,'Istra 1961':18,'Varaždin':23,'Gorica':28,'Rudeš':64};O=[]
 Z={}
 for r in sorted(P,key=lambda r:-r['nast']): Z.setdefault(r['id'],[]).append(r)
+# HNS i klubovi potvrđuju dvije pogrešne godine u ulaznim podacima.
+# Izvori i pravilo za Skoku nalaze se u provjera-2026-27/README.md.
+for igrac, godina in ((72618, 2002), (59422, 2004)):
+    for red in Z.get(igrac, []):
+        red['god'] = godina
+
+# Gostovanje u Žilini nije na popisu Hajdukove momčadi. Ne pribrajaj
+# utakmicu drugi put ako se red za Hajduk pojavi pri novom uvozu.
+skoko = Z.get(69594, [])
+if any(x['klub'] == 64 for x in skoko) and not any(x['klub'] == 0 for x in skoko):
+    skoko.append(dict(klub=0, nast=1, gol=0, as_=0, min=63, crveni=0))
+
 for r,*jos in Z.values():   # prijelaz unutar lige: jedna sličica, u klubu s više nastupa, a vrijedi za oba kluba
     for q in jos:
         for k in('nast','gol','as_','min','crveni'): r[k]+=q[k]
