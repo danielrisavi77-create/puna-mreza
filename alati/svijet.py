@@ -17,11 +17,12 @@ def build(path):
     con.close()
     return [[q,n,y,next(iter(p)),t] for (q,n,y,t),p in sorted(records.items()) if len(p)==1]
 def audit(data):
-    if len(data)<100000:raise ValueError('Manje od 100.000 igrivih identiteta')
+    if len(data)<250000:raise ValueError('Manje od 250.000 igrivih identiteta')
     for idx in (0,4):
-        if len(set(r[idx] for r in data))!=len(data):raise ValueError('Dvostruki identifikator')
+        values=[r[idx] for r in data if r[idx] is not None]
+        if len(set(values))!=len(values):raise ValueError('Dvostruki identifikator')
     for q,n,y,p,t in data:
-        if not (q>0 and t>0 and n.strip() and 1900<=y<=2012 and p in range(4)):raise ValueError((q,n,y,p,t))
+        if not (q>0 and (t is None or t>0) and n.strip() and 1900<=y<=2012 and p in range(4)):raise ValueError((q,n,y,p,t))
 if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('--db',type=Path)
