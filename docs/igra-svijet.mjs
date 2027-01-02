@@ -2,11 +2,14 @@ import {index,lookup,positions,columns,judge,draw} from './svijet.mjs'
 const $=id=>document.getElementById(id)
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
 const get=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f);return r.json()}
-let players,cols,mode='years',cells,used,selected,score,done,attempts
+let pinned='',players,cols,mode='years',cells,used,selected,score,done,attempts
 function board(type){
  mode=type
  const seed=Math.floor(Math.random()*4294967296)
- const heads=draw(cols.filter(c=>Boolean(c.id)===(mode==='clubs')),seed)
+ $('chooseLabel').hidden=mode!=='clubs'
+ const pool=cols.filter(c=>Boolean(c.id)===(mode==='clubs'))
+ const focus=pool.find(c=>c.id===Number(pinned))
+ const heads=focus?[focus,...draw(pool.filter(c=>c!==focus),seed,2)]:draw(pool,seed)
  const rows=draw([0,1,2,3],seed^0x83a51)
  cells=[];used=new Set();score=attempts=0;done=false
  $('grid').replaceChildren(el('span',''),...heads.map(c=>el('span',c.label)))
@@ -69,6 +72,10 @@ $('query').oninput=()=>{
  if(matches.length>40)list.append(el('p','Suzi pretragu za ostale rezultate.'))
  if(!matches.length)list.append(el('p','Nema rezultata za ovaj upit.'))
 }
+$('choose').onchange=()=>{
+ if(!done&&attempts&&!confirm('Prekinuti ovu rundu?')){$('choose').value=pinned;return}
+ pinned=$('choose').value;board('clubs')
+}
 $('close').onclick=()=>$('picker').close()
 $('give').onclick=finish
 for(const id of ['years','clubs','next'])$(id).onclick=()=>{
@@ -77,7 +84,12 @@ for(const id of ['years','clubs','next'])$(id).onclick=()=>{
 }
 try{
  const [data,clubs]=await Promise.all([get('svijet.json'),get('klubovi-svijet.json')])
- players=index(data);cols=columns(clubs);board(mode)
+ players=index(data);cols=columns(clubs)
+ $('meta').textContent=players.length.toLocaleString('hr-HR')+' igrača · '+clubs.length+' klubova'
+ for(const [id,label] of clubs.sort((a,b)=>a[1].localeCompare(b[1],'hr'))){
+  const option=el('option',label);option.value=id;$('choose').append(option)
+ }
+ board(mode)
 }catch{
  $('intro').textContent='Nije uspjelo učitavanje mreže. Provjeri vezu i osvježi stranicu.'
 }
