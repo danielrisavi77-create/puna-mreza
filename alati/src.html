@@ -24,6 +24,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .zsz{display:grid;place-items:center;min-width:54px;height:40px;padding:0 6px;background:#f6f2e7;color:#14181c;border-radius:3px;font:900 27px/1 var(--nat);text-shadow:none;box-shadow:0 3px 5px #0008,inset 0 -4px 0 #d8161b}.b.sez{background:#f6f2e7;color:#14181c;--sj:#fff3}.b.sez small{color:#3b444b}.alb .utor{display:grid;place-items:center}.ubr{font:400 26px/1 var(--bro);color:#1b2a2a55}
 .nav>p{margin:4px 0 8px}.nav .lr small{display:block;font-weight:500}.stog .sem{margin:0}
 /* Tjedni derbi */
+.stalni-derbiji{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.stalni-par{display:grid;gap:4px;padding:8px;border:1px solid #70777e;border-radius:6px;overflow-wrap:anywhere}
+.stalni-par b{font:400 28px/1.1 var(--bro);color:var(--zuta)}
+.stalni-par small{font-size:13px}
+
 .derbi{display:grid;gap:10px;min-width:0;margin:0 0 16px;padding-bottom:14px;border-bottom:2px solid #f4f1e433}
 .derbi .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
 .derbi .par strong{display:block;font:800 21px/1.1 var(--nat);overflow-wrap:anywhere}
@@ -122,7 +127,7 @@ dialog{border:0;border-radius:4px;box-shadow:0 18px 50px #000b;padding:0 14px 14
 <main>
 
 <section id="v-h"><div class="sem" id="h-sem"><div class="red"><div><h2>Moj album</h2><p style="margin:4px 0 0">od <span id="h-uk"></span> sličica</p></div><span class="pl" id="h-pl" aria-hidden="true"></span></div><p id="h-txt" style="margin-top:9px;border-top:2px solid #f4f1e433;padding-top:8px"></p></div>
- <div class="stog"><button class="b z" data-m="s">Igraj seriju<small>25 sekundi po sličici, tri života</small></button><button class="b sez" data-m="z" id="h-sez"></button><button class="b c" data-m="x">Dvoboj<small>Tko prvi složi tri u nizu</small></button><button class="b" id="h-je" data-m="j" hidden>Je ili nije?<small>60 sekundi, povuci lijevo ili desno</small></button><button class="karta" data-m="d" id="h-dan"></button><div class="dva"><button class="b" data-m="n">Nagrade<small id="h-nag">Medalje i paketići</small></button><button class="b" data-m="t">Statistika<small>Točnost i forma</small></button></div><button class="b plus" id="h-plus" data-m="p" hidden></button><div class="b sala" id="h-sala"></div></div></section>
+ <div class="stog"><button class="b z" data-m="s">Igraj seriju<small>25 sekundi po sličici, tri života</small></button><button class="b sez" data-m="z" id="h-sez"></button><button class="b c" data-m="x">Dvoboj<small>Tko prvi složi tri u nizu</small></button><a href="__SVIJET__" class="b" style="text-decoration:none;display:grid;place-content:center">Svjetska mreža<small>Godišta i klubovi · 3 × 3</small></a><button class="b" id="h-je" data-m="j" hidden>Je ili nije?<small>60 sekundi, povuci lijevo ili desno</small></button><button class="karta" data-m="d" id="h-dan"></button><div class="dva"><button class="b" data-m="n">Nagrade<small id="h-nag">Medalje i paketići</small></button><button class="b" data-m="t">Statistika<small>Točnost i forma</small></button></div><button class="b plus" id="h-plus" data-m="p" hidden></button><div class="b sala" id="h-sala"></div></div></section>
 
 <section id="v-g" hidden><h2 class="skriveno" id="g-n"></h2>
  <div class="sem tri" id="dan"><div><span class="na" id="l-na"></span><span class="pl" id="l-pl" aria-hidden="true"></span></div><div><p id="left" style="font-weight:700"></p><p id="sub"></p></div><div class="sat" id="sat" role="timer" aria-label="Preostalo vrijeme"><span class="na">Sat</span><span class="pl"><i></i><i></i></span></div></div>
@@ -211,7 +216,8 @@ const duel=()=>S.mode==='x'&&!!D,ser=()=>S.mode==='s'&&!!R,sez=()=>ser()&&!!R.se
 const daily=()=>S.mode==='d',cfg=()=>duel()?D.cfg:ser()?R.cfg:GR.d[(arh()?ARH:day)%GR.d.length];
 const isFull=g=>!!g&&g.f.every(Boolean);
 const streak=()=>{if(ONLINE)return NET.streak;let n=0,i=isFull(S.d[day])?day:day-1;while(isFull(S.d[i])){n++;i--}return n};
-const id=p=>p[6]?`${p[0]}|${p[2]}|${p[6].k}`:p[0]+'|'+p[2],MAPA=new Map([...PL,...SZ].map(p=>[id(p),p])),find=k=>MAPA.get(k);
+const godineAlbuma=/*GODINE*/{};
+const id=p=>p[6]?`${p[0]}|${p[2]}|${p[6].k}`:p[0]+'|'+p[2],MAPA=new Map([...PL,...SZ].map(p=>[id(p),p])),find=k=>MAPA.get(k)||MAPA.get(godineAlbuma[k]);
 const save=()=>{try{localStorage.setItem('mreza-2',JSON.stringify(S))}catch{}};
 const G=()=>duel()?D:ser()?R:arh()?AG[ARH]??=blank():S.d[day]??=blank(),full=()=>isFull(G()),done=()=>full()||G().n>=MAX||G().quit;
 const pair=(i,c=cfg())=>[c[0][i/3|0],c[1][i%3]],ok=(p,i,c)=>{const[a,b]=pair(i,c);return ima(p,a)&&ima(p,b)};
@@ -239,7 +245,7 @@ async function api(fn,a={}){let r;try{r=await fetch(API+'/api/'+fn,{method:'POST
  const j=await r.json().catch(()=>({error:'greska'}));if(j.error||!r.ok)throw Error(j.error||'greska');if(j.pm)setPM(j.pm);upij(j.data?.info||j.data?.game?.info);return j.data}
 const say=e=>OP[e.message]||OP.greska;
 const take=g=>{S.d[g.day]={f:g.f.map(x=>x&&find(x)?x:null),n:g.n,quit:g.quit,sh:g.shares,pts:g.score}};
-async function sync(){try{const[r,al,ut,ps]=await Promise.all([api('my_state'),api('my_album'),api('utrka'),api('plus_stanje').catch(()=>null)]);U=ut;PS=ps;S.al={};for(const[k,b,t]of al){upij({[k]:[b,t]});S.al[k]=1}S.best=ut.me?.best||0;if(r){take(r.game);NET.streak=r.streak;NET.profile=r.profile}else S.d[day]=blank();draw()}catch(e){$('msg').textContent=say(e)}}
+async function sync(){try{const[r,al,ut,ps]=await Promise.all([api('my_state'),api('my_album'),api('utrka'),api('plus_stanje').catch(()=>null)]);U=ut;PS=ps;S.al={};for(const[k,b,t]of al){const p=find(k);if(!p)continue;const novi=id(p);upij({[novi]:[b,t]});S.al[novi]=1}S.best=ut.me?.best||0;if(r){take(r.game);NET.streak=r.streak;NET.profile=r.profile}else S.d[day]=blank();draw()}catch(e){$('msg').textContent=say(e)}}
 function draw(){
  const m=S.mode,c=m==='x'&&D?.state==='ceka',g=m==='d'||ser()||m==='x'&&D&&!c;
  $('v-h').hidden=m!=='h';$('v-g').hidden=!g;$('v-s').hidden=m!=='s'||!!R;$('v-x').hidden=m!=='x'||!!D;$('v-c').hidden=!c;$('v-a').hidden=m!=='a';$('v-t').hidden=m!=='t';$('v-j').hidden=m!=='j';$('v-z').hidden=m!=='z';$('v-p').hidden=m!=='p';$('v-n').hidden=m!=='n';$('lige').hidden=m!=='l';$('hero').hidden=m!=='h';$('ograda').hidden=m==='h';document.body.classList.toggle('pocetna',m==='h');
@@ -541,11 +547,22 @@ function rezultatDerbija(x,a,b){
   klIme(l.z>d.z?a:b)+' vodi za '+mn(Math.abs(l.z-d.z),'bod','boda','bodova')+'.';
  return {l,d,udio,poruka};
 }
+// Oba stalna para koriste iste potvrđene bodove kao tjedna ljestvica.
+function stalniDerbiji(x){
+ const w=el('div','stalni-derbiji');
+ w.setAttribute('aria-label','Stalni tjedni dvoboji');
+ for(const [a,b] of [['dinamo','hajduk'],['rijeka','osijek']]){
+  const {l,d,poruka}=rezultatDerbija(x,a,b),kartica=el('div','stalni-par');
+  kartica.append(el('strong','',klIme(a)+' : '+klIme(b)),el('b','',l.z+' : '+d.z),el('small','',poruka));
+  w.append(kartica);
+ }
+ return w;
+}
 function tjedniDerbi(x,moj,kratko){
  const {a,b}=parDerbija(moj,location.search,izborDerbija);
  const w=el('section','derbi'),info=el('div','info');
  info.setAttribute('aria-live','polite');
- w.append(el('h2','','Navijački ratovi'),el('p','','Tjedni derbi · do nedjelje u ponoć'),info);
+ w.append(el('h2','','Navijački ratovi'),el('p','','Tjedni derbi · do nedjelje u ponoć'),stalniDerbiji(x),info);
  const prikazi=rival=>{
   const {l,d,udio,poruka}=rezultatDerbija(x,a,rival),par=el('div','par');
   info.replaceChildren(par);
@@ -691,6 +708,22 @@ async function lige(){
 const NAVK=()=>{const k=new URLSearchParams(location.search).get('navijaj');return navKlub(k)};
 const fix=o=>Object.fromEntries(Object.entries(o||{}).map(([k,g])=>[k,{...g,f:g.f.map(x=>x&&find(x)?x:null)}]));
 function boot(d){let s=d&&(d.v||d.g)?d:null,pz='';try{s??=JSON.parse(localStorage.getItem('mreza-2'))??JSON.parse(localStorage.getItem(KEY))}catch{}
+ // Dopune godina velikog albuma. Sačuvaj postojeću vrijednost kod sudara.
+ const godine2026=godineAlbuma;
+ if(s && typeof s==='object'){
+  const prekljuci=o=>{if(!o||typeof o!=='object'||Array.isArray(o))return;
+   for(const [a,b] of Object.entries(godine2026)){
+    if(!Object.prototype.hasOwnProperty.call(o,a)||!find(b)||MAPA.has(a))continue;
+    if(!Object.prototype.hasOwnProperty.call(o,b))o[b]=o[a];
+    delete o[a];
+   }
+  };
+  if(s.al && typeof s.al==='object')prekljuci(s.al);
+  for(const g of [...Object.values(s.d||{}),...Object.values(s.pr||{}),...Object.values(s.g||{})]){
+   if(!g||!Array.isArray(g.f))continue;
+   g.f=g.f.map(k=>Object.prototype.hasOwnProperty.call(godine2026,k)&&find(godine2026[k])?godine2026[k]:k);
+  }
+ }
  if(s&&s.v===2)S={...S,...s,d:fix(s.d),pr:fix(s.pr)};else if(s&&s.g)S.pr=fix(Object.assign({},s.g)); // stari spremljeni napredak
  // Samo lokalni sezonski album 2026/27. Ne diraj veliki album ni nepoznate ključeve.
  if(SEZ.ime==='2026/27' && S.sz && typeof S.sz==='object' && !Array.isArray(S.sz)){
