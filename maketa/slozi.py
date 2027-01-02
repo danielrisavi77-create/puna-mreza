@@ -28,3 +28,7 @@ b=tr.convert('L').resize((640,640),Image.LANCZOS).crop((100,100,420,516));b=Imag
 sum_=lambda c:np.asarray(Image.fromarray((R.random((416//c+2,320//c+2))*255).astype('u1')).resize((320,416),Image.BICUBIC)).astype('f4')/255
 a=np.asarray(m.filter(ImageFilter.GaussianBlur(5))).astype('f4')/255;l=np.asarray(b.convert('L')).astype('f4')/255;a=np.clip((a+(sum_(5)-.5)*.5+(sum_(2)-.5)*.45+(sum_(34)-.5)*.5+(l-.55)*.9-.42)*4.2,0,1)*np.clip(np.asarray(m.filter(ImageFilter.GaussianBlur(9))).astype('f4')/70,0,1)
 c=np.asarray(b).astype('f4');c=c*.55+np.array([246,244,232])*.45;spremi(Image.fromarray(np.dstack([c,a*255]).clip(0,255).astype('u1'),'RGBA'),'polje',84)
+
+for n in('svlacionica','vitrina','tunel'):   # zaglavlja ekrana iz mjesta.py
+    f=f'{SC}/../mj/{n}.png'
+    if os.path.exists(f): Image.open(f).convert('RGB').save(f'{IZ}/{n}.webp',quality=78,method=6)
