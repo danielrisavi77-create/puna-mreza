@@ -38,7 +38,7 @@ g=rpc(c1,'guess',day,0,half);ok(g['result']=='nesigurno' and g['n']==1,'nepotpun
 for i,p in enumerate(S): g=rpc(c1,'guess',day,i,p)
 ok(g['done'] and g['score']==100 and g['streak']==1,f"puna mreža u 10 pokušaja = 100 bodova ({g['score']})");ok(err(c1,'guess',day,0,S[0])=='igra_gotova','nakon kraja nema pogađanja')
 rpc(c2,'guess',day,0,S[0]);ok(err(c2,'guess',day,1,S[0])=='vec_u_mrezi','isti igrač samo jednom');ok(err(c2,'guess',day,0,S[1])=='polje_puno','puno polje')
-u3,c3=user();alt=next(ID(p) for p in PL if ima(p,R[0]) and ima(p,C[0]) and ID(p)!=S[0]);g=rpc(c3,'guess',day,0,alt);ok(g['shares']['0']=={'pct':33,'n':3},'postotak: 1 od 3')
+u3,c3=user();alt=next(ID(p) for p in PL if ima(p,R[0]) and ima(p,C[0]) and ID(p)!=S[0]);g=rpc(c3,'guess',day,0,alt);ok(g['shares']=={},'udjeli su skriveni dok igra traje')
 g=rpc(c3,'give_up',day);ok(g['done'] and g['quit'],'predaja');s=rpc(c1,'give_up',day);ok(not s['quit'],'predaja ne mijenja gotovu igru')
 u4,c4=user()
 for i in range(12): g=rpc(c4,'guess',day,0,miss)

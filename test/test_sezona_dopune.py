@@ -35,8 +35,8 @@ class Dopune(unittest.TestCase):
     def test_struktura_i_identiteti(self):
         self.assertEqual(self.baza["ime"], "2026/27")
         self.assertEqual(self.baza["stanje"], "20. prosinca 2026.")
-        self.assertEqual(len(self.igraci), 300)
-        self.assertEqual(len(self.po_imenu), 300)
+        self.assertEqual(len(self.igraci), 301)
+        self.assertEqual(len(self.po_imenu), 301)
         self.assertEqual({x[3] for x in self.igraci}, KLUBOVI)
         for x in self.igraci:
             self.assertEqual(len(x), 14)
@@ -71,6 +71,9 @@ class Dopune(unittest.TestCase):
         imena['Domagoj Bukvić'][1] = 2002
         sk = imena['Noa Skoko']
         sk[6], sk[9], sk[13] = 17, 1329, []
+        dodatni = imena['Filip Kutleša']
+        self.assertEqual(dodatni, ['Filip Kutleša',2009,0,17,1,99,2,0,0,20,1,0,[],[]])
+        stara['igraci'].remove(dodatni)
         self.assertEqual(sazetak(stara), ORIGINAL, "Izmjena izvan dopuštenih polja")
 
     def test_izvori_i_kodovi(self):
@@ -83,7 +86,9 @@ class Dopune(unittest.TestCase):
             self.assertTrue(all(re.match(r'https://[^/]+/.+', u) for u in r['izvori']))
             self.assertEqual(po_id[r['id']], dict(id=r['id'], god=r['god'],
                              drz=r['drz'], izvor=r['izvori'][0]))
-        izvorno = [r for r in redci if r['id'] not in {q['id'] for q in self.promjene}]
+        izvorno = [r for r in redci if r['id'] != 83018 and r['id'] not in {q['id'] for q in self.promjene}]
+        self.assertEqual((po_id[83018]['god'], po_id[83018]['drz']), (2009, 'CRO'))
+        self.assertTrue(po_id[83018]['izvor'].startswith('https://nk-slaven-belupo.hr/'))
         self.assertEqual(len(izvorno), 33)
         self.assertEqual(sazetak(izvorno), "a8485367d4185357bc04104d1942bbf010704b5d44cc00e94904589544498c7e")
 

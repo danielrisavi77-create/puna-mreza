@@ -4029,6 +4029,27 @@
 "drz": "CRO"
 },
 {
+"id": 83018,
+"ime": "Filip Kutleša",
+"klub": 17,
+"poz": 1,
+"broj": 99,
+"nast": 2,
+"gol": 0,
+"as_": 0,
+"zuti": 0,
+"crveni": 1,
+"min": 20,
+"god": 2009,
+"dan": "2009-02-17",
+"mj": "Popovača, 184 cm",
+"kar": [
+"Slaven Belupo",
+"Slaven Belupo"
+],
+"drz": "CRO"
+},
+{
 "id": 68289,
 "ime": "Franko Kolić",
 "klub": 18,
