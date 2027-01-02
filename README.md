@@ -17,7 +17,7 @@ Razred sličice dolazi iz broja jezičnih izdanja Wikipedije: 12 i više obična
 
 ## Svjetska mreža
 
-[Trening 3 × 3](docs/svijet.html) sa 158.089 igrača i 200 klubova ima dva načina. Spoji poziciju s godištem ili s klubom za koji postoje potvrđene minute. U klupskoj igri odaberi omiljeni klub, a preostala dva bira igra. Za razdoblja vrijede svi igrači, za klubove 16.731 igrač. Pokreni igru preko HTTP poslužitelja. Ovaj način ne mijenja album ni ligu. [Plan i izvori](PLAN.md) objašnjavaju ograničenja podataka.
+[Svjetska mreža](docs/svijet.html) nudi godišta za 259.337 igrača, 509 klubova s 22.530 igrača, svih deset klubova HNL-a i dnevni izazov za prijatelje. Nakon promašaja odaberi „Ospori odluku” za provjeru izvora. Trening je odvojen od natjecateljskog albuma. Pokreni ga preko HTTP poslužitelja. [Plan i izvori](PLAN.md) opisuju obuhvat i provjere.
 
 U dnevnoj mreži stvarna se učestalost vidi tek nakon završetka i uz najmanje 20 drugih završenih točnih odgovora na polju. Navijački derbi uspoređuje tjedne bodove.
 

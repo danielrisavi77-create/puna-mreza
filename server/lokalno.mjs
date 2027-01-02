@@ -6,7 +6,7 @@ import { napravi } from './jezgra.mjs';
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL }), obradi = napravi(async (q, p) => Object.values((await pool.query(q, p)).rows[0])[0]);
 const page = new URL('../docs/index.html', import.meta.url), port = process.env.PORT || 8788;
 http.createServer(async (q, s) => {
-  const file = q.url.split('?')[0].match(/^\/(svijet\.html|(?:igra-)?svijet\.mjs|(?:klubovi-)?svijet\.json)$/);
+  const file = q.url.split('?')[0].match(/^\/(svijet\.html|(?:igra-)?svijet\.mjs|(?:klubovi-|dokazi-)?svijet\.json)$/);
   if (file) {
     const mime = { html: 'text/html', mjs: 'text/javascript', json: 'application/json' };
     const data = await readFile(new URL('../docs/' + file[1], import.meta.url));
