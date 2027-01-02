@@ -196,8 +196,8 @@ const tier=p=>p[3]>=12?1:p[3]>=4?2:3,TN=['','obična','rijetka','zlatna'];
 const boje=(e,k)=>{const c=KD[k],h=x=>x.length<5?'#'+[...x.slice(1)].map(y=>y+y).join(''):x,L=[c[5],c[2],c[3]].filter(x=>/^#/.test(x||'')).map(h),d=L.find(x=>svj(x)<205&&svj(x)>28)||L[0]||'#39424a',v=L.find(x=>x!==d)||'#fff';e.style.setProperty('--b1',d);e.style.setProperty('--b2',v)};
 function slic(p,b,{o=0,nova=0,pobj=0,zn=''}={}){const e=el('div',`sl t${tier(p)}${o?' o'+o:''}${nova?' nova':''}${pobj?' pobj':''}`),w=p[0].split(' '),pz=w.length>1?w.slice(1).join(' '):p[0],s=el('span','sl-s'),i=el('span','ime');
  e.style.setProperty('--k',(hash(p[0])%5-2)*.6+'deg');e.style.setProperty('--v',Math.max(11,Math.min(19,150/pz.length))+'px');s.innerHTML=lik(p,b);boje(e,klub(p,b));s.style.cssText=`--bx:-${hash(p[0])%200}px`;if(w.length>1)i.append(el('i','',w[0]));i.append(el('b','',pz));e.append(s,i);if(o)e.append(el('span','zn',zn));e.setAttribute('role','img');e.setAttribute('aria-label',`${p[0]}, ${TN[tier(p)]} sličica`);return e}
-const SEZ=/*SEZONA*/{ime:'',stanje:'',igraci:[]},SZ=SEZ.igraci.map(([i,g,t,k,poz,br,n,gol,a,min,cr,str,bio,uz])=>[i,0,g,t,0,0,{k,poz,br,n,gol,a,min,cr,str,bio,uz}]),SKL=KL.filter(k=>SZ.some(p=>p[6].k===k));
-const SU=[['Vratar','vratar','VR',(x)=>x.poz===0],['Branič','branič','BR',x=>x.poz===1],['Vezni','vezni','VE',x=>x.poz===2],['Napadač','napadač','NA',x=>x.poz===3],['3 gola ili više','barem 3 gola','3 G',x=>x.gol>2],['Bez gola','bez gola','0 G',x=>!x.gol],['2 asistencije ili više','barem 2 asistencije','2 A',x=>x.a>1],['Stranac','stranac','STR',x=>x.str===1],['Domaći','hrvatski igrač','HR',x=>x.str===0],['Do 21 godine','rođen 2005. ili kasnije','U21',(x,g)=>g>2004],['30 i više godina','rođen 1996. ili ranije','30+',(x,g)=>g>0&&g<1997],['1500 minuta ili više','barem 1500 minuta',"1500'",x=>x.min>=1500]];
+const SEZ=/*SEZONA*/{ime:'',stanje:'',igraci:[]},SZ=SEZ.igraci.map(([i,g,t,k,poz,br,rep,dij,str,bio,uz])=>[i,0,g,t,0,0,{k,poz,br,rep,dij,str,bio,uz}]),SKL=KL.filter(k=>SZ.some(p=>p[6].k===k));
+const SU=[['Vratar','vratar','VR',(x)=>x.poz===0],['Branič','branič','BR',x=>x.poz===1],['Vezni','vezni','VE',x=>x.poz===2],['Napadač','napadač','NA',x=>x.poz===3],['Broj od 1 do 11','nosi broj od 1 do 11','1–11',x=>x.br>0&&x.br<12],['Broj iznad 30','nosi broj veći od 30','31+',x=>x.br>30],['Reprezentativac','igrao za A reprezentaciju','REP',x=>x.rep===1],['Stranac','stranac','STR',x=>x.str===1],['Domaći','hrvatski igrač','HR',x=>x.str===0],['Do 21 godine','rođen 2005. ili kasnije','U21',(x,g)=>g>2004],['30 i više godina','rođen 1996. ili ranije','30+',(x,g)=>g>0&&g<1997],['Dijete kluba','prošao mlade momčadi kluba','DK',x=>x.dij===1]];
 const ima6=(p,c)=>c>239?p[6].bio.includes(c-240):c>199?SU[c-200][3](p[6],p[2]):c>63||c<32?p[6].k===c||p[6].uz.includes(c):false;
 const des=y=>y<=0?0:y<1930?32:y<1950?33:y<2000?34+((y-1950)/10|0):39,ima=(p,c)=>p[6]?ima6(p,c):c<32?!!(p[4]>>c&1):c>63?!!(p[5]>>c-64&1):des(p[2])===c;
 ['prije 1930.','1930–1949.','1950-ih','1960-ih','1970-ih','1980-ih','1990-ih','od 2000. nadalje'].forEach((n,i)=>{F[32+i]={n:'Rođen '+n,a:'rođen '+n,s:zna(32+i)}});
@@ -272,7 +272,7 @@ function mreza(){
   else{e=el(o||dv&&!moj()?'div':'button','utor'+(o?' kraj':''));if(e.tagName==='BUTTON')e.setAttribute('aria-label',label(i))}
   e.classList.add('cell');if(p)e.classList.add('ok');e.dataset.i=i;q.append(e)}
  if(nova!=null){skoci();golA(q.querySelector('.sl.nova'),find(g.f[nova]),c[0][nova/3|0])}nova=null;$('quit').hidden=o;$('quit').textContent=dv?'Preskoči potez':se?'Završi seriju':'Predajem se';if(dv&&!moj())$('quit').hidden=true;$('mod').hidden=!dv;$('mod').textContent=o?'Novi dvoboj':'Izađi';
- $('note').hidden=dv;$('note').textContent=se&&R.sez?`Vrijede igrači s barem jednim nastupom u sezoni ${SEZ.ime}, u svim natjecanjima. Isti igrač vrijedi jednom u mreži. Stanje ${SEZ.stanje} Podaci: Sportnet i Wikipedia.`:(live()?'Točno polje nosi 10 bodova, a puna mreža još 5 za svaki preostali pokušaj. ':'')+NAP;kraj(o)}
+ $('note').hidden=dv;$('note').textContent=se&&R.sez?`Vrijede igrači prvih momčadi u sezoni ${SEZ.ime}. Isti igrač vrijedi jednom u mreži. Stanje ${SEZ.stanje} Podaci: Wikipedia, CC BY-SA 4.0.`:(live()?'Točno polje nosi 10 bodova, a puna mreža još 5 za svaki preostali pokušaj. ':'')+NAP;kraj(o)}
 const mark=(g,i)=>{const s=g.sh?.[i];return s?s.n<2?'prvi odgovor':`${s.pct}\u00a0% igrača`:''};
 function kraj(o){
  const e=$('end');e.hidden=!o;if(!o)return;e.replaceChildren();const g=G();
@@ -409,7 +409,7 @@ function search(){
  for(const p of a){const b=el('button');const used=G().f.includes(id(p));b.append(el('span','',p[0]),el('small','',used?'već u mreži':[p[2]&&(pair(cur)[1]<32||a.some(q=>q!==p&&q[0]===p[0]))?`r. ${p[2]}.`:'',id(p)in((p[6]?S.sz:S.al)||{})?'imaš ga':''].filter(Boolean).join(', ')));b.disabled=used;b.onclick=()=>guess(p);h.append(b)}}
 const manjka=q=>q.map(q=>F[q].a||F[q].n).join(' ni '),lack=(p,c)=>manjka(pair(c).filter(q=>!ima(p,q)));
 const doubt=p=>`${p[0]}: za njega nemamo potpune podatke. Pokušaj ti nije oduzet.`;
-const unsure=(p,c)=>{const[a,b]=pair(c),n=[...p];if(p[6])return ima(p,a)&&((b===207||b===208)&&p[6].str<0||(b===209||b===210)&&!p[2]);n[4]|=16;return p[4]>>11&1&&ima(n,a)&&ima(n,b)||p[4]>>22&1&&ima(p,a)||!p[2]&&b>31&&b<40&&ima(p,a)};
+const unsure=(p,c)=>{const[a,b]=pair(c),n=[...p];if(p[6])return ima(p,a)&&((b===204||b===205)&&!p[6].br||b===206&&p[6].rep<0||b===211&&p[6].dij<0||(b===209||b===210)&&!p[2]);n[4]|=16;return p[4]>>11&1&&ima(n,a)&&ima(n,b)||p[4]>>22&1&&ima(p,a)||!p[2]&&b>31&&b<40&&ima(p,a)};
 async function missing(n,b){b.disabled=true;let t;
  if(ONLINE){try{await api('report_missing',{p_day:day,p_cell:cur,p_name:n});t='Hvala! Provjerit ćemo i dodati ga ako je igrao.'}catch(e){t=say(e)}}
  else{const m=`Puna mreža, fali igrač: ${n} (polje ${label(cur)})`;try{await navigator.clipboard.writeText(m);t='Prijava je kopirana.'}catch{t=m}}
@@ -535,8 +535,8 @@ function sezEkran(){const w=$('z-b'),im=Object.fromEntries(SKL.map(k=>[k,SZ.filt
  const t=el('div','sem'),h=el('div','red'),l=el('div'),pl=el('span','pl');l.append(el('h2','','HNL '+SEZ.ime),el('p','',`od ${SZ.length} sličica`));l.lastChild.style.margin='4px 0 0';brojke(pl,szN(),3);h.append(l,pl);t.append(h);w.append(t);
  const s=el('div','stog'),a=el('button','b z','Sezonska mreža'),b=el('button','b','Je ili nije?');a.id='z-go';b.id='z-je';a.append(el('small','',S.szb?`Tvoj rekord: ${S.szb}`:'25 sekundi po polju, tri života'));b.append(el('small','',S.jez?`Tvoj rekord: ${S.jez} u minuti`:'60 sekundi: igra li za taj klub?'));a.onclick=kreniZ;b.onclick=()=>{JS=true;JZ=null;J=null;idi('j')};s.append(a,b);w.append(s);{const q=el('div','stog');q.style.marginTop='22px';navijaci(q);if(q.children.length)w.append(q)}
  const kk=el('div','kuke');kk.style.marginTop='22px';kk.setAttribute('role','group');kk.setAttribute('aria-label','Klub');for(const k of SKL){const q=el('button');q.innerHTML=majica(k);q.append(KD[k][0],el('small','',`${mam(k).length}/${im[k].length}`));q.setAttribute('aria-pressed',S.zk===k);q.onclick=()=>{S.zk=k;save();sezEkran()};kk.append(q)}w.append(kk);kk.scrollLeft=sk;
- const A=mam(S.zk),p=el('div','papir');if(A.length===im[S.zk].length)p.append(el('h2','',`Cijeli klub je tvoj: ${KD[S.zk][0]}`));['Vratari','Braniči','Vezni','Napadači'].forEach((n,i)=>{const o=im[S.zk].filter(p=>p[6].poz===i);if(!o.length)return;const r=el('div','red'),g=el('div','alb');r.style.margin='12px 0 8px';r.append(el('h2','',n),el('b','',`${o.filter(p=>A.includes(p)).length}/${o.length}`));for(const x of o){if(A.includes(x)){const e=slic(x,S.zk);e.title=`${x[0]}: ${mn(x[6].n,'nastup','nastupa','nastupa')}, ${mn(x[6].gol,'gol','gola','golova')}`;g.append(e)}else{const u=el('div','utor');u.append(el('span','ubr',x[6].br||''));g.append(u)}}p.append(r,g)});w.append(p);
- const d=el('p','sitno',`Igrači s barem jednim nastupom ove sezone u svim natjecanjima. Broj na dresu je pravi. Stanje ${SEZ.stanje} Izvori: Sportnet i Wikipedia.`);d.style.marginTop='14px';w.append(d)}
+ const A=mam(S.zk),p=el('div','papir');if(A.length===im[S.zk].length)p.append(el('h2','',`Cijeli klub je tvoj: ${KD[S.zk][0]}`));['Vratari','Braniči','Vezni','Napadači'].forEach((n,i)=>{const o=im[S.zk].filter(p=>p[6].poz===i);if(!o.length)return;const r=el('div','red'),g=el('div','alb');r.style.margin='12px 0 8px';r.append(el('h2','',n),el('b','',`${o.filter(p=>A.includes(p)).length}/${o.length}`));for(const x of o){if(A.includes(x)){const e=slic(x,S.zk);e.title=x[0];g.append(e)}else{const u=el('div','utor');u.append(el('span','ubr',x[6].br||''));g.append(u)}}p.append(r,g)});w.append(p);
+ const d=el('p','sitno',`Igrači prvih momčadi ove sezone. Broj na dresu je pravi. Stanje ${SEZ.stanje} Izvor: Wikipedia, CC BY-SA 4.0.`);d.style.marginTop='14px';w.append(d)}
 /* ---------- je ili nije: brza igra za društvo ---------- */
 /* zasad samo u probnoj verziji: javna stranica ne zna odgovore dok ih ne pošalje server */
 const JM=60,JTOP=KL.slice().sort((a,b)=>UKK[b]-UKK[a]).slice(0,12);let J=null,JZ=null,STOL=[],JS=false;
@@ -639,61 +639,8 @@ const NAVK=()=>{const k=new URLSearchParams(location.search).get('navijaj');retu
 const fix=o=>Object.fromEntries(Object.entries(o||{}).map(([k,g])=>[k,{...g,f:g.f.map(x=>x&&find(x)?x:null)}]));
 function boot(d){let s=d&&(d.v||d.g)?d:null,pz='';try{s??=JSON.parse(localStorage.getItem('mreza-2'))??JSON.parse(localStorage.getItem(KEY))}catch{}
  if(s&&s.v===2)S={...S,...s,d:fix(s.d),pr:fix(s.pr)};else if(s&&s.g)S.pr=fix(Object.assign({},s.g)); // stari spremljeni napredak
- // Samo lokalni sezonski album 2026/27. Ne diraj veliki album ni nepoznate ključeve.
- if(SEZ.ime==='2026/27' && S.sz && typeof S.sz==='object' && !Array.isArray(S.sz)){
-  const promjene={
-   "Ivan Ćubelić|0|2": "Ivan Ćubelić|2003|2",
-   "David Kalem|0|3": "David Kalem|2008|3",
-   "Ivano Kolarik|0|3": "Ivano Kolarik|2007|3",
-   "Luka Posavec|0|3": "Luka Posavec|2009|3",
-   "Nail Omerović|0|3": "Nail Omerović|2002|3",
-   "Roko Jurišić|0|3": "Roko Jurišić|2001|3",
-   "Senad Mustafić|0|3": "Senad Mustafić|2005|3",
-   "Admir Ljatifi|0|3": "Admir Ljatifi|2007|3",
-   "Jona Ježić|0|3": "Jona Ježić|2008|3",
-   "Vito Čaić|0|3": "Vito Čaić|2005|3",
-   "Šimun Mikolčić|0|3": "Šimun Mikolčić|2004|3",
-   "Arnel Jakupović|0|3": "Arnel Jakupović|1998|3",
-   "Feta Fetai|0|16": "Feta Fetai|2005|16",
-   "Rodrigo Souza Kayke|0|16": "Rodrigo Souza Kayke|2007|16",
-   "Arnor Gauti Jonsson|0|17": "Arnor Gauti Jonsson|2002|17",
-   "Dominik Celija|0|18": "Dominik Celija|2006|18",
-   "Mutari Momoh|0|18": "Mutari Momoh|2008|18",
-   "Niko Šepić|0|18": "Niko Šepić|2006|18",
-   "Raul Kumar|0|18": "Raul Kumar|2008|18",
-   "Matija Kablar|0|18": "Matija Kablar|2008|18",
-   "Stipe Ukich|0|18": "Stipe Ukich|2007|18",
-   "Hadji Issa Moustapha|0|28": "Hadji Issa Moustapha|2003|28",
-   "Ivan Cvijanović|0|28": "Ivan Cvijanović|2003|28",
-   "Kevin Čustović|0|28": "Kevin Čustović|2000|28",
-   "Stjepan Kučiš|0|28": "Stjepan Kučiš|2006|28",
-   "Keenan Carole|0|28": "Keenan Carole|2004|28",
-   "Patrik Mijić|0|28": "Patrik Mijić|1998|28",
-   "Filip Holjevac|0|64": "Filip Holjevac|2007|64",
-   "Stipe Duvnjak|0|64": "Stipe Duvnjak|2008|64",
-   "Ante Sušak|0|64": "Ante Sušak|2006|64",
-   "Ivan Žutić|0|64": "Ivan Žutić|2000|64",
-   "Ante Pripuz Špekuljuk|0|64": "Ante Pripuz Špekuljuk|2008|64",
-   "Diego Živulić|0|64": "Diego Živulić|1992|64",
-   "Luka Popović|0|64": "Luka Popović|2005|64",
-   "Toni Kolega|0|64": "Toni Kolega|1998|64",
-   "Vid Seitz|0|64": "Vid Seitz|2009|64",
-   "Xavier Cabrita Fernandez|0|64": "Xavier Cabrita Fernandez|1998|64",
-   "Josip Pejić|0|64": "Josip Pejić|2001|64",
-   "Lenny Ilečić|0|64": "Lenny Ilečić|2004|64",
-   "Stefan Vukić|0|64": "Stefan Vukić|1995|64",
-   "Dušan Vuković|2022|16": "Dušan Vuković|2002|16",
-   "Domagoj Bukvić|2002|3": "Domagoj Bukvić|2004|3"
-};
-  let promijenjeno=false;
-  for(const [stari,novi] of Object.entries(promjene)){
-   if(!Object.prototype.hasOwnProperty.call(S.sz,stari)||!find(novi)||find(stari))continue;
-   if(!Object.prototype.hasOwnProperty.call(S.sz,novi))S.sz[novi]=S.sz[stari];
-   delete S.sz[stari];
-   promijenjeno=true;
-  }
-  if(promijenjeno)save();
- }
+ // stari ključevi sezone: isto ime, druga godina ili drukčiji zapis
+ if(S.sz&&typeof S.sz==='object'&&!Array.isArray(S.sz)){const m=new Map(SZ.map(p=>[plain(p[0]),p]));for(const k of Object.keys(S.sz))if(!find(k)){const p=m.get(plain(k.split('|')[0]));if(p){S.sz[id(p)]??=S.sz[k];delete S.sz[k]}}}
  if(!s?.al)for(const g of[...Object.values(S.d),...Object.values(S.pr)])for(const k of g.f)if(k)S.al[k]=0;
  S.mode='h';S.al=Object.fromEntries(Object.entries(S.al).filter(([k])=>find(k)));if(ONLINE){const h=/^#prijenos=([0-9a-f-]{36}\.[\w-]{43})$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname);if(h[1]!==PM&&confirm('Prebaciti ovaj album na uređaj? Album koji je sad ovdje bit će zamijenjen.'))setPM(h[1])}const q=new URLSearchParams(location.search),k=x=>(q.get(x)||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);inv=k('liga');pz=k('dvoboj');if(inv)S.mode='l';else if(NAVK())S.mode='z'}
  {const j=/^(Z?[a-z0-9]{1,8})\.(\d{1,2})\.(.{2,18})$/.exec(new URLSearchParams(location.search).get('je')||'');if(j&&(!ONLINE||j[1][0]==='Z')){JZ={kod:j[1],n:+j[2],i:j[3]};S.mode='j'}}

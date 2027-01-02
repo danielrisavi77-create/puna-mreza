@@ -4,9 +4,9 @@ import threading,functools,json,pathlib,sys,http.server as H
 class T(H.SimpleHTTPRequestHandler): log_message=lambda *a:None
 K=pathlib.Path(__file__).resolve().parent.parent;s=H.ThreadingHTTPServer(('localhost',0),functools.partial(T,directory=str(K)));threading.Thread(target=s.serve_forever,daemon=True).start()
 I=json.load(open(K/'alati/sezona.json'))['igraci'];N={int(k):v[0] for k,v in json.load(open(K/'alati/klubovi.json')).items()};SL=sys.argv[1] if len(sys.argv)>1 else None
-U={'vratar':lambda x:x[4]==0,'branič':lambda x:x[4]==1,'vezni':lambda x:x[4]==2,'napadač':lambda x:x[4]==3,'barem 3 gola':lambda x:x[7]>2,'bez gola':lambda x:x[7]==0,'barem 2 asistencije':lambda x:x[8]>1,'stranac':lambda x:x[11]==1,'hrvatski igrač':lambda x:x[11]==0,'rođen 2005. ili kasnije':lambda x:x[1]>2004,'rođen 1996. ili ranije':lambda x:0<x[1]<1997,'barem 1500 minuta':lambda x:x[9]>=1500}
+U={'vratar':lambda x:x[4]==0,'branič':lambda x:x[4]==1,'vezni':lambda x:x[4]==2,'napadač':lambda x:x[4]==3,'nosi broj od 1 do 11':lambda x:0<x[5]<12,'nosi broj veći od 30':lambda x:x[5]>30,'igrao za A reprezentaciju':lambda x:x[6]==1,'stranac':lambda x:x[8]==1,'hrvatski igrač':lambda x:x[8]==0,'rođen 2005. ili kasnije':lambda x:x[1]>2004,'rođen 1996. ili ranije':lambda x:0<x[1]<1997,'prošao mlade momčadi kluba':lambda x:x[7]==1}
 def moze(l):
-    k,u=l.split(' + ');f=U.get(u) or (lambda x:u[len('prije je bio u klubu '):] in [N[q] for q in x[12]]);return [x for x in I if k in [N[q] for q in(x[3],*x[13])] and f(x)]
+    k,u=l.split(' + ');f=U.get(u) or (lambda x:u[len('prije je bio u klubu '):] in [N[q] for q in x[9]]);return [x for x in I if k in [N[q] for q in(x[3],*x[10])] and f(x)]
 with sync_playwright() as p:
     b=p.chromium.launch()
     for st in('index.html','docs/index.html'):
