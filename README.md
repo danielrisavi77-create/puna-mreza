@@ -98,6 +98,7 @@ Sve slike u `docs/m/` su vlastiti renderi iz Blendera (`pip install bpy opencv-p
 | `nagrade.py` | medalje i paketić |
 | `scena.py`, `znacke.py` | trava, beton, folije, polica, značke |
 | `pokret.py`, `film.py` | živa naslovnica: 16 kadrova navijača koji skaču, pa petlja od 4 s s maglom, dimom i bljeskovima (`noc-m.mp4`, `noc-s.mp4`) |
+| `mjesta.py` | zaglavlja ekrana: svlačionica (album), vitrina (nagrade), tunel (dvoboj) |
 | `najava.py` | video 1080x1920 za društvene mreže: stadion sloj po sloj |
 | `zavrsi.py`, `slozi.py` | magla po dubini, snopovi reflektora, završna obrada i pakiranje u webp |
 
