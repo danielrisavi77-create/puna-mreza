@@ -1,5 +1,7 @@
 # Puna mreža
 
+[Plan razvoja u deset faza](PLAN.md)
+
 Nogometna igra sa sličicama na hrvatskom. U polje mreže 3x3 ide nogometaš koji spaja klub iz retka i uvjet iz stupca, a svaki pogođeni igrač postaje sličica.
 
 - Album i utrka (krajnji cilj): tko će prvi skupiti svih 4131 sličica. Više sličica je bolje, a kod istog broja vodi tko je trebao manje pokušaja. Album je na serveru, a na drugi mobitel prelazi linkom.
