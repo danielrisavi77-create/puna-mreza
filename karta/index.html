@@ -18,6 +18,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #klubovi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;margin-top:10px}#klubovi button{display:grid;justify-items:center;font:800 15px/1 SC;min-height:78px;align-content:start;gap:3px}#klubovi .dre{width:54px}
 .omj{display:grid;gap:7px;margin-top:10px}.omj div{display:grid;grid-template-columns:36px 1fr 52px;gap:8px;align-items:center}.omj .dre{width:36px;margin:-3px 0}.omj i.tr{height:14px;border-radius:3px;background:#14201a1c;overflow:hidden}.omj i.tr::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);box-shadow:inset 0 0 0 1px #0003}.omj b{font:900 25px/1 SC;text-align:right}
 .iks{position:absolute;right:8px;top:6px;width:44px;height:44px;font:700 32px/1 system-ui,sans-serif}.pl{position:relative}
+#mijenjaj{display:block;min-height:44px;margin:4px auto -12px;font:700 15px/1 SS;text-decoration:underline;text-underline-offset:3px}.b:disabled{background:#c9c4b4;color:#4a4a42;box-shadow:none}#natrag{position:fixed;z-index:2;left:8px;top:calc(4px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-content:center;color:#fff}#natrag[hidden]{display:none}
+#film[hidden]+.b{grid-column:1/-1}
 /* napad */
 #igra .gl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}#igra .gl b{font:900 50px/.8 SC}#igra .gl .hitno{color:#c3161b}#uze{height:20px;border-radius:4px;overflow:hidden;display:flex;box-shadow:inset 0 0 0 2px #14201a}#uze i{transition:width .3s}#uzet{display:flex;justify-content:space-between;font:800 14px/1.1 SS;margin-top:4px}
 #pit{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;margin:10px 0 12px;min-height:96px}#pit .dre{width:86px}#pit b{display:block;font:900 clamp(30px,9vw,40px)/.9 SC}#pit span{font-size:17px}#igra .red{margin:0}#igra .red .b{text-align:center;font-size:40px;min-height:74px}.je{background:#157a3c}.ne{background:#b3161a}#igra.dobro{box-shadow:0 0 0 5px #3fbf67,0 -6px 30px #0009}#igra.krivo{box-shadow:0 0 0 5px #e0332c,0 -6px 30px #0009}
@@ -29,11 +31,11 @@ dialog{border:0;border-radius:10px;background:#f4efe0;color:#14201a;padding:14px
 @media(prefers-reduced-motion:reduce){#naslov.ide,.plus{animation-duration:1.2s;animation-timing-function:steps(1)}}
 </style></head><body>
 <canvas id="scena" aria-label="Karta Hrvatske s 21 županijom"></canvas>
-<div id="gore"><h1>Osvoji Hrvatsku</h1><p id="pod">Proba. Navijači su izmišljeni.</p><div id="stanje"></div></div>
+<a id="natrag" href="./" aria-label="Natrag u Punu mrežu" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M15 4 7 12l8 8"/></svg></a><div id="gore"><h1>Osvoji Hrvatsku</h1><p id="pod">Proba. Navijači su izmišljeni.</p><div id="stanje"></div></div>
 <div id="naslov" role="status"></div><div id="datum" hidden></div>
 <div id="dolje"><div id="javi">Učitavam kartu…</div>
 <div class="pl" id="odabir" hidden><h2>Za koga navijaš?</h2><div id="klubovi"></div></div>
-<div class="pl" id="dom" hidden><h2 id="d-n"></h2><p id="d-t"></p><button class="b z jed" id="bitka"></button><div class="red"><button class="b" id="film">Zadnjih 14 dana</button><button class="b" id="zovi">Pozovi navijače</button></div></div>
+<div class="pl" id="dom" hidden><h2 id="d-n"></h2><p id="d-t"></p><button class="b z jed" id="bitka"></button><div class="red"><button class="b" id="film">Zadnjih 14 dana</button><button class="b" id="zovi">Pozovi navijače</button></div><button id="mijenjaj"></button></div>
 <div class="pl" id="zup" hidden><button class="iks" id="zatvori" aria-label="Zatvori">×</button><h2 id="z-n"></h2><p id="z-t"></p><div class="omj" id="z-o"></div><button class="b z jed" id="napad"></button></div>
 <div class="pl" id="igra" hidden><div class="gl"><b id="sat" role="timer">45</b><div><div id="uze"><i></i><i></i></div><div id="uzet"><span></span><span></span></div></div><b id="bod">0</b></div><div id="pit"><i class="dre"></i><div><b></b><span></span></div></div><div class="red"><button class="b ne" id="ne">Nije</button><button class="b je" id="je">Je</button></div></div>
 <div class="pl" id="kraj" hidden><h2 id="k-n"></h2><p id="k-t"></p><button class="b z jed" id="k-z">Pozovi navijače</button><div class="red"><button class="b" id="k-j">Napadni opet</button><button class="b" id="k-k">Na kartu</button></div></div></div>

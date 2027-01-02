@@ -13,7 +13,8 @@ http.createServer(async (q, s) => {
     s.writeHead(200, { 'content-type': mime[file[1].split('.').pop()] + '; charset=utf-8' });
     return s.end(data);
   }
-  const m = q.url.match(/^\/m\/([\w-]+\.(webp|woff2|mp4))$/); if (m) { s.writeHead(200, { 'content-type': { webp: 'image/webp', woff2: 'font/woff2', mp4: 'video/mp4' }[m[2]] }); return s.end(await readFile(new URL('../docs/m/' + m[1], import.meta.url))); }
+  const m = q.url.match(/^\/m\/([\w-]+\.(webp|woff2|mp4|js|json|jpg))(?:\?.*)?$/); if (m) { s.writeHead(200, { 'content-type': { webp: 'image/webp', woff2: 'font/woff2', mp4: 'video/mp4', js: 'text/javascript', json: 'application/json', jpg: 'image/jpeg' }[m[2]] }); return s.end(await readFile(new URL('../docs/m/' + m[1], import.meta.url))); }
+  if (/^\/karta(\.html)?(\?|$)/.test(q.url)) { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return s.end(await readFile(new URL('../docs/karta.html', import.meta.url))); }
   if (q.url.startsWith('/pregled')) { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return s.end(await readFile(new URL('../docs/pregled.html', import.meta.url))); }
   if (!q.url.startsWith('/api/')) { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return s.end(await readFile(page)); }
   const b = []; for await (const x of q) b.push(x);
